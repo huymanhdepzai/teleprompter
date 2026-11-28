@@ -1,6 +1,5 @@
 package com.teleppapp.teleprompter.ui.overlaysetup
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -37,9 +36,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.FormatAlignLeft
 import androidx.compose.material.icons.automirrored.rounded.FormatAlignRight
-import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.FormatAlignCenter
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -88,8 +85,6 @@ import androidx.compose.ui.res.stringResource
 import com.teleppapp.teleprompter.util.res
 
 /** Cỡ chữ (pt) · tên đọc cho trình đọc màn hình · cỡ chữ "A" hiện trên nút. */
-private val SIZE_PRESETS = listOf(Triple(20, R.string.setup_size_medium, 15), Triple(26, R.string.setup_size_large, 20), Triple(34, R.string.setup_size_xlarge, 26))
-private val BG_PRESETS = listOf(0.35f to R.string.setup_bg_clear, 0.65f to R.string.setup_bg_medium, 0.9f to R.string.setup_bg_dark)
 /** Tên màu chữ, cùng thứ tự với OverlayConfig.TEXT_COLORS. */
 private val TEXT_COLOR_NAMES = listOf(R.string.color_white, R.string.color_cream, R.string.color_mint, R.string.color_light_blue, R.string.color_peach)
 
@@ -104,7 +99,6 @@ fun OverlaySetupScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val play = rememberPlayAction(onNeedPermission, onStarted = { onPlayed() }, fromStart = true)
-    var advanced by rememberSaveable { mutableStateOf(false) }
     var picking by rememberSaveable { mutableStateOf(false) }
     val c = state.config
 
@@ -161,15 +155,15 @@ fun OverlaySetupScreen(
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
                 Column {
-                    FieldLabel(stringResource(R.string.setup_font_size), trailing = stringResource(R.string.setup_size_pt, c.fontSizeSp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SIZE_PRESETS.forEach { (sp, label, glyph) ->
-                            ChoiceChip(
-                                stringResource(R.string.setup_size_glyph), c.fontSizeSp == sp, { vm.update { it.copy(fontSizeSp = sp) } }, Modifier.weight(1f),
-                                height = 52.dp, fontSize = glyph.sp, description = stringResource(R.string.setup_size_desc, stringResource(label)),
-                            )
-                        }
-                    }
+                    // Cỡ chữ chỉnh bằng thanh kéo (14–100 pt), xem trước thay đổi ngay ở khung trên.
+                    val sizeText = stringResource(R.string.setup_size_pt, c.fontSizeSp)
+                    val sizeDesc = stringResource(R.string.setup_font_size) + " " + sizeText
+                    FieldLabel(stringResource(R.string.setup_font_size), trailing = sizeText)
+                    Slider(
+                        c.fontSizeSp.toFloat(), { v -> vm.update { it.copy(fontSizeSp = v.roundToInt()) } },
+                        valueRange = 14f..100f, colors = sliderColors(),
+                        modifier = Modifier.semantics { contentDescription = sizeDesc },
+                    )
                 }
                 Column {
                     FieldLabel(
@@ -191,12 +185,15 @@ fun OverlaySetupScreen(
                     )
                 }
                 Column {
-                    FieldLabel(stringResource(R.string.setup_background), trailing = stringResource(R.string.setup_percent, (c.bgAlpha * 100).roundToInt()))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        BG_PRESETS.forEach { (a, label) ->
-                            ChoiceChip(stringResource(label), kotlin.math.abs(c.bgAlpha - a) < 0.01f, { vm.update { it.copy(bgAlpha = a) } }, Modifier.weight(1f))
-                        }
-                    }
+                    // Độ đục nền chỉnh bằng thanh kéo (30–100%, bước 5%).
+                    val opacityText = stringResource(R.string.setup_percent, (c.bgAlpha * 100).roundToInt())
+                    val opacityDesc = stringResource(R.string.setup_opacity) + " " + opacityText
+                    FieldLabel(stringResource(R.string.setup_opacity), trailing = opacityText)
+                    Slider(
+                        c.bgAlpha, { v -> vm.update { it.copy(bgAlpha = (v * 20).roundToInt() / 20f) } },
+                        valueRange = 0.3f..1f, colors = sliderColors(),
+                        modifier = Modifier.semantics { contentDescription = opacityDesc },
+                    )
                 }
                 Column {
                     FieldLabel(stringResource(R.string.setup_text_color))
@@ -217,24 +214,19 @@ fun OverlaySetupScreen(
                         CustomColorSwatch(c.textColor.takeIf { it !in OverlayConfig.TEXT_COLORS }) { picking = true }
                     }
                 }
-                SwitchRow(
-                    stringResource(R.string.setup_countdown, if (c.countdownSec > 0) c.countdownSec else 3),
-                    stringResource(R.string.setup_countdown_hint),
-                    c.countdownSec > 0,
-                    { on -> vm.update { it.copy(countdownSec = if (on) 3 else 0) } },
-                )
-
-                Row(
-                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
-                        .clickable(role = Role.Button) { advanced = !advanced },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.setup_advanced), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                    Icon(if (advanced) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, stringResource(if (advanced) R.string.setup_collapse else R.string.setup_expand))
+                Column {
+                    FieldLabel(stringResource(R.string.setup_countdown_before))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OverlayConfig.COUNTDOWNS.forEach { s ->
+                            ChoiceChip(
+                                if (s == 0) stringResource(R.string.setup_countdown_now) else stringResource(R.string.setup_seconds_short, s),
+                                c.countdownSec == s, { vm.update { it.copy(countdownSec = s) } }, Modifier.weight(1f),
+                            )
+                        }
+                    }
                 }
-                AnimatedVisibility(advanced) {
-                    Advanced(c, state.scriptId != null, state.rememberForScript, vm)
-                }
+                // Các mục chi tiết luôn hiện, không cần bấm mở.
+                Advanced(c, state.scriptId != null, state.rememberForScript, vm)
                 Spacer(Modifier.height(8.dp))
             }
         }
@@ -336,7 +328,6 @@ private fun Preview(c: OverlayConfig, text: String) {
 
 @Composable
 private fun Advanced(c: OverlayConfig, forScript: Boolean, rememberForScript: Boolean, vm: OverlaySetupViewModel) {
-    val sliderColors = sliderColors()
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Column {
             FieldLabel(stringResource(R.string.setup_layout))
@@ -347,22 +338,6 @@ private fun Advanced(c: OverlayConfig, forScript: Boolean, rememberForScript: Bo
                 ),
                 c.layout, { l -> vm.update { it.copy(layout = l, width = -1, height = -1) } },
             )
-        }
-        Column {
-            FieldLabel(stringResource(R.string.setup_font_size), trailing = stringResource(R.string.setup_size_pt, c.fontSizeSp))
-            Slider(c.fontSizeSp.toFloat(), { v -> vm.update { it.copy(fontSizeSp = v.roundToInt()) } }, valueRange = 14f..100f, colors = sliderColors)
-        }
-        Column {
-            FieldLabel(stringResource(R.string.setup_opacity), trailing = stringResource(R.string.setup_percent, (c.bgAlpha * 100).roundToInt()))
-            Slider(c.bgAlpha, { v -> vm.update { it.copy(bgAlpha = (v * 20).roundToInt() / 20f) } }, valueRange = 0.3f..1f, colors = sliderColors)
-        }
-        Column {
-            FieldLabel(stringResource(R.string.setup_countdown_before))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OverlayConfig.COUNTDOWNS.forEach { s ->
-                    ChoiceChip(if (s == 0) stringResource(R.string.setup_countdown_now) else stringResource(R.string.setup_seconds_short, s), c.countdownSec == s, { vm.update { it.copy(countdownSec = s) } }, Modifier.weight(1f))
-                }
-            }
         }
         Column {
             FieldLabel(stringResource(R.string.setup_loop))

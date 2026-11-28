@@ -103,27 +103,14 @@
     <string name="setup_save">Lưu thiết lập</string>
     <string name="setup_font_size">Cỡ chữ</string>
     <string name="setup_size_pt">%1$d pt</string>
-    <string name="setup_size_medium">Vừa</string>
-    <string name="setup_size_large">Lớn</string>
-    <string name="setup_size_xlarge">Rất lớn</string>
-    <string name="setup_size_desc">Cỡ chữ %1$s</string>
     <string name="setup_speed">Tốc độ đọc</string>
     <string name="setup_speed_slow">Chậm, rõ ràng</string>
     <string name="setup_speed_fast">Nhanh</string>
     <string name="setup_speed_normal">Nói chuyện bình thường</string>
     <string name="setup_wpm">%1$d từ/phút</string>
     <string name="setup_speed_desc">Tốc độ đọc, %1$d từ/phút</string>
-    <string name="setup_background">Nền</string>
-    <string name="setup_bg_clear">Trong</string>
-    <string name="setup_bg_medium">Mờ vừa</string>
-    <string name="setup_bg_dark">Tối</string>
     <string name="setup_percent">%1$d%%</string>
     <string name="setup_text_color">Màu chữ</string>
-    <string name="setup_countdown">Đếm ngược %1$d giây</string>
-    <string name="setup_countdown_hint">Kịp chuẩn bị trước khi chữ chạy</string>
-    <string name="setup_advanced">Nâng cao</string>
-    <string name="setup_collapse">Thu gọn</string>
-    <string name="setup_expand">Mở rộng</string>
     <string name="setup_mode_text">Văn bản</string>
     <string name="setup_mode_cards">Thẻ</string>
     <string name="setup_layout_landscape">Ngang</string>
@@ -170,7 +157,6 @@
 
     <!-- Components -->
     <string name="step_n_desc">Bước %1$d</string>
-    <string name="setup_size_glyph">A</string>
 
     <!-- Floating window (overlay) -->
     <string name="overlay_state_finished">hết kịch bản</string>
@@ -345,8 +331,8 @@
     <string name="weblink_editing">Đang soạn trên %1$s</string>
     <string name="weblink_idle">Chưa có trình duyệt nào đang mở link.</string>
     <string name="weblink_offline">Không kết nối được máy chủ. Kiểm tra mạng của điện thoại.</string>
-    <string name="weblink_renew">Tạo link mới</string>
-    <string name="weblink_renew_confirm_title">Tạo link mới?</string>
+    <string name="weblink_renew">Thay link mới</string>
+    <string name="weblink_renew_confirm_title">Thay link mới?</string>
     <string name="weblink_renew_confirm_body">Link hiện tại sẽ hết tác dụng ngay, trình duyệt đang mở link bị ngắt. Dùng khi bạn lỡ chia sẻ link cho người khác.</string>
     <string name="weblink_renew_done">Đã tạo link mới. Link cũ không còn dùng được.</string>
     <string name="web_relay_not_configured">Bản build này chưa cấu hình soạn trên trình duyệt. Đặt tele.webHost trong gradle.properties và triển khai trang web cùng server chuyển tiếp (thư mục web/, server/).</string>

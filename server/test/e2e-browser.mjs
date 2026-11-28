@@ -138,7 +138,7 @@ try {
   await call('Page.reload');
   const hello4 = await nextWire(phone, perm, permK, 'hello');
   await sendWire(phone, perm, permK, { type: 'state', title: 'Live tối nay', body: 'Giá mới: 199k – tặng quà', cards: ['Ý 1', 'Ý 2'], mode: 'CARDS', rev: 102, linked: true }, hello4.from);
-  check(await waitFor(`document.getElementById('tab-cards').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('#cards input').length === 2`, 'tab Thẻ'), 'sau khi tải lại: hiện đúng 2 thẻ từ điện thoại');
+  check(await waitFor(`document.getElementById('tab-cards').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('#cards .card-input').length === 2`, 'tab Thẻ'), 'sau khi tải lại: hiện đúng 2 thẻ từ điện thoại');
 
   log('F. Tạo link mới (thu hồi) → trang báo link hết tác dụng');
   phone.send({ t: 'unhost', room: perm, kick: true });

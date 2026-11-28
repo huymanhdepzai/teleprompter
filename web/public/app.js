@@ -153,6 +153,10 @@ function showView(id) {
   VIEWS.forEach((v) => { $(v).hidden = v !== id; });
   document.body.dataset.view = id;
   if (id !== 'view-pair') $('qr-jump').hidden = true;
+  // Ô thẻ vẽ khi trình soạn còn ẩn thì chưa đo được chiều cao: đo lại khi trình soạn hiện ra.
+  if (id === 'view-editor') fitAllCards();
+  // Đổi màn thì việc có báo về điện thoại hay không cũng đổi.
+  updateConnNotice();
 }
 
 // Trang chờ dài: khi cuộn khỏi mã QR thì hiện nút "Hiện mã QR" trên thanh trên.
@@ -175,8 +179,91 @@ function setPill(kindName, text) {
   $('pill-text').textContent = text;
 }
 
+// ───────────────────────── Thông báo kết nối (góc trên bên phải) ─────────────────────────
+// Một khung duy nhất, thay nội dung theo trạng thái:
+//  - Sự cố (mất mạng / máy chủ / điện thoại): hiện tới khi hết sự cố (người dùng có thể đóng).
+//    Máy chủ và điện thoại chờ vài giây mới báo, để chập chờn rồi tự nối lại thì không làm phiền.
+//  - Hết sự cố đã báo: đổi sang thông báo xanh, tự tắt sau vài giây.
+const ICON_WIFI_OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M14.6 10.3A10 10 0 0 1 19 12.9M2 9.3a15 15 0 0 1 4.3-2.8M11 5.1a15 15 0 0 1 11 4.2"/><circle cx="12" cy="20" r="0.6" fill="currentColor"/></svg>';
+const ICON_CLOUD = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9.5z"/><path class="spin-arc" d="M12 10.5a2.5 2.5 0 1 0 2.4 3.2"/></svg>';
+const ICON_PHONE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
+const ICON_CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+const CONN_PROBLEMS = {
+  net: { tone: 'bad', icon: ICON_WIFI_OFF, delay: 0, title: 'Mất kết nối mạng', text: 'Bản nháp vẫn lưu trên máy này và tự gửi khi có mạng.' },
+  relay: { tone: 'warn', icon: ICON_CLOUD, delay: 2500, title: 'Đang kết nối lại…', text: 'Chưa liên lạc được máy chủ. Bản nháp vẫn được giữ.' },
+  phone: { tone: 'warn', icon: ICON_PHONE, delay: 3000, title: 'Điện thoại đã ngắt kết nối', text: 'Mở app trên điện thoại (cần có mạng). Thay đổi sẽ tự gửi khi điện thoại quay lại.' },
+  phoneNever: { tone: 'warn', icon: ICON_PHONE, delay: 3000, title: 'Điện thoại chưa kết nối', text: 'Mở app trên điện thoại (cần có mạng) để đồng bộ kịch bản.' },
+};
+const CONN_RECOVERED = {
+  net: 'Đã có mạng trở lại',
+  relay: 'Đã kết nối lại máy chủ',
+  phone: 'Đã kết nối lại điện thoại',
+  phoneNever: 'Đã kết nối điện thoại',
+};
+
+let connLevel = 'init';      // trạng thái lần trước: ok | net | relay | phone | phoneNever
+let connShown = null;        // sự cố đang hiện trên khung (để biết cần báo "đã khôi phục")
+let connTimer = null;        // chờ trước khi báo sự cố
+let connHideTimer = null;
+let phoneSeen = false;       // điện thoại đã online ít nhất một lần trong phiên này
+
+function currentConnLevel() {
+  if (!navigator.onLine) return 'net';
+  if (!wsOpen) return 'relay';
+  // Chỉ báo về điện thoại khi đang ở trình soạn (trang chờ QR / chờ điện thoại đã tự giải thích).
+  if (!$('view-editor').hidden && !hostOnline) return phoneSeen ? 'phone' : 'phoneNever';
+  return 'ok';
+}
+
+function showConnNotice({ tone, icon, title, text }, autoHideMs = 0) {
+  const box = $('conn-notice');
+  clearTimeout(connHideTimer);
+  box.className = `conn-notice conn-${tone}`;
+  box.querySelector('.conn-icon').innerHTML = icon;
+  box.querySelector('.conn-title').textContent = title;
+  box.querySelector('.conn-text').textContent = text || '';
+  box.querySelector('.conn-text').hidden = !text;
+  // Đặt ngay dưới thanh trên (trên điện thoại thanh trên có thể xuống 2 dòng).
+  const bar = document.querySelector('.topbar');
+  if (bar) box.style.top = `${Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) + 10}px`;
+  box.hidden = false;
+  // Chạy lại hiệu ứng trượt vào khi đổi nội dung.
+  box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
+  if (autoHideMs) connHideTimer = setTimeout(hideConnNotice, autoHideMs);
+}
+
+function hideConnNotice() {
+  clearTimeout(connHideTimer);
+  $('conn-notice').hidden = true;
+}
+$('conn-notice').querySelector('.conn-close').addEventListener('click', hideConnNotice);
+
+function updateConnNotice() {
+  if (hostOnline) phoneSeen = true;
+  const level = currentConnLevel();
+  if (level === connLevel) return;
+  const prev = connLevel;
+  connLevel = level;
+  clearTimeout(connTimer);
+
+  if (level === 'ok') {
+    // Rời trình soạn (link bị thu hồi…) thì hết báo về điện thoại nhưng không phải là "đã kết nối lại".
+    const recovered = connShown && (!connShown.startsWith('phone') || hostOnline);
+    if (recovered) showConnNotice({ tone: 'ok', icon: ICON_CHECK, title: CONN_RECOVERED[connShown], text: '' }, 3500);
+    else if (connShown) hideConnNotice();
+    connShown = null;
+    return;
+  }
+  const p = CONN_PROBLEMS[level];
+  const show = () => { connShown = level; showConnNotice(p); };
+  // Đang hiện một sự cố khác thì đổi ngay; chưa hiện gì thì chờ hết thời gian ân hạn.
+  if (connShown || !p.delay) show(); else connTimer = setTimeout(show, p.delay);
+}
+
 /** Trạng thái kết nối trên thanh trên. */
 function renderStatus() {
+  updateConnNotice();
   if (!$('view-pair').hidden) { setPill('wait', 'Đang chờ điện thoại'); return; }
   if (!$('view-editor').hidden || waitingPhone) {
     if (!navigator.onLine) setPill('off', 'Mất kết nối');
@@ -543,7 +630,7 @@ function renderLinked() {
   $('linked-card').hidden = !on;
   $('done').hidden = on;
   $('done-hint').hidden = on;
-  if (on) $('linked-url').textContent = `${location.origin}/p/${room}#k=${roomKeyStr}`;
+  if (on) { const url = `${location.origin}/p/${room}#k=${roomKeyStr}`; $('linked-url').textContent = url; $('linked-url').title = url; }
 }
 
 function newSession(clear) {
@@ -627,7 +714,7 @@ function setEditable(on) {
   $('done').disabled = !on;
   $('file').disabled = !on;
   $('add-card').disabled = !on;
-  document.querySelectorAll('#cards input, #cards button').forEach((el) => { el.disabled = !on; });
+  document.querySelectorAll('#cards .card-input, #cards button').forEach((el) => { el.disabled = !on; });
 }
 
 function renderMode() {
@@ -637,6 +724,8 @@ function renderMode() {
   $('pane-text').hidden = cards;
   $('pane-cards').hidden = !cards;
   $('split-cards').hidden = !(cards && model.cards.every((c) => !c.trim()) && model.body.trim());
+  // Thẻ vẽ lúc đang ẩn thì chưa đo được chiều cao: đo lại khi hiện tab Thẻ.
+  if (cards) fitAllCards();
 }
 
 function renderStats() {
@@ -666,21 +755,22 @@ function renderCards(focusIndex = -1, caretEnd = true) {
     li.className = 'card-item';
     li.innerHTML = `
       <span class="card-no">Thẻ ${i + 1}</span>
-      <input class="card-input" maxlength="300" placeholder="Nhập ý chính…" aria-label="Thẻ ${i + 1}">
+      <textarea class="card-input" rows="1" maxlength="300" placeholder="Nhập ý chính…" aria-label="Thẻ ${i + 1}"></textarea>
       <span class="card-tools">
         <button type="button" class="icon-btn" data-act="up" aria-label="Đưa thẻ ${i + 1} lên" ${i === 0 ? 'disabled' : ''}>${ICON_UP}</button>
         <button type="button" class="icon-btn" data-act="down" aria-label="Đưa thẻ ${i + 1} xuống" ${i === model.cards.length - 1 ? 'disabled' : ''}>${ICON_DOWN}</button>
         <button type="button" class="icon-btn" data-act="del" aria-label="Xóa thẻ ${i + 1}">${ICON_DEL}</button>
       </span>`;
-    const input = li.querySelector('input');
+    const input = li.querySelector('.card-input');
     input.value = text;
     input.dataset.index = String(i);
     li.querySelectorAll('button').forEach((b) => { b.dataset.index = String(i); });
     list.appendChild(li);
+    fitCard(input);
   });
   if (locked) setEditable(false);
   if (focusIndex >= 0) {
-    const input = list.querySelectorAll('input')[focusIndex];
+    const input = list.querySelectorAll('.card-input')[focusIndex];
     if (input) {
       input.focus();
       const pos = caretEnd ? input.value.length : 0;
@@ -688,6 +778,14 @@ function renderCards(focusIndex = -1, caretEnd = true) {
     }
   }
 }
+
+/** Ô thẻ tự cao theo nội dung để ý dài xuống dòng và hiện đủ (mỗi thẻ vẫn là một đoạn, Enter tách thẻ). */
+function fitCard(el) {
+  if (!el.offsetParent) return;   // đang ẩn: đo lại khi hiện (showView, renderMode)
+  el.style.height = 'auto';
+  el.style.height = `${el.scrollHeight}px`;
+}
+function fitAllCards() { document.querySelectorAll('#cards .card-input').forEach(fitCard); }
 
 function insertCards(at, texts) {
   const space = MAX_CARDS - model.cards.length;
@@ -869,9 +967,27 @@ function bindEvents() {
   list.addEventListener('input', (e) => {
     const i = Number(e.target.dataset.index);
     if (Number.isNaN(i)) return;
+    // Thẻ là một đoạn liền: nếu lọt ký tự xuống dòng (gõ tắt, kéo thả) thì đổi thành dấu cách.
+    if (e.target.value.includes('\n')) {
+      const pos = e.target.selectionStart;
+      e.target.value = e.target.value.replace(/\r?\n/g, ' ');
+      e.target.setSelectionRange(pos, pos);
+    }
     model.cards[i] = e.target.value;
+    fitCard(e.target);
     onEdit();
   });
+  // Khung thẻ đổi độ rộng (xoay máy, kéo cửa sổ) hoặc font web tải xong thì số dòng mỗi thẻ đổi: đo lại.
+  if ('ResizeObserver' in window) {
+    let lastWidth = 0;
+    new ResizeObserver(([e]) => {
+      const w = Math.round(e.contentRect.width);
+      if (w !== lastWidth) { lastWidth = w; fitAllCards(); }
+    }).observe(list);
+  } else {
+    window.addEventListener('resize', fitAllCards);
+  }
+  document.fonts?.ready.then(fitAllCards);
   list.addEventListener('keydown', (e) => {
     if (!e.target.matches('.card-input')) return;
     const i = Number(e.target.dataset.index);
@@ -956,8 +1072,15 @@ function bindEvents() {
 
   $('done').addEventListener('click', finish);
   $('linked-copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('linked-url').textContent); toast('Đã sao chép link.'); }
-    catch { toast('Không sao chép được. Hãy chọn link rồi nhấn Ctrl + C.'); }
+    const btn = $('linked-copy');
+    try {
+      await navigator.clipboard.writeText($('linked-url').textContent);
+      // Phản hồi ngay trên nút: xanh + "Đã chép" trong 2 giây.
+      btn.classList.add('done');
+      btn.querySelector('.copy-label').textContent = 'Đã chép';
+      clearTimeout(btn.timer);
+      btn.timer = setTimeout(() => { btn.classList.remove('done'); btn.querySelector('.copy-label').textContent = 'Sao chép'; }, 2000);
+    } catch { toast('Không sao chép được. Hãy chọn link rồi nhấn Ctrl + C.'); }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !$('view-editor').hidden) {

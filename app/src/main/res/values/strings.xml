@@ -132,13 +132,9 @@
     <!-- Font size in points -->
     <string name="setup_size_pt">%1$d pt</string>
     <!-- Text size option -->
-    <string name="setup_size_medium">Medium</string>
     <!-- Text size option -->
-    <string name="setup_size_large">Large</string>
     <!-- Text size option -->
-    <string name="setup_size_xlarge">Extra large</string>
     <!-- Screen reader label for a text size option; %1$s = Medium/Large/Extra large -->
-    <string name="setup_size_desc">Text size %1$s</string>
     <string name="setup_speed">Reading speed</string>
     <string name="setup_speed_slow">Slow and clear</string>
     <string name="setup_speed_fast">Fast</string>
@@ -147,20 +143,11 @@
     <string name="setup_wpm">%1$d words/min</string>
     <string name="setup_speed_desc">Reading speed, %1$d words per minute</string>
     <!-- Opacity of the dark background behind the floating text -->
-    <string name="setup_background">Background</string>
     <!-- Background opacity option: mostly transparent -->
-    <string name="setup_bg_clear">Clear</string>
     <!-- Background opacity option -->
-    <string name="setup_bg_medium">Medium</string>
     <!-- Background opacity option: nearly opaque -->
-    <string name="setup_bg_dark">Dark</string>
     <string name="setup_percent">%1$d%%</string>
     <string name="setup_text_color">Text color</string>
-    <string name="setup_countdown">%1$d-second countdown</string>
-    <string name="setup_countdown_hint">Gives you time to get ready before the text scrolls</string>
-    <string name="setup_advanced">Advanced</string>
-    <string name="setup_collapse">Collapse</string>
-    <string name="setup_expand">Expand</string>
     <!-- Script format: continuous scrolling text -->
     <string name="setup_mode_text">Text</string>
     <!-- Script format: key-point cards -->
@@ -221,7 +208,6 @@
     <!-- Components -->
     <string name="step_n_desc">Step %1$d</string>
     <!-- Letter shown at three sizes on the text-size buttons; use the first letter of your alphabet -->
-    <string name="setup_size_glyph">A</string>
 
     <!-- Floating window (overlay) -->
     <!-- Lowercase status after the percentage in the floating window header, e.g. '40% · paused' -->
@@ -443,8 +429,8 @@
     <string name="weblink_editing">Editing now in %1$s</string>
     <string name="weblink_idle">No browser has the link open right now.</string>
     <string name="weblink_offline">Can\'t reach the server. Check your internet connection.</string>
-    <string name="weblink_renew">Create a new link</string>
-    <string name="weblink_renew_confirm_title">Create a new link?</string>
+    <string name="weblink_renew">Replace link</string>
+    <string name="weblink_renew_confirm_title">Replace link?</string>
     <string name="weblink_renew_confirm_body">The current link stops working right away and any browser using it is disconnected. Use this if you shared the link by mistake.</string>
     <string name="weblink_renew_done">New link created. The old link no longer works.</string>
     <string name="web_relay_not_configured">Web editing isn\'t set up for this build. Set tele.webHost in gradle.properties and deploy the website and the relay server (web/, server/).</string>

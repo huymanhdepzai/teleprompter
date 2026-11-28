@@ -58,7 +58,7 @@ android {
         // Server chuyển tiếp cho "Soạn trên trình duyệt" (server/). Mặc định cùng tên miền với trang web.
         buildConfigField("String", "RELAY_URL", "\"${prop("tele.relayUrl", "wss://${prop("tele.webHost", "tele-vn.web.app")}/ws")}\"")
         buildConfigField("int", "AI_DAILY_LIMIT", prop("tele.aiDailyLimit", "5"))
-        buildConfigField("String", "AI_MODEL", "\"${prop("tele.aiModel", "gemini-3.8-flash")}\"")
+        buildConfigField("String", "AI_MODEL", "\"${prop("tele.aiModel", "gemini-3.1-flash-lite")}\"")
         buildConfigField("boolean", "FIREBASE_CONFIGURED", hasFirebaseConfig.toString())
 
         // Chỉ giữ arm64 + armeabi cho PdfBox (không có mã native) – giữ APK nhỏ.
