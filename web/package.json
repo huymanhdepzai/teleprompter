@@ -1,0 +1,16 @@
+{
+  "name": "tele-web",
+  "private": true,
+  "description": "W01 – trang web soạn kịch bản + Firestore Security Rules cho Floating Teleprompter",
+  "type": "module",
+  "scripts": {
+    "serve": "firebase emulators:start --project demo-tele",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-tele \"node --test test/rules.test.js\"",
+    "deploy": "firebase deploy --only hosting,firestore",
+    "deploy:rules": "firebase deploy --only firestore"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "firebase": "^12.0.0"
+  }
+}

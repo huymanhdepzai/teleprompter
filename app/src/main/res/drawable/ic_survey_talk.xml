@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Biểu tượng khảo sát "talk" (thiết kế v2), nét 1.8 màu Primary. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M4.8,4h14.4a1.8,1.8 0 0 1 1.8,1.8v8.4a1.8,1.8 0 0 1 -1.8,1.8h-14.4a1.8,1.8 0 0 1 -1.8,-1.8v-8.4a1.8,1.8 0 0 1 1.8,-1.8z"
+        android:strokeColor="#D63A12"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M12 16v4M8 20h8M7.5 12l3-3 2.5 2 3.5-3.5"
+        android:strokeColor="#D63A12"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

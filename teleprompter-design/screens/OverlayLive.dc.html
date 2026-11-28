@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>S15 · Cửa sổ nổi khi đang live (v2)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style data-tokens>
+/* =====================================================================
+   Floating Teleprompter – Design tokens v2 "Studio Ember"
+   Nguồn duy nhất cho màu, bóng, bo góc, chuyển động của screens/*.dc.html.
+   Script tools/inject-tokens.py chép file này vào <style data-tokens> của từng màn.
+   Ánh xạ sang Compose: theme/Color.kt, Shape.kt, Type.kt, Motion.kt.
+   ===================================================================== */
+:root {
+  /* Nền & bề mặt: trắng ngà ấm, không dùng viền để chia khối mà dùng bóng rất nhẹ */
+  --bg: #F7F6F3;
+  --surface: #FFFFFF;
+  --sunken: #EFEDE8;          /* ô tìm kiếm, rãnh nút phân đoạn */
+  --hairline: #E8E5DF;        /* chỉ dùng làm đường kẻ trong nhóm, không làm viền thẻ */
+
+  /* Chữ (đều ≥ 4.5:1 trên --bg và --surface, trừ --ink-3 chỉ dùng cho icon trang trí) */
+  --ink: #16181D;
+  --ink-2: #5E6472;
+  --ink-3: #9A9FA9;
+
+  /* Thương hiệu: giữ đỏ cam, thêm dải chuyển sắc cho đúng MỘT điểm nhấn mỗi màn */
+  --ember: #D63A12;
+  --ember-press: #B42F0C;
+  --ember-soft: #FCEDE6;
+  --ember-on-dark: #FF8A5C;
+  --ember-grad: linear-gradient(135deg, #E24B1A 0%, #D63A12 50%, #C8330D 100%);
+
+  /* Trạng thái */
+  --success: #067647;  --success-bg: #E7F5EC;
+  --live: #E5372B;
+  --notice: #7A5600;   --notice-bg: #FFF4D1;
+  --fill-bg: #FFE58A;  --fill-ink: #5C4300;
+
+  /* Cửa sổ nổi (luôn tối, kính mờ) */
+  --glass: rgba(14, 16, 20, 0.74);
+  --glass-strong: rgba(14, 16, 20, 0.86);
+  --glass-line: rgba(255, 255, 255, 0.10);
+  --glass-control: rgba(255, 255, 255, 0.12);
+
+  /* Độ nổi: 3 bậc, bóng nhiều lớp để mềm, không gắt */
+  --e1: 0 1px 2px rgba(22, 24, 29, 0.04), 0 2px 10px rgba(22, 24, 29, 0.05);
+  --e2: 0 2px 6px rgba(22, 24, 29, 0.05), 0 12px 32px rgba(22, 24, 29, 0.09);
+  --e3: 0 -6px 40px rgba(22, 24, 29, 0.16);
+  --e-ember: 0 8px 22px rgba(214, 58, 18, 0.30), 0 2px 6px rgba(214, 58, 18, 0.18);
+
+  /* Bo góc */
+  --r-sm: 12px; --r-md: 16px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+
+  /* Chuyển động (tương ứng Motion.kt) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --d-micro: 120ms; --d-short: 200ms; --d-med: 320ms; --d-long: 480ms;
+  --stagger: 45ms;
+}
+
+/* ---------- Nền tảng ---------- */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: #DAD7D0; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+.screen {
+  width: 390px; height: 844px; position: relative; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  font-feature-settings: "tnum" 1;  /* số đều cột: %, phút, từ/phút không nhảy */
+  display: flex; flex-direction: column;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- Chữ ---------- */
+.display  { font-size: 30px; line-height: 38px; font-weight: 700; letter-spacing: -0.6px; margin: 0; }
+.headline { font-size: 26px; line-height: 34px; font-weight: 700; letter-spacing: -0.4px; margin: 0; }
+.title    { font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.2px; margin: 0; }
+.body     { font-size: 16px; line-height: 24px; color: var(--ink-2); margin: 0; }
+.eyebrow  { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-2); margin: 0; }
+.caption  { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+
+/* ---------- Nút ---------- */
+.btn {
+  height: 56px; border: 0; border-radius: var(--r-pill); padding: 0 24px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-size: 17px; font-weight: 600; cursor: pointer;
+  transition: transform var(--d-micro) var(--ease-standard), box-shadow var(--d-short) var(--ease-standard), background-color var(--d-short);
+}
+.btn:active, .press:active { transform: scale(0.97); }
+.btn-primary { background: var(--ember-grad); color: #FFFFFF; box-shadow: var(--e-ember); }
+.btn-primary:active { box-shadow: 0 3px 10px rgba(214, 58, 18, 0.28); }
+.btn-tonal { background: var(--ember-soft); color: var(--ember-press); }
+.btn-quiet { background: var(--surface); color: var(--ink); box-shadow: var(--e1); }
+.btn-text { height: 44px; padding: 0 12px; background: transparent; color: var(--ink-2); font-size: 15px; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: var(--r-pill); border: 0; flex: none;
+  display: flex; align-items: center; justify-content: center; background: transparent; cursor: pointer;
+  transition: transform var(--d-micro) var(--ease-standard), background-color var(--d-short);
+}
+.icon-btn:active { transform: scale(0.92); background: rgba(22, 24, 29, 0.06); }
+.icon-btn.raised { background: var(--surface); box-shadow: var(--e1); }
+.play {
+  width: 48px; height: 48px; border-radius: var(--r-pill); border: 0; flex: none; cursor: pointer;
+  background: var(--ember-soft); display: flex; align-items: center; justify-content: center;
+  transition: transform var(--d-micro) var(--ease-standard), background-color var(--d-short);
+}
+.play:active { transform: scale(0.9); background: #F8DCCF; }
+
+/* ---------- Bề mặt ---------- */
+.card { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--e1); }
+.group { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--e1); padding: 0 16px; }
+.row { display: flex; align-items: center; gap: 14px; min-height: 60px; }
+.group .row + .row { border-top: 1px solid var(--hairline); }
+.tile { width: 40px; height: 40px; border-radius: var(--r-sm); flex: none; display: flex; align-items: center; justify-content: center; background: var(--sunken); }
+.tag { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; background: var(--sunken); color: var(--ink-2); }
+.chip {
+  height: 40px; padding: 0 14px; border-radius: var(--r-pill); border: 0; white-space: nowrap; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600;
+  background: var(--surface); box-shadow: var(--e1);
+  transition: transform var(--d-micro) var(--ease-standard);
+}
+.chip:active { transform: scale(0.96); }
+.chip.accent { background: var(--ember-soft); color: var(--ember-press); box-shadow: none; }
+.field { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: var(--r-md); background: var(--sunken); color: var(--ink-2); }
+.field input { border: 0; outline: 0; background: transparent; flex: 1; font-size: 16px; color: var(--ink); }
+.field input::placeholder { color: var(--ink-2); }
+
+/* ---------- Nút phân đoạn: thanh trượt chạy theo lựa chọn ---------- */
+.seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 14px; background: var(--sunken); }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { position: relative; z-index: 1; height: 40px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; color: var(--ink-2); cursor: pointer; transition: color var(--d-short); }
+.seg input:checked + label { color: var(--ink); font-weight: 600; }
+.seg .thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; border-radius: 10px; background: var(--surface); box-shadow: 0 1px 3px rgba(22, 24, 29, 0.10), 0 2px 8px rgba(22, 24, 29, 0.06); transition: transform var(--d-med) var(--ease-spring); width: calc((100% - 8px) / var(--n, 2)); }
+.seg:has(input:nth-of-type(2):checked) .thumb { transform: translateX(100%); }
+.seg:has(input:nth-of-type(3):checked) .thumb { transform: translateX(200%); }
+
+/* ---------- Công tắc ---------- */
+.switch { position: relative; width: 52px; height: 32px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch span { position: absolute; inset: 0; border-radius: var(--r-pill); background: #CFCBC3; transition: background-color var(--d-short) var(--ease-standard); }
+.switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); transition: transform var(--d-med) var(--ease-spring); }
+.switch input:checked + span { background: var(--ember); }
+.switch input:checked + span::after { transform: translateX(20px); }
+
+/* ---------- Chuyển động khi vào màn ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.92); } 100% { opacity: 1; transform: none; } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(229, 55, 43, 0.55); } 70% { box-shadow: 0 0 0 8px rgba(229, 55, 43, 0); } 100% { box-shadow: 0 0 0 0 rgba(229, 55, 43, 0); } }
+.rise { opacity: 0; animation: rise var(--d-long) var(--ease-enter) forwards; animation-delay: calc(var(--i, 0) * var(--stagger) + 60ms); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); flex: none; animation: pulse 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+</style>
+<style>
+.bg { position: absolute; inset: 0; background: radial-gradient(120% 70% at 30% 20%, #6B5E57 0%, #3A3532 45%, #1D1B1A 100%); }
+.bubble { align-self: flex-start; padding: 6px 10px; border-radius: 12px; background: rgba(0,0,0,0.35); font-size: 13px; color: #FFFFFF; }
+
+/* Cửa sổ nổi: kính mờ, bo 24, viền sáng rất mảnh. Mở ra bằng "pop" (thu phóng 0.92 → 1). */
+.panel { position: absolute; left: 12px; right: 12px; top: 64px; border-radius: 24px; color: #FFFFFF;
+  background: var(--glass); backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 0 0 1px var(--glass-line) inset, 0 18px 48px rgba(0,0,0,0.35);
+  animation: pop var(--d-long) var(--ease-spring) both; }
+.screen:has(#playing:not(:checked)) .panel { background: var(--glass-strong); }
+.grip { width: 36px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.35); margin: 8px auto 0; }
+.pill { height: 32px; padding: 0 12px; border-radius: var(--r-pill); background: var(--glass-control); display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; border: 0; color: #FFFFFF; cursor: pointer; }
+.ctl { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--glass-control); display: grid; place-items: center; cursor: pointer; transition: transform var(--d-micro) var(--ease-standard); }
+.ctl:active { transform: scale(0.9); }
+.main-ctl { position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--ember-grad); box-shadow: 0 8px 22px rgba(214,58,18,0.45); transition: transform var(--d-micro) var(--ease-standard); }
+.main-ctl:active { transform: scale(0.92); }
+.main-ctl input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+/* Biểu tượng Phát ⇄ Dừng xoay-mờ chéo nhau thay vì đổi cứng */
+.main-ctl svg { grid-area: 1 / 1; transition: opacity var(--d-short) var(--ease-standard), transform var(--d-med) var(--ease-spring); }
+#playing:checked ~ .i-play, #playing:not(:checked) ~ .i-pause { opacity: 0; transform: scale(0.6) rotate(-45deg); }
+/* Tiến độ chế độ Thẻ: mỗi thẻ một đoạn, đoạn hiện tại đầy dần */
+.segs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 14px 18px 0; }
+.segs span { height: 4px; border-radius: 2px; background: rgba(255,255,255,0.18); overflow: hidden; }
+.segs .done { background: var(--ember-on-dark); }
+@keyframes fill { from { width: 0; } to { width: 100%; } }
+.segs .now::before { content: ""; display: block; height: 100%; width: 0; background: var(--ember-on-dark); animation: fill 9s linear 0.6s forwards; }
+.screen:has(#playing:not(:checked)) .segs .now::before { animation-play-state: paused; }
+.card-now { animation: rise var(--d-med) var(--ease-enter) 250ms both; }
+
+/* Gợi ý cử chỉ hai ngón: chỉ hiện lần đầu, tự ẩn sau 4 giây */
+@keyframes coach { 0%, 4% { opacity: 0; transform: translateY(8px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.coach { position: absolute; left: 45px; top: 420px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--r-md); background: rgba(255,255,255,0.95); color: var(--ink); font-size: 13px; line-height: 18px; box-shadow: var(--e2); width: 300px; animation: coach 6s var(--ease-standard) both; }
+</style>
+</helmet>
+<div class="screen" style="color: #FFFFFF">
+  <div class="bg" aria-hidden="true"></div>
+
+  <div aria-hidden="true" style="position: absolute; top: 20px; left: 16px; display: flex; gap: 8px; align-items: center">
+    <span style="padding: 4px 10px; border-radius: 8px; background: var(--live); font-size: 12px; font-weight: 700">LIVE</span>
+    <span style="padding: 4px 10px; border-radius: 8px; background: rgba(0,0,0,0.35); font-size: 12px">1,2K đang xem</span>
+  </div>
+  <div aria-hidden="true" style="position: absolute; left: 16px; bottom: 110px; display: flex; flex-direction: column; gap: 6px; width: 240px">
+    <span class="bubble">Lan Anh: giá bao nhiêu vậy shop</span>
+    <span class="bubble">Minh: da dầu dùng được ko</span>
+    <span class="bubble">Thu: chốt 2 chai</span>
+  </div>
+
+  <!-- Đầu cửa sổ chỉ còn 3 thứ: trạng thái, tốc độ (chạm để mở chỉnh nhanh), đóng.
+       Kéo bằng thanh nắm ở giữa hoặc bằng hai ngón bất kỳ đâu. -->
+  <section class="panel" aria-label="Cửa sổ nổi kịch bản">
+    <div class="grip" aria-label="Kéo để di chuyển" role="img"></div>
+    <div style="display: flex; align-items: center; gap: 6px; padding: 6px 8px 0 14px">
+      <span class="pill" style="background: transparent; padding: 0; font-weight: 500; color: rgba(255,255,255,0.8)"><span class="live-dot"></span>Thẻ 3/6</span>
+      <span style="flex: 1"></span>
+      <button type="button" class="pill" aria-label="Tốc độ 140 từ mỗi phút, chạm để chỉnh">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 14l4-5"/><path d="M4 18a8 8 0 1 1 16 0"/></svg>140 từ/ph
+      </button>
+      <a href="Main.dc.html" class="icon-btn" aria-label="Đóng cửa sổ nổi" style="width: 40px; height: 40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+
+    <div style="padding: 10px 20px 0; min-height: 124px">
+      <div class="card-now" style="display: flex; gap: 12px">
+        <span style="width: 4px; border-radius: 2px; background: var(--ember-on-dark); flex: none" aria-hidden="true"></span>
+        <p style="margin: 0; font-size: 25px; line-height: 34px; font-weight: 700; letter-spacing: -0.2px">Kem chống nắng 50ml: thấm nhanh, không bết</p>
+      </div>
+      <p style="margin: 12px 0 0 16px; font-size: 16px; line-height: 22px; color: rgba(255,255,255,0.55)">Tiếp: Giá [GIÁ], giảm 30% cho 50 đơn đầu</p>
+    </div>
+
+    <div class="segs" aria-hidden="true"><span class="done"></span><span class="done"></span><span class="now"></span><span></span><span></span><span></span></div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 24px; padding: 14px 0 16px">
+      <button type="button" class="ctl" aria-label="Thẻ trước"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M6 5h2v14H6zM20 6.3v11.4a.8.8 0 0 1-1.2.7L10 12.7a.8.8 0 0 1 0-1.4l8.8-5.7a.8.8 0 0 1 1.2.7z"/></svg></button>
+      <label class="main-ctl" aria-label="Phát hoặc tạm dừng">
+        <input type="checkbox" id="playing" checked>
+        <svg class="i-pause" width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+        <svg class="i-play" width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>
+      </label>
+      <button type="button" class="ctl" aria-label="Thẻ sau"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M16 5h2v14h-2zM4 6.3v11.4a.8.8 0 0 0 1.2.7L14 12.7a.8.8 0 0 0 0-1.4L5.2 5.6A.8.8 0 0 0 4 6.3z"/></svg></button>
+    </div>
+  </section>
+
+  <div class="coach" role="status">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--ember)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V4a1.5 1.5 0 0 1 3 0v7.5"/><path d="M14 11V6.5a1.5 1.5 0 0 1 3 0v6.5c0 4-2.5 7-6 7-2.6 0-4.2-1.3-5.4-3.4L4 13.4a1.5 1.5 0 0 1 2.6-1.5L8 14"/></svg>
+    <span><b style="font-weight: 600">Dùng hai ngón tay</b><br>Kéo để di chuyển, chụm/mở để thu nhỏ/phóng to.</span>
+  </div>
+
+  <p style="position: absolute; left: 16px; right: 16px; bottom: 28px; margin: 0; text-align: center; font-size: 12px; color: rgba(255,255,255,0.6)">Màn hình nền: ứng dụng livestream của bạn (minh họa)</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

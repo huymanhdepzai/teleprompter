@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trang web soạn kịch bản</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#D63A12;text-decoration:none}a:hover{color:#B42F0C}
+</style>
+</helmet>
+<div style="min-height: 800px; box-sizing: border-box; background: #F6F7F9; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #14161A; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #E4E7EC">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700">
+      <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 9px; background: #D63A12; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h7"></path></svg></span>
+      Soạn kịch bản
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #E6F6EC; color: #067647; font-size: 14px; font-weight: 600">
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #12B76A"></span>Đã kết nối điện thoại
+    </div>
+    <span style="margin-left: auto; font-size: 14px; color: #5B6270">Đã gửi sang điện thoại ✓ vài giây trước</span>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <section style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 20px; padding: 24px">
+      <label for="title" style="display: block; font-size: 13px; font-weight: 600; color: #5B6270; margin-bottom: 6px">Tên kịch bản</label>
+      <input id="title" value="Live tối thứ 6 – Kem chống nắng" style="width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #E4E7EC; outline: 0; font: inherit; font-size: 26px; font-weight: 700; padding: 0 0 12px; color: #14161A">
+
+      <div role="group" aria-label="Kiểu kịch bản" style="display: inline-flex; gap: 4px; padding: 4px; margin: 18px 0 14px; background: #E9ECF1; border-radius: 12px">
+        <button type="button" aria-pressed="true" style="height: 36px; padding: 0 16px; border: 0; border-radius: 9px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; box-shadow: 0 1px 3px rgba(20,22,26,0.12); cursor: pointer">Văn bản cuộn</button>
+        <button type="button" aria-pressed="false" style="height: 36px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font: inherit; font-size: 14px; color: #4A5160; cursor: pointer">Thẻ ý chính</button>
+      </div>
+
+      <label for="body" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Nội dung kịch bản</label>
+      <textarea id="body" rows="13" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; resize: vertical; font: inherit; font-size: 18px; line-height: 30px; color: #14161A; background: transparent">Chào cả nhà, ai đang ngại nắng gắt thì ở lại 2 phút nha.
+
+Da dầu bôi kem hay bết, đổ mồ hôi là trôi. Hôm nay mình giới thiệu [TÊN SẢN PHẨM], chai 50ml, thấm nhanh, không bết.
+
+Giá [GIÁ], tối nay giảm 30% cho 50 đơn đầu tiên, tặng kèm mút tán cho mọi đơn.
+
+Ai muốn lấy thì bấm giỏ hàng số 1 nhé, mình đọc tên từng bạn chốt đơn…</textarea>
+    </section>
+
+    <aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 20px; padding: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div><div style="font-size: 28px; font-weight: 700">186</div><div style="font-size: 13px; color: #5B6270">từ</div></div>
+        <div><div style="font-size: 28px; font-weight: 700">1:20</div><div style="font-size: 13px; color: #5B6270">phút đọc ở 140 từ/phút</div></div>
+      </div>
+
+      <div style="border: 1.5px dashed #FFC2AC; background: #FFF5F0; border-radius: 20px; padding: 20px; text-align: center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D63A12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"></path></svg>
+        <div style="margin-top: 8px; font-size: 15px; font-weight: 600">Kéo tệp Word, TXT vào đây</div>
+        <div style="margin-top: 4px; font-size: 13px; color: #4A5160">hoặc <a href="#body">chọn tệp từ máy</a></div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 20px; padding: 20px; font-size: 14px; line-height: 21px; color: #3D4452">
+        <div style="font-weight: 600; color: #14161A; margin-bottom: 6px">Mẹo</div>
+        Mỗi đoạn xuống dòng sẽ là một nhịp nghỉ khi đọc. Dán từ Word hay ChatGPT đều giữ nguyên xuống dòng.
+      </div>
+
+      <button type="button" style="height: 56px; border: 0; border-radius: 16px; background: #D63A12; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Xong, dùng trên điện thoại</button>
+      <div style="text-align: center; font-size: 13px; color: #5B6270">hoặc nhấn Ctrl + Enter</div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

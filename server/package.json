@@ -1,0 +1,17 @@
+{
+  "name": "teleppapp-relay",
+  "private": true,
+  "description": "Server chuyển tiếp WebSocket cho chức năng soạn trên trình duyệt (cách C): không lưu nội dung, mã hóa đầu cuối ở hai đầu.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/relay.test.js test/link.test.js",
+    "test:e2e": "node test/e2e-browser.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

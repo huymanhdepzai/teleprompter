@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tạo bằng AI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#14161A;text-decoration:none}a:hover{color:#14161A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F9; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #14161A; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 8px; padding: 16px 12px 4px">
+    <a href="CreateSheet.dc.html" aria-label="Quay lại" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 style="margin: 0; font-size: 22px; font-weight: 700; flex: 1">Tạo bằng AI</h1>
+    <span style="font-size: 13px; color: #5B6270; padding-right: 8px">Còn 4/5 lượt hôm nay</span>
+  </header>
+
+  <div style="flex: 1; padding: 8px 20px 0; display: flex; flex-direction: column; gap: 18px">
+    <div>
+      <div style="font-size: 15px; font-weight: 600; margin-bottom: 8px">Bạn quay gì?</div>
+      <div role="group" aria-label="Loại nội dung" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #E9ECF1; border-radius: 14px">
+        <sc-for list="{{kinds}}" as="k" hint-placeholder-count="2">
+          <button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="{{k.style}}"><span style="display: block; font-size: 15px; font-weight: 600">{{k.label}}</span><span style="display: block; font-size: 12px; font-weight: 400">{{k.sub}}</span></button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <label for="idea" style="display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px">Kể vài ý về sản phẩm</label>
+      <div style="background: #FFFFFF; border: 1.5px solid #D63A12; border-radius: 16px; padding: 14px 14px 10px">
+        <textarea id="idea" rows="6" style="width: 100%; box-sizing: border-box; border: 0; outline: 0; resize: none; font: inherit; font-size: 16px; line-height: 24px; color: #14161A; background: transparent">Kem chống nắng [TÊN SẢN PHẨM], chai 50ml, giá [GIÁ], tối nay giảm 30% cho 50 đơn đầu, tặng kèm mút tán. Hợp da dầu, không bết.</textarea>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px">
+          <span style="font-size: 12px; color: #5B6270">142/2000</span>
+          <button type="button" aria-label="Nói thay vì gõ" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 0; background: #FFF0EA; color: #D63A12; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D63A12" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>Nói</button>
+        </div>
+      </div>
+      <div style="margin-top: 10px; font-size: 13px; color: #5B6270">Thêm nhanh:</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+        <button type="button" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #D5D9E0; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">+ Giá và ưu đãi</button>
+        <button type="button" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #D5D9E0; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">+ Ai nên dùng</button>
+        <button type="button" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #D5D9E0; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">+ Cách chốt đơn</button>
+        <button type="button" style="height: 36px; padding: 0 12px; border-radius: 18px; border: 1px solid #D5D9E0; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">+ Giọng điệu</button>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size: 15px; font-weight: 600; margin-bottom: 8px">Dài khoảng</div>
+      <div style="display: flex; gap: 8px">
+        <sc-for list="{{lens}}" as="l" hint-placeholder-count="3">
+          <button type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="{{l.style}}">{{l.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 12px 20px 28px">
+    <p style="margin: 0 0 10px; font-size: 12px; line-height: 18px; color: #5B6270; text-align: center">AI không tự thêm giá hay con số bạn chưa nhập.</p>
+    <a href="AiPreview.dc.html" style="height: 56px; border-radius: 16px; background: #D63A12; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path></svg>Viết kịch bản</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { kind: 'live', len: '3' }; }
+  renderVals() {
+    const kinds = [{ id: 'live', label: 'Livestream', sub: 'Chia thành thẻ ý chính' }, { id: 'short', label: 'Video ngắn', sub: 'Văn bản cuộn liền' }];
+    const lens = [{ id: '0.5', label: '30 giây' }, { id: '1', label: '1 phút' }, { id: '3', label: '3 phút' }];
+    const seg = 'padding: 10px 8px; border: 0; border-radius: 11px; font: inherit; cursor: pointer; text-align: center; ';
+    const chip = 'flex: 1; height: 44px; border-radius: 12px; font: inherit; font-size: 15px; cursor: pointer; ';
+    return {
+      kinds: kinds.map(k => { const on = this.state.kind === k.id; return { label: k.label, sub: k.sub, on: on ? 'true' : 'false', style: seg + (on ? 'background: #FFFFFF; color: #14161A; box-shadow: 0 1px 3px rgba(20,22,26,0.12)' : 'background: transparent; color: #4A5160'), pick: () => this.setState({ kind: k.id }) }; }),
+      lens: lens.map(l => { const on = this.state.len === l.id; return { label: l.label, on: on ? 'true' : 'false', style: chip + (on ? 'background: #14161A; color: #FFFFFF; border: 1px solid #14161A; font-weight: 600' : 'background: #FFFFFF; color: #14161A; border: 1px solid #D5D9E0'), pick: () => this.setState({ len: l.id }) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

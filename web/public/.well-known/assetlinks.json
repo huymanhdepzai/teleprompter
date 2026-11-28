@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.teleppapp.teleprompter",
+      "sha256_cert_fingerprints": [
+        "D6:2B:62:15:8A:76:97:AD:71:31:D9:2C:DA:E9:CE:34:15:BF:89:28:AB:30:8D:12:5F:B2:86:AE:6B:A8:E5:90",
+        "B2:B2:42:49:D5:DA:27:50:45:E0:31:0A:4C:FB:00:D7:E8:AB:35:C0:F5:24:63:43:EE:F3:FB:CD:37:F2:1F:77"
+      ]
+    }
+  }
+]

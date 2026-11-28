@@ -1,0 +1,22 @@
+.gradle/
+build/
+/local.properties
+.idea/
+*.iml
+.DS_Store
+/captures
+.externalNativeBuild
+.cxx
+app/google-services.json
+google-services*.json
+backup-easyprompt-live/
+keystore.properties
+*.jks
+*.keystore
+web/.firebase/
+node_modules/
+*-debug.log
+
+# Cục bộ, không đưa lên git
+.kotlin/
+.claude/settings.local.json

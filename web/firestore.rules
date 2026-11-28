@@ -1,0 +1,132 @@
+rules_version = '2';
+
+// S18 / W01 – Soạn trên trình duyệt (gói Spark, không có Cloud Functions).
+// Mọi kiểm tra quyền nằm ở đây. sessionId ngẫu nhiên 128 bit chính là chìa khóa ghép.
+//
+// Vòng đời phiên webSessions/{sessionId}:
+//   waiting ──(đầu còn lại ghi UID vào ô trống)──▶ paired ──(máy tính bấm "Xong")──▶ done
+//   App chép vào Room rồi chuyển phiên sang linked (link riêng, dùng lâu dài cho kịch bản đó).
+//
+// Phiên linked: gắn với một kịch bản trên điện thoại, sống tới 400 ngày (gia hạn mỗi lần sửa).
+//   - Chỉ appUid và webUid đọc/sửa được; không ai đổi được hai UID này.
+//   - App có thể "mở ô ghép" (webUid = '', pairUntil ≤ 35 phút) để gắn trình duyệt khác;
+//     trình duyệt cũ mất quyền ngay. Link (sessionId) giữ nguyên.
+//   - App cũng có thể tạo thẳng phiên linked có sẵn nội dung (nút "Chỉnh sửa trên trình duyệt web").
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /webSessions/{sessionId} {
+      function signedIn() { return request.auth != null; }
+      function me() { return request.auth.uid; }
+      function cur() { return resource.data; }
+      function nxt() { return request.resource.data; }
+
+      function isMember() { return me() == cur().appUid || me() == cur().webUid; }
+      function notExpired() { return request.time < cur().expiresAt; }
+      // Phiên đang chờ ghép: còn đúng một ô UID trống.
+      // Phiên linked chỉ mở ô trình duyệt, và chỉ trong hạn pairUntil.
+      function hasOpenSlot() {
+        return (cur().status == 'waiting' && (cur().appUid == '' || cur().webUid == ''))
+          || (cur().status == 'linked' && cur().webUid == '' && cur().appUid != ''
+              && cur().get('pairUntil', null) is timestamp && request.time < cur().pairUntil);
+      }
+
+      function validShape() {
+        let d = nxt();
+        return d.keys().hasOnly(['appUid', 'webUid', 'status', 'title', 'body', 'cards',
+                                 'mode', 'clientInfo', 'updatedAt', 'expiresAt',
+                                 'editedBy', 'pairUntil'])
+          && d.keys().hasAll(['appUid', 'webUid', 'status', 'title', 'body', 'cards',
+                              'mode', 'clientInfo', 'expiresAt'])
+          && d.appUid is string && d.webUid is string
+          && d.status in ['waiting', 'paired', 'done', 'consumed', 'linked']
+          && d.get('editedBy', '') in ['', 'app', 'web']
+          && (!('pairUntil' in d) || d.pairUntil is timestamp)
+          && d.title is string && d.body is string
+          && d.title.size() + d.body.size() <= 50000
+          && d.cards is list && d.cards.size() <= 500
+          && d.mode in ['TEXT', 'CARDS']
+          && d.clientInfo is string && d.clientInfo.size() <= 80
+          && d.expiresAt is timestamp
+          // 30 phút + dung sai lệch đồng hồ; phiên linked tới 400 ngày.
+          && (d.expiresAt <= request.time + duration.value(35, 'm')
+              || (d.status == 'linked' && d.expiresAt <= request.time + duration.value(400, 'd')))
+          // Mã QR do web tạo (đang chờ, ô app còn trống) chỉ sống 3 phút (+1 phút dung sai).
+          && (!(d.status == 'waiting' && d.appUid == '')
+              || d.expiresAt <= request.time + duration.value(4, 'm'));
+      }
+
+      // Đọc: thành viên; hoặc ai có sessionId khi phiên còn chờ ghép (cần để ghép bằng transaction);
+      // đọc tài liệu không tồn tại được phép để báo "hết hạn" thay vì lỗi quyền.
+      allow get: if signedIn() && (resource == null || isMember() || hasOpenSlot());
+
+      // Truy vấn dọn phiên hết hạn của app: where appUid == uid.
+      allow list: if signedIn() && resource.data.appUid == me();
+
+      // Tạo: người tạo chỉ ghi UID của chính mình vào đúng một ô, ô kia để trống.
+      allow create: if signedIn() && validShape()
+        && sessionId.size() >= 22 && sessionId.size() <= 64
+        && ((nxt().status == 'waiting'
+             && nxt().title == '' && nxt().body == '' && nxt().cards.size() == 0
+             && ((nxt().webUid == me() && nxt().appUid == '')
+                 || (nxt().appUid == me() && nxt().webUid == '')))
+            // App mở kịch bản có sẵn trên trình duyệt: phiên linked kèm nội dung, ô trình duyệt để trống.
+            || (nxt().status == 'linked' && nxt().appUid == me() && nxt().webUid == ''
+                && nxt().get('pairUntil', null) is timestamp
+                && nxt().pairUntil <= request.time + duration.value(35, 'm')));
+
+      // Ghép: chỉ người đầu tiên, khi phiên còn chờ và chưa hết hạn; chỉ điền ô UID đang trống.
+      function isPairing() {
+        return hasOpenSlot() && notExpired()
+          && !isMember()
+          && ((cur().status == 'waiting' && nxt().status == 'paired')
+              || (cur().status == 'linked' && nxt().status == 'linked'))
+          && nxt().diff(cur()).affectedKeys()
+               .hasOnly(['appUid', 'webUid', 'status', 'clientInfo', 'updatedAt', 'expiresAt'])
+          && ((cur().appUid == '' && nxt().appUid == me() && nxt().webUid == cur().webUid)
+              || (cur().webUid == '' && nxt().webUid == me() && nxt().appUid == cur().appUid));
+      }
+
+      // Sửa nội dung: thành viên, phiên còn hạn, chưa consumed, không ai đổi được UID.
+      // Sau "Xong" (done) nội dung bị khóa, chỉ còn đổi trạng thái / gia hạn.
+      function isMemberEdit() {
+        return isMember() && notExpired()
+          && cur().status in ['paired', 'done', 'linked']
+          && nxt().appUid == cur().appUid && nxt().webUid == cur().webUid
+          && nxt().status in ['paired', 'done', 'consumed', 'linked']
+          // Đã linked thì giữ linked (chỉ xóa mới kết thúc).
+          && (cur().status != 'linked' || nxt().status == 'linked')
+          && (cur().status != 'done'
+              || nxt().diff(cur()).affectedKeys().hasOnly(['status', 'updatedAt', 'expiresAt']));
+      }
+
+      // App gắn lại trình duyệt khác cho phiên linked: xóa webUid, mở ô ghép tối đa 35 phút.
+      function isAppRelink() {
+        return me() == cur().appUid && notExpired()
+          && cur().status == 'linked' && nxt().status == 'linked'
+          && nxt().appUid == cur().appUid && nxt().webUid == ''
+          && nxt().get('pairUntil', null) is timestamp
+          && nxt().pairUntil <= request.time + duration.value(35, 'm')
+          && nxt().diff(cur()).affectedKeys()
+               .hasOnly(['webUid', 'pairUntil', 'clientInfo', 'updatedAt', 'expiresAt']);
+      }
+
+      // Thành viên chờ ghép (ví dụ trang web gia hạn mã QR) – chỉ được đổi updatedAt/expiresAt.
+      function isWaitingRefresh() {
+        return isMember() && notExpired() && cur().status == 'waiting'
+          && nxt().diff(cur()).affectedKeys().hasOnly(['updatedAt', 'expiresAt', 'clientInfo']);
+      }
+
+      allow update: if signedIn() && validShape()
+        && (isPairing() || isMemberEdit() || isWaitingRefresh() || isAppRelink());
+
+      // Xóa: chỉ thành viên (kể cả khi đã hết hạn, để dọn dẹp).
+      allow delete: if signedIn() && isMember();
+    }
+
+    // Mọi thứ khác: cấm.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# systemd: chạy server chuyển tiếp, tự khởi động lại khi lỗi hoặc khi server khởi động.
+# Cài và cập nhật: xem DEPLOY.md (bash server/deploy/update.sh tự chép file này vào /etc/systemd/system).
+[Unit]
+Description=teleppapp relay (soạn kịch bản trên trình duyệt)
+After=network.target
+
+[Service]
+Type=simple
+User=teleppapp
+WorkingDirectory=/opt/teleprompter/server
+ExecStart=/usr/bin/node src/index.js
+Environment=PORT=3000
+Environment=HOST=127.0.0.1
+Environment=ALLOWED_ORIGINS=https://teleppapp.com
+Restart=always
+RestartSec=2
+
+# Không cần ghi đĩa: khóa chặt quyền của tiến trình.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

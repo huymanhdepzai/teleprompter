@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Cài đặt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#14161A;text-decoration:none}a:hover{color:#14161A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F9; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #14161A; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 8px; padding: 16px 12px 8px">
+    <a href="Main.dc.html" aria-label="Quay lại" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <h1 style="margin: 0; font-size: 22px; font-weight: 700">Cài đặt</h1>
+  </header>
+
+  <div style="flex: 1; overflow: hidden; padding: 4px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+
+    <section>
+      <h2 style="margin: 0 0 8px 4px; font-size: 13px; font-weight: 600; color: #5B6270; text-transform: uppercase; letter-spacing: 0.4px">Dễ đọc</h2>
+      <div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 16px; padding: 12px 16px 4px">
+        <div style="font-size: 15px; margin-bottom: 8px">Cỡ chữ trong ứng dụng</div>
+        <div role="group" aria-label="Cỡ chữ trong ứng dụng" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #F0F2F5; border-radius: 12px">
+          <sc-for list="{{scales}}" as="t" hint-placeholder-count="3">
+            <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="{{t.style}}">{{t.label}}</button>
+          </sc-for>
+        </div>
+        <a href="OverlaySetup.dc.html" style="margin-top: 10px; display: flex; align-items: center; justify-content: space-between; min-height: 56px; border-top: 1px solid #EEF0F3">
+          <span><span style="display: block; font-size: 16px">Hiển thị khi phát</span><span style="display: block; font-size: 13px; color: #5B6270">Chữ lớn · 140 từ/phút · nền mờ vừa</span></span>
+          <span aria-hidden="true" style="color: #5B6270; font-size: 20px">›</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin: 0 0 8px 4px; font-size: 13px; font-weight: 600; color: #5B6270; text-transform: uppercase; letter-spacing: 0.4px">Cửa sổ nổi</h2>
+      <div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 16px; padding: 4px 16px">
+        <sc-for list="{{toggles}}" as="t" hint-placeholder-count="3">
+          <div style="{{t.row}}">
+            <span style="flex: 1; padding-right: 12px"><span style="display: block; font-size: 16px">{{t.label}}</span><span style="display: block; font-size: 13px; color: #5B6270">{{t.hint}}</span></span>
+            <button type="button" onClick="{{t.flip}}" aria-pressed="{{t.pressed}}" aria-label="{{t.label}}" style="{{t.track}}"><span style="{{t.knob}}"></span></button>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin: 0 0 8px 4px; font-size: 13px; font-weight: 600; color: #5B6270; text-transform: uppercase; letter-spacing: 0.4px">Quyền</h2>
+      <div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 16px; padding: 4px 16px">
+        <a href="Permission.dc.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px">
+          <span style="font-size: 16px">Chạy ổn định khi tắt màn hình</span>
+          <span style="font-size: 13px; font-weight: 600; color: #8A6100; background: #FFF6CC; padding: 4px 10px; border-radius: 10px">Cần bật</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div style="background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 16px; padding: 4px 16px">
+        <a href="https://example.com/huong-dan" style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 16px">Hướng dẫn và góp ý <span aria-hidden="true" style="color: #5B6270">›</span></a>
+      </div>
+      <p style="margin: 8px 0 0; text-align: center; font-size: 12px; color: #5B6270">Phiên bản 1.0.0</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dim: true, haptic: true, rotate: true, scale: 'l' }; }
+  renderVals() {
+    const list = [
+      { id: 'dim', label: 'Tự mờ khi không chạm', hint: 'Chỉ còn chữ, đỡ che camera' },
+      { id: 'haptic', label: 'Rung khi bấm nút', hint: 'Biết đã bấm mà không cần nhìn' },
+      { id: 'rotate', label: 'Xoay theo màn hình', hint: 'Tự chuyển khi quay ngang' }
+    ];
+    const seg = 'height: 44px; border: 0; border-radius: 9px; font: inherit; font-size: 15px; cursor: pointer; ';
+    const on = 'background: #FFFFFF; color: #14161A; font-weight: 600; box-shadow: 0 1px 3px rgba(20,22,26,0.12)';
+    const off = 'background: transparent; color: #4A5160';
+    const mk = (arr, key) => arr.map(o => ({ label: o.label, on: this.state[key] === o.id ? 'true' : 'false', style: seg + (this.state[key] === o.id ? on : off), pick: () => this.setState({ [key]: o.id }) }));
+    return {
+      scales: mk([{ id: 'n', label: 'Thường' }, { id: 'l', label: 'Lớn' }, { id: 'xl', label: 'Rất lớn' }], 'scale'),
+      toggles: list.map((t, i) => {
+        const on = !!this.state[t.id];
+        return {
+          label: t.label, hint: t.hint, pressed: on ? 'true' : 'false',
+          row: 'display: flex; align-items: center; min-height: 60px;' + (i < list.length - 1 ? ' border-bottom: 1px solid #EEF0F3' : ''),
+          track: 'width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 0; position: relative; cursor: pointer; flex: none; background: ' + (on ? '#D63A12' : '#C7CCD5'),
+          knob: 'position: absolute; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; left: ' + (on ? '23px' : '3px'),
+          flip: () => this.setState({ [t.id]: !on })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

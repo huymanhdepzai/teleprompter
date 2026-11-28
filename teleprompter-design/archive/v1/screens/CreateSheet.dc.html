@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tạo kịch bản mới</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#14161A;text-decoration:none}a:hover{color:#14161A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F9; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #14161A; position: relative; overflow: hidden">
+
+  <div aria-hidden="true" style="padding: 24px 20px; opacity: 0.6">
+    <div style="font-size: 28px; font-weight: 700">Kịch bản</div>
+    <div style="margin-top: 16px; height: 48px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E4E7EC"></div>
+    <div style="margin-top: 16px; height: 84px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E7EC"></div>
+    <div style="margin-top: 10px; height: 84px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E7EC"></div>
+  </div>
+  <a href="Main.dc.html" aria-label="Đóng" style="position: absolute; inset: 0; background: rgba(20,22,26,0.45)"></a>
+
+  <section aria-label="Tạo kịch bản mới" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-radius: 24px 24px 0 0; padding: 10px 20px 28px; box-sizing: border-box">
+    <div aria-hidden="true" style="width: 40px; height: 4px; border-radius: 2px; background: #D5D9E0; margin: 0 auto 16px"></div>
+    <h2 style="margin: 0 0 4px; font-size: 22px; font-weight: 700">Tạo kịch bản mới</h2>
+    <p style="margin: 0 0 16px; font-size: 15px; color: #5B6270">Chọn cách nhanh nhất với bạn.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <a href="AiCreate.dc.html" style="padding: 16px; border-radius: 18px; background: #D63A12; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px; min-height: 140px; box-sizing: border-box">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>
+        <span style="font-size: 17px; font-weight: 700">Tạo bằng AI</span>
+        <span style="font-size: 13px; line-height: 18px; color: #FFE3D8">Gõ vài ý về sản phẩm, AI viết thành kịch bản.</span>
+      </a>
+      <a href="WebPair.dc.html" style="padding: 16px; border-radius: 18px; background: #FFF0EA; color: #14161A; display: flex; flex-direction: column; gap: 10px; min-height: 140px; box-sizing: border-box; position: relative">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D63A12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+        <span style="font-size: 17px; font-weight: 700">Soạn trên máy tính</span>
+        <span style="font-size: 13px; line-height: 18px; color: #3D4452">Gõ ở trình duyệt, tự sang điện thoại.</span>
+        <span style="position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 700; color: #D63A12; background: #FFFFFF; border-radius: 6px; padding: 3px 6px">MỚI</span>
+      </a>
+    </div>
+
+    <ul style="list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column">
+      <li>
+        <a href="Editor.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 64px; border-bottom: 1px solid #EEF0F3">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: #F2F3F5; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></span>
+          <span style="flex: 1"><span style="display: block; font-size: 16px; font-weight: 600">Viết từ đầu</span><span style="display: block; font-size: 13px; color: #5B6270">Gõ văn bản hoặc từng ý chính</span></span>
+        </a>
+      </li>
+      <li>
+        <a href="Editor.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 64px; border-bottom: 1px solid #EEF0F3">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: #F2F3F5; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="4" rx="1"></rect><path d="M9 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-3"></path></svg></span>
+          <span style="flex: 1"><span style="display: block; font-size: 16px; font-weight: 600">Dán nội dung đã sao chép</span><span style="display: block; font-size: 13px; color: #5B6270">Từ Zalo, ChatGPT, ghi chú…</span></span>
+        </a>
+      </li>
+      <li>
+        <a href="Editor.dc.html" style="display: flex; align-items: center; gap: 14px; min-height: 64px">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: #F2F3F5; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5M12 12v6M9 15l3 3 3-3"></path></svg></span>
+          <span style="flex: 1"><span style="display: block; font-size: 16px; font-weight: 600">Nhập từ tệp</span><span style="display: block; font-size: 13px; color: #5B6270">Word, PDF, TXT, Markdown, CSV</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

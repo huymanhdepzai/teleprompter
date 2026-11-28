@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ba câu hỏi nhanh</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#14161A;text-decoration:none}a:hover{color:#14161A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F9; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #14161A; display: flex; flex-direction: column; padding: 16px 20px 28px">
+  <header style="display: flex; align-items: center; justify-content: space-between">
+    <sc-if value="{{isFirst}}" hint-placeholder-val="{{ true }}">
+      <a href="Onboarding.dc.html" aria-label="Quay lại" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; margin-left: -10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{notFirst}}" hint-placeholder-val="{{ false }}">
+      <button type="button" onClick="{{back}}" aria-label="Câu trước" style="width: 44px; height: 44px; border: 0; background: transparent; margin-left: -10px; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+    </sc-if>
+    <span style="font-size: 14px; font-weight: 600; color: #4A5160">Câu {{num}}/3</span>
+    <a href="SetupLoading.dc.html" style="height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 600; color: #4A5160">Bỏ qua</a>
+  </header>
+
+  <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px">
+    <sc-for list="{{bars}}" as="b" hint-placeholder-count="3"><span style="{{b.style}}"></span></sc-for>
+  </div>
+
+  <h1 style="margin: 28px 0 8px; font-size: 26px; line-height: 34px; font-weight: 700; letter-spacing: -0.4px">{{question}}</h1>
+  <p style="margin: 0 0 20px; font-size: 15px; line-height: 22px; color: #5B6270">Chúng tôi cài sẵn thiết lập hợp với bạn. Đổi lại được bất cứ lúc nào.</p>
+
+  <div role="radiogroup" aria-label="{{question}}" style="display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+      <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.style}}">
+        <span style="flex: 1; text-align: left">
+          <span style="display: block; font-size: 17px; font-weight: 600">{{o.label}}</span>
+          <span style="display: block; margin-top: 2px; font-size: 13px; color: #5B6270">{{o.sub}}</span>
+        </span>
+        <span style="{{o.dot}}"><span style="{{o.dotIn}}"></span></span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="flex: 1"></div>
+
+  <sc-if value="{{canNext}}" hint-placeholder-val="{{ true }}">
+    <button type="button" onClick="{{next}}" style="height: 56px; border: 0; border-radius: 16px; background: #D63A12; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer">Tiếp tục</button>
+  </sc-if>
+  <sc-if value="{{canFinish}}" hint-placeholder-val="{{ false }}">
+    <a href="SetupLoading.dc.html" style="height: 56px; border-radius: 16px; background: #D63A12; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600">Hoàn tất</a>
+  </sc-if>
+  <sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+    <button type="button" disabled style="height: 56px; border: 0; border-radius: 16px; background: #E4E7EC; color: #5B6270; font: inherit; font-size: 17px; font-weight: 600">Chọn một câu trả lời</button>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 0, answers: ['live', null, null] }; }
+  renderVals() {
+    const Q = [
+      { q: 'Bạn dùng ứng dụng để làm gì?', o: [
+        { id: 'live', label: 'Livestream bán hàng', sub: 'TikTok Shop, Shopee Live, Facebook' },
+        { id: 'short', label: 'Video ngắn', sub: 'Reels, TikTok, Shorts' },
+        { id: 'talk', label: 'Thuyết trình, bài giảng', sub: 'Dạy học, báo cáo, phát biểu' },
+        { id: 'meet', label: 'Họp, hội thảo trực tuyến', sub: 'Zoom, Google Meet, Teams' } ] },
+      { q: 'Bạn tạo nội dung thường xuyên thế nào?', o: [
+        { id: 'daily', label: 'Hầu như mỗi ngày', sub: 'Nhớ sẵn thiết lập, mở là phát' },
+        { id: 'weekly', label: 'Vài lần mỗi tuần', sub: 'Lưu kịch bản để dùng lại' },
+        { id: 'some', label: 'Thỉnh thoảng', sub: 'Hướng dẫn ngắn khi cần' } ] },
+      { q: 'Điểm khó chịu lớn nhất của bạn?', o: [
+        { id: 'forget', label: 'Quên lời giữa chừng', sub: 'Bật thẻ ý chính và tự lặp' },
+        { id: 'eyes', label: 'Phải nhìn lệch khỏi camera', sub: 'Đặt chữ sát mép trên, gần camera' },
+        { id: 'cover', label: 'Cửa sổ nổi che giao diện live', sub: 'Nền trong hơn, tự mờ khi không chạm' },
+        { id: 'slow', label: 'Thiết lập mất nhiều thời gian', sub: 'Phát một chạm với thiết lập đã nhớ' } ] }
+    ];
+    const st = this.state, cur = Q[st.step], picked = st.answers[st.step];
+    const isLast = st.step === Q.length - 1;
+    return {
+      num: st.step + 1, question: cur.q,
+      isFirst: st.step === 0, notFirst: st.step > 0,
+      bars: Q.map((_, i) => ({ style: 'height: 6px; border-radius: 3px; background: ' + (i <= st.step ? '#D63A12' : '#E4E7EC') })),
+      options: cur.o.map(o => {
+        const on = picked === o.id;
+        return {
+          label: o.label, sub: o.sub, on: on ? 'true' : 'false',
+          style: 'display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 16px; border-radius: 16px; font: inherit; color: #14161A; cursor: pointer; background: ' + (on ? '#FFF0EA' : '#FFFFFF') + '; border: ' + (on ? '2px solid #D63A12' : '1px solid #E4E7EC'),
+          dot: 'width: 24px; height: 24px; border-radius: 12px; box-sizing: border-box; flex: none; display: flex; align-items: center; justify-content: center; border: 2px solid ' + (on ? '#D63A12' : '#C7CCD5'),
+          dotIn: 'width: 12px; height: 12px; border-radius: 6px; background: ' + (on ? '#D63A12' : 'transparent'),
+          pick: () => { const a = st.answers.slice(); a[st.step] = o.id; this.setState({ answers: a }); }
+        };
+      }),
+      canNext: !!picked && !isLast, canFinish: !!picked && isLast, locked: !picked,
+      next: () => this.setState({ step: st.step + 1 }),
+      back: () => this.setState({ step: Math.max(0, st.step - 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

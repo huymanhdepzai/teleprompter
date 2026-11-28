@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Biểu tượng khảo sát "forget" (thiết kế v2), nét 1.8 màu Primary. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M4 5.5h16v10.5H9.5L5 20v-4H4z"
+        android:strokeColor="#D63A12"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M10 9.2a2 2 0 1 1 2.6 1.9c-.5.2-.6.5-.6 1v.4M12 14.4v.1"
+        android:strokeColor="#D63A12"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

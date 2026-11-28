@@ -1,0 +1,13 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "webSessions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "appUid", "order": "ASCENDING" },
+        { "fieldPath": "expiresAt", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

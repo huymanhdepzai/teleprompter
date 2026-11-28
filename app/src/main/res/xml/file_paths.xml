@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ảnh chụp từ máy ảnh để đính kèm cho AI (bộ nhớ tạm, xóa được bất cứ lúc nào). -->
+<paths>
+    <cache-path name="camera" path="camera/" />
+</paths>

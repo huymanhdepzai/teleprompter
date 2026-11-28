@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Trang chủ – chữ rất lớn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#14161A;text-decoration:none}a:hover{color:#14161A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F7F9; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #14161A; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 24px 20px 16px">
+    <h1 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.5px">Kịch bản</h1>
+    <a href="Settings.dc.html" style="height: 52px; padding: 0 16px; border-radius: 26px; background: #FFFFFF; border: 1.5px solid #C7CCD5; display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>Cài đặt
+    </a>
+  </header>
+
+  <div style="flex: 1; padding: 0 20px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+    <div style="padding: 18px; background: #FFFFFF; border: 1.5px solid #D5D9E0; border-radius: 20px">
+      <a href="Editor.dc.html" style="display: block">
+        <span style="display: block; font-size: 22px; font-weight: 700; line-height: 30px">Live tối thứ 6 – Kem chống nắng</span>
+        <span style="display: block; margin-top: 6px; font-size: 18px; color: #4A5160">8 ý · khoảng 6 phút</span>
+      </a>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <a href="Editor.dc.html" style="height: 60px; border-radius: 16px; border: 1.5px solid #C7CCD5; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 600">Sửa</a>
+        <a href="OverlayLive.dc.html" style="height: 60px; border-radius: 16px; background: #D63A12; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 19px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"></path></svg>Phát</a>
+      </div>
+    </div>
+
+    <div style="padding: 18px; background: #FFFFFF; border: 1.5px solid #D5D9E0; border-radius: 20px">
+      <a href="Editor.dc.html" style="display: block">
+        <span style="display: block; font-size: 22px; font-weight: 700; line-height: 30px">Giới thiệu kem đánh răng thảo dược</span>
+        <span style="display: block; margin-top: 6px; font-size: 18px; color: #4A5160">230 từ · khoảng 2 phút</span>
+      </a>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <a href="Editor.dc.html" style="height: 60px; border-radius: 16px; border: 1.5px solid #C7CCD5; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 600">Sửa</a>
+        <a href="OverlayLive.dc.html" style="height: 60px; border-radius: 16px; background: #D63A12; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 19px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"></path></svg>Phát</a>
+      </div>
+    </div>
+
+    <a href="Main.dc.html" style="align-self: center; min-height: 48px; display: flex; align-items: center; font-size: 18px; font-weight: 600; color: #B42F0C">Xem tất cả kịch bản (3)</a>
+  </div>
+
+  <div style="padding: 12px 20px 28px">
+    <a href="CreateSheet.dc.html" style="height: 68px; border-radius: 20px; background: #14161A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 20px; font-weight: 700">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      Tạo kịch bản mới
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

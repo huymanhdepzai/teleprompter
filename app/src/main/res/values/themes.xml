@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Tele.Starting" parent="Theme.SplashScreen">
+        <!-- Cùng nền kem với màn SplashScreen (Compose) để hai lớp nối liền, không nháy. -->
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon_empty</item>
+        <item name="postSplashScreenTheme">@style/Theme.Tele</item>
+    </style>
+    <style name="Theme.Tele" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/tele_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <color name="tele_background">#FFF6F7F9</color>
+    <color name="tele_primary">#FFD63A12</color>
+    <color name="splash_background">#FFFAF7F5</color>
+</resources>

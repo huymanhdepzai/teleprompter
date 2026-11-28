@@ -1,0 +1,690 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Floating Teleprompter</string>
+    <string name="overlay_channel_name">Floating window</string>
+    <string name="overlay_channel_desc">Controls for the running teleprompter window</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <!-- Button / menu item that deletes a script -->
+    <string name="action_delete">Delete</string>
+    <!-- Button: open a script in the editor -->
+    <string name="action_edit">Edit</string>
+    <!-- Button: start the floating teleprompter with this script -->
+    <string name="action_play">Play</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_done">Done</string>
+    <!-- Restores default display settings -->
+    <string name="action_reset">Reset</string>
+
+    <!-- Durations and counts -->
+    <!-- Estimated reading time, e.g. 'about 2 minutes' -->
+    <string name="duration_approx">about %1$s</string>
+    <!-- Minutes + seconds, e.g. '1 minute 40 seconds' -->
+    <string name="duration_min_sec">%1$s %2$s</string>
+    <plurals name="duration_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <!-- Relative time: edited less than a minute ago -->
+    <string name="time_just_now">Just now</string>
+    <plurals name="count_words">
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
+    </plurals>
+    <!-- Number of cue cards (short key-point cards shown one at a time) -->
+    <plurals name="count_cards">
+        <item quantity="one">%d card</item>
+        <item quantity="other">%d cards</item>
+    </plurals>
+
+    <!-- File import -->
+    <!-- Title given to a script imported from a file with no name -->
+    <string name="import_default_title">Imported file</string>
+    <string name="attachment_default_name">Attachment</string>
+    <string name="import_error_open">Couldn\'t open the file.</string>
+    <string name="import_error_csv_empty">The CSV file has no rows.</string>
+    <string name="import_error_doc">Old .doc files aren\'t supported yet. Save it as .docx and try again.</string>
+    <string name="import_error_no_text">No text found in the file.</string>
+    <string name="import_error_docx">The Word file is damaged or isn\'t a valid .docx file.</string>
+    <string name="import_error_pdf_password">This PDF is password-protected and can\'t be read.</string>
+    <string name="import_error_pdf">Couldn\'t read this PDF.</string>
+    <string name="import_error_pdf_scan">This PDF is a scanned image with no text to read. Use a file with text, or paste the content.</string>
+    <string name="import_error_generic">Couldn\'t import this file.</string>
+    <string name="attachment_error_pdf_size">The PDF is larger than %1$d MB. Choose a smaller file.</string>
+    <string name="attachment_error_image">Couldn\'t read this image.</string>
+    <string name="attachment_error_generic">Couldn\'t read this file.</string>
+
+    <!-- Home (script list) -->
+    <!-- Home screen title: the list of the user's teleprompter scripts -->
+    <string name="main_title">Scripts</string>
+    <string name="main_new_script">New script</string>
+    <string name="main_scan_qr_desc">Scan QR code to write on a computer</string>
+    <string name="settings_title">Settings</string>
+    <string name="main_search_hint">Search…</string>
+    <string name="main_search_desc">Search scripts</string>
+    <string name="main_search_clear">Clear search</string>
+    <string name="main_section_results">Results</string>
+    <string name="main_section_pinned">Pinned</string>
+    <string name="main_section_recent">Recent</string>
+    <string name="main_no_results">No scripts match “%1$s”.</string>
+    <!-- Snackbar after deleting a script; %1$s = script title -->
+    <string name="main_deleted">Deleted “%1$s”</string>
+    <string name="main_clipboard_empty">The clipboard is empty. Copy some text first.</string>
+    <string name="main_duplicated">Script duplicated</string>
+    <!-- Banner while the floating teleprompter window is open; %1$d = percent read -->
+    <string name="overlay_banner_playing">Floating window playing · %1$d%%</string>
+    <string name="overlay_banner_paused">Floating window paused · %1$d%%</string>
+    <!-- Button: bring up the floating window controls -->
+    <string name="overlay_banner_control">Control</string>
+    <!-- Script has no text yet -->
+    <string name="script_status_draft">Draft</string>
+    <!-- Script has text and can be played -->
+    <string name="script_status_ready">Ready</string>
+    <string name="script_pinned_desc">Pinned</string>
+    <!-- Script type label in caps + word count, e.g. 'TEXT • 120 words' -->
+    <string name="script_meta_text">TEXT • %1$s</string>
+    <!-- Script type label in caps + card count, e.g. 'CARDS • 6 cards' -->
+    <string name="script_meta_cards">CARDS • %1$s</string>
+    <!-- Word/card count · estimated duration -->
+    <string name="script_meta_large">%1$s · %2$s</string>
+    <string name="script_edit_label">Edit</string>
+    <string name="script_options_label">Options</string>
+    <string name="script_duplicate_desc">Duplicate %1$s</string>
+    <string name="script_delete_desc">Delete %1$s</string>
+    <string name="script_play_desc">Play %1$s in the floating window</string>
+    <string name="script_rename">Rename</string>
+    <!-- Menu item: make a copy of the script -->
+    <string name="script_duplicate">Duplicate</string>
+    <string name="script_unpin">Unpin</string>
+    <string name="script_pin">Pin to top</string>
+    <string name="main_empty_title">No scripts yet</string>
+    <string name="main_empty_body">Write your lines ahead of time, then float them right over your live app.</string>
+    <string name="main_empty_step1">Create a new script</string>
+    <string name="main_empty_step2">Tap ▶ to open the floating window</string>
+    <string name="main_empty_step3">Open your live app — the text scrolls right on screen</string>
+    <string name="main_show_less">Show less</string>
+    <string name="main_show_all">See all scripts (%1$d)</string>
+    <string name="delete_dialog_title">Delete this script?</string>
+    <string name="delete_dialog_body">“%1$s” will be removed from your list.</string>
+    <!-- Placeholder for a script with no title -->
+    <string name="script_untitled">Untitled</string>
+    <string name="rename_dialog_title">Rename script</string>
+
+    <!-- Display settings (floating window look) -->
+    <!-- Screen title when editing the default look of the floating window -->
+    <string name="setup_title_global">Playback display</string>
+    <!-- Screen title when adjusting the look before playing one script -->
+    <string name="setup_title_script">Display settings</string>
+    <string name="setup_play">Play with these settings</string>
+    <string name="setup_save">Save settings</string>
+    <!-- Size of the scrolling teleprompter text -->
+    <string name="setup_font_size">Text size</string>
+    <!-- Font size in points -->
+    <string name="setup_size_pt">%1$d pt</string>
+    <!-- Text size option -->
+    <string name="setup_size_medium">Medium</string>
+    <!-- Text size option -->
+    <string name="setup_size_large">Large</string>
+    <!-- Text size option -->
+    <string name="setup_size_xlarge">Extra large</string>
+    <!-- Screen reader label for a text size option; %1$s = Medium/Large/Extra large -->
+    <string name="setup_size_desc">Text size %1$s</string>
+    <string name="setup_speed">Reading speed</string>
+    <string name="setup_speed_slow">Slow and clear</string>
+    <string name="setup_speed_fast">Fast</string>
+    <string name="setup_speed_normal">Normal talking pace</string>
+    <!-- Reading speed in words per minute -->
+    <string name="setup_wpm">%1$d words/min</string>
+    <string name="setup_speed_desc">Reading speed, %1$d words per minute</string>
+    <!-- Opacity of the dark background behind the floating text -->
+    <string name="setup_background">Background</string>
+    <!-- Background opacity option: mostly transparent -->
+    <string name="setup_bg_clear">Clear</string>
+    <!-- Background opacity option -->
+    <string name="setup_bg_medium">Medium</string>
+    <!-- Background opacity option: nearly opaque -->
+    <string name="setup_bg_dark">Dark</string>
+    <string name="setup_percent">%1$d%%</string>
+    <string name="setup_text_color">Text color</string>
+    <string name="setup_countdown">%1$d-second countdown</string>
+    <string name="setup_countdown_hint">Gives you time to get ready before the text scrolls</string>
+    <string name="setup_advanced">Advanced</string>
+    <string name="setup_collapse">Collapse</string>
+    <string name="setup_expand">Expand</string>
+    <!-- Script format: continuous scrolling text -->
+    <string name="setup_mode_text">Text</string>
+    <!-- Script format: key-point cards -->
+    <string name="setup_mode_cards">Cards</string>
+    <!-- Floating window shape: wide and short -->
+    <string name="setup_layout_landscape">Landscape</string>
+    <!-- Floating window shape: default portrait -->
+    <string name="setup_layout_standard">Standard</string>
+    <!-- Separator between items of the settings summary line -->
+    <string name="setup_summary_sep"> / </string>
+    <string name="setup_preview_desc">Floating window preview, text scrolling at %1$d words per minute</string>
+    <string name="setup_layout">Layout</string>
+    <string name="setup_opacity">Background opacity</string>
+    <string name="setup_countdown_before">Countdown before start</string>
+    <!-- Countdown option: start immediately, no countdown -->
+    <string name="setup_countdown_now">Now</string>
+    <!-- Short form of N seconds on a small chip, e.g. '5s' -->
+    <string name="setup_seconds_short">%1$ds</string>
+    <string name="setup_loop">When the script ends, restart after</string>
+    <string name="setup_off">Off</string>
+    <!-- Text alignment -->
+    <string name="setup_align">Alignment</string>
+    <string name="setup_align_start">Align left</string>
+    <string name="setup_align_center">Align center</string>
+    <string name="setup_align_end">Align right</string>
+    <string name="setup_weight">Font weight</string>
+    <!-- Font weight option -->
+    <string name="setup_weight_normal">Regular</string>
+    <!-- Font weight option -->
+    <string name="setup_weight_medium">Medium</string>
+    <!-- Font weight option -->
+    <string name="setup_weight_bold">Bold</string>
+    <string name="setup_autoplay">Auto-play when the floating window opens</string>
+    <string name="setup_autorotate">Rotate with device</string>
+    <string name="setup_autorotate_hint">Resizes when you turn the phone sideways</string>
+    <string name="setup_mirror">Mirror mode</string>
+    <string name="setup_mirror_hint">Flips text horizontally for teleprompter glass</string>
+    <string name="setup_remember">Remember these settings</string>
+    <string name="setup_remember_hint">Use them for this script every time you play it</string>
+    <!-- Sample livestream script shown scrolling in the preview; keep it casual and spoken -->
+    <string name="setup_preview_sample">Hi everyone! If the sun is too much for you, stay with me for 2 minutes. Today I\'m showing you a small item that\'s super handy. Ask me anything — I\'ll answer everything right here on the live.</string>
+
+    <!-- Text colors -->
+    <string name="color_white">White</string>
+    <string name="color_cream">Cream yellow</string>
+    <string name="color_mint">Mint green</string>
+    <string name="color_light_blue">Light blue</string>
+    <string name="color_peach">Peach</string>
+    <string name="color_picker_title">Choose text color</string>
+    <!-- %1$s = hex color code like #FFD6C9 -->
+    <string name="color_picker_preview">Preview text · %1$s</string>
+    <string name="color_picker_sv_desc">Color shade picker</string>
+    <string name="color_picker_hue_desc">Hue slider</string>
+    <string name="color_picker_choose">Choose</string>
+    <string name="color_custom_current">Custom color in use, tap to change</string>
+    <string name="color_custom_pick">Pick another color</string>
+
+    <!-- Components -->
+    <string name="step_n_desc">Step %1$d</string>
+    <!-- Letter shown at three sizes on the text-size buttons; use the first letter of your alphabet -->
+    <string name="setup_size_glyph">A</string>
+
+    <!-- Floating window (overlay) -->
+    <!-- Lowercase status after the percentage in the floating window header, e.g. '40% · paused' -->
+    <string name="overlay_state_finished">end of script</string>
+    <!-- Lowercase status: countdown before scrolling starts -->
+    <string name="overlay_state_countdown">get ready</string>
+    <!-- Lowercase status -->
+    <string name="overlay_state_playing">playing</string>
+    <!-- Lowercase status -->
+    <string name="overlay_state_paused">paused</string>
+    <!-- Floating window header in card mode: current card / total · status -->
+    <string name="overlay_header_cards">Card %1$d/%2$d · %3$s</string>
+    <!-- Floating window header in text mode: percent read · status -->
+    <string name="overlay_header_text">%1$d%% · %2$s</string>
+    <string name="overlay_count_words">%1$d/%2$d words</string>
+    <string name="overlay_count_cards">%1$d/%2$d cards</string>
+    <string name="overlay_drag_move">Drag to move</string>
+    <string name="overlay_slower">Slower</string>
+    <string name="overlay_faster">Faster</string>
+    <string name="overlay_quick_settings">Quick settings</string>
+    <string name="overlay_close">Close floating window</string>
+    <string name="overlay_close_confirm_title">Close the floating window?</string>
+    <string name="overlay_close_confirm_ok">Close</string>
+    <string name="overlay_text_size">Text size</string>
+    <string name="overlay_background">Background</string>
+    <!-- %1$s = setting name, e.g. 'Decrease Text size' -->
+    <string name="overlay_decrease">Decrease %1$s</string>
+    <string name="overlay_increase">Increase %1$s</string>
+    <!-- Card mode: preview of the next card -->
+    <string name="overlay_next_prefix">Next: %1$s</string>
+    <string name="overlay_end_loop">End of script · restarting in %1$d s</string>
+    <string name="overlay_end">End of script</string>
+    <string name="overlay_prev_card">Previous card</string>
+    <string name="overlay_prev_sentence">Previous sentence</string>
+    <string name="overlay_pause">Pause</string>
+    <string name="overlay_resume">Resume</string>
+    <string name="overlay_next_card">Next card</string>
+    <string name="overlay_next_sentence">Next sentence</string>
+    <string name="overlay_finished_title">You\'ve reached the end</string>
+    <plurals name="overlay_restart_in">
+        <item quantity="one">Restarting in %d second</item>
+        <item quantity="other">Restarting in %d seconds</item>
+    </plurals>
+    <string name="overlay_restart">Start over</string>
+    <!-- Button: close the floating window after the script ends -->
+    <string name="overlay_finish">Finish</string>
+    <string name="overlay_drag_resize">Drag to resize</string>
+
+    <!-- Floating window service: toasts and notification -->
+    <string name="overlay_opening">Opening floating window…</string>
+    <string name="overlay_no_permission">Permission to display over other apps is missing</string>
+    <string name="overlay_script_not_found">Script not found</string>
+    <string name="overlay_script_empty">This script is empty</string>
+    <string name="overlay_open_failed">Couldn\'t open the floating window: display permission missing</string>
+    <string name="overlay_permission_revoked">Permission to display over other apps was turned off</string>
+    <string name="overlay_resumed">Floating window resumed</string>
+    <!-- Notification text while the teleprompter scrolls -->
+    <string name="notif_playing">Playing · %1$d%%</string>
+    <string name="notif_paused">Paused · %1$d%%</string>
+    <!-- Notification button -->
+    <string name="notif_action_pause">Pause</string>
+    <!-- Notification button -->
+    <string name="notif_action_play">Play</string>
+    <!-- Notification button -->
+    <string name="notif_action_close">Close</string>
+
+    <!-- Onboarding (welcome, survey, setup) -->
+    <string name="onb_title">Read your script right on your live screen</string>
+    <string name="onb_subtitle">Look near the lens, never forget your lines.</string>
+    <string name="onb_benefit_float">Floats over any live or camera app</string>
+    <!-- "Cards" = short key-point cards shown one at a time -->
+    <string name="onb_benefit_modes">Scrolling text or key-point cards to glance at</string>
+    <string name="onb_benefit_ai">AI writes your script from a few ideas</string>
+    <!-- Consent line under the Continue button. %1$s = Terms link text (onb_terms), %2$s = Privacy policy link text (onb_privacy) -->
+    <string name="onb_consent">By continuing, you agree to the %1$s and %2$s.</string>
+    <!-- Link text inside onb_consent: Terms of Service -->
+    <string name="onb_terms">Terms</string>
+    <!-- Link text inside onb_consent; also a Settings row -->
+    <string name="onb_privacy">Privacy Policy</string>
+    <string name="onb_hero_desc">Phone livestreaming with the Floating Teleprompter text window on screen</string>
+    <!-- Back button in the survey: go to the previous question -->
+    <string name="survey_prev">Previous question</string>
+    <string name="survey_skip">Skip</string>
+    <string name="survey_q_purpose">What will you use the app for?</string>
+    <string name="survey_live">Live selling</string>
+    <!-- Example platforms; adapt to popular local platforms if appropriate -->
+    <string name="survey_live_sub">TikTok Shop, Shopee Live, Facebook</string>
+    <string name="survey_short">Short videos</string>
+    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_talk">Presentations, lectures</string>
+    <string name="survey_talk_sub">Teaching, reports, speeches</string>
+    <string name="survey_meet">Online meetings, webinars</string>
+    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_q_frequency">How often do you create content?</string>
+    <string name="survey_daily">Almost every day</string>
+    <string name="survey_daily_sub">Remember settings, open and play</string>
+    <string name="survey_weekly">A few times a week</string>
+    <string name="survey_weekly_sub">Save scripts to reuse</string>
+    <string name="survey_some">Occasionally</string>
+    <string name="survey_some_sub">Quick tips when needed</string>
+    <string name="survey_q_pain">What bothers you most?</string>
+    <string name="survey_forget">Forgetting lines midway</string>
+    <string name="survey_forget_sub">Turn on key-point cards and auto-repeat</string>
+    <string name="survey_eyes">Looking away from the camera</string>
+    <string name="survey_eyes_sub">Put text at the top edge, near the camera</string>
+    <string name="survey_cover">The floating window covers the live app</string>
+    <string name="survey_cover_sub">More transparent background, fades when not touched</string>
+    <string name="survey_slow">Setup takes too long</string>
+    <string name="survey_slow_sub">One-tap play with remembered settings</string>
+    <!-- Separator between short items in one line, e.g. "Live selling · Almost every day" -->
+    <string name="list_sep_dot">" · "</string>
+    <string name="setup_step_eyes">Text at the top edge</string>
+    <string name="setup_step_eyes_sub">Window placed near the front camera</string>
+    <string name="setup_step_cover">Doesn\'t cover your live app</string>
+    <string name="setup_step_cover_sub">More transparent background, fades when not touched</string>
+    <string name="setup_step_slow">One-tap play</string>
+    <string name="setup_step_slow_sub">Remembers your last settings, tap ▶ to start</string>
+    <string name="setup_step_forget">Never forget your lines</string>
+    <string name="setup_step_forget_sub">Key-point cards on, repeats when finished</string>
+    <string name="setup_progress_desc">Setup progress</string>
+    <string name="setup_entering">Opening the app…</string>
+
+    <!-- AI script writer (create, preview, errors) -->
+    <string name="ai_error_network">Can\'t connect. Check your connection and try again.</string>
+    <!-- %1$d = daily AI limit. New credits arrive at local midnight -->
+    <string name="ai_error_out_of_credits">You\'ve used all %1$d AI credits for today. New credits arrive at midnight.</string>
+    <string name="ai_error_busy">The AI is overloaded or today\'s free quota is used up. Try again in a few minutes.</string>
+    <string name="ai_error_bad_response">The AI returned a result that couldn\'t be read. Try generating again.</string>
+    <!-- Fallback title of a script written by AI when no title can be guessed -->
+    <string name="ai_default_title">AI script</string>
+    <string name="ai_create_title">Create with AI</string>
+    <!-- AI credits left today, e.g. "4/5 left today" -->
+    <string name="ai_credits_left">%1$d/%2$d left today</string>
+    <string name="ai_demo_footer">Firebase isn\'t set up: using the offline AI simulation.</string>
+    <string name="ai_no_invent_footer">The AI never adds prices or numbers you didn\'t enter.</string>
+    <!-- Button: ask the AI to write the script -->
+    <string name="ai_generate">Write script</string>
+    <string name="ai_kind_label">What are you filming?</string>
+    <!-- Content type: live selling stream -->
+    <string name="ai_kind_live">Livestream</string>
+    <string name="ai_kind_live_sub">Split into key-point cards</string>
+    <string name="ai_kind_short">Short video</string>
+    <string name="ai_kind_short_sub">Continuous scrolling text</string>
+    <string name="ai_idea_label">Describe your product in a few points</string>
+    <!-- Input placeholder. Keep [PRICE] in square brackets and translate the word inside; it marks a blank for the user to fill in -->
+    <string name="ai_idea_hint" formatted="false">Content, price, offer, length, style… Example: Sunscreen 50 ml, price [PRICE], 30% off tonight for the first 50 orders.</string>
+    <string name="ai_idea_desc">Script idea</string>
+    <!-- Character counter, e.g. "120/2000" -->
+    <string name="ai_char_count">%1$d/%2$d</string>
+    <string name="ai_clear_desc">Clear text</string>
+    <string name="ai_paste_desc">Paste</string>
+    <!-- Chip: dictate ideas by voice -->
+    <string name="ai_speak">Speak</string>
+    <string name="ai_speak_prompt">Say your idea</string>
+    <string name="ai_no_speech">This device has no speech recognition app.</string>
+    <string name="ai_quick_add">Quick add:</string>
+    <string name="ai_add_price">+ Price and offer</string>
+    <!-- Text inserted into the idea box. Keep [PRICE] in square brackets (translate the word inside) -->
+    <string name="ai_add_price_text">Price: [PRICE]. Offer:\u0020</string>
+    <string name="ai_add_audience">+ Who it\'s for</string>
+    <string name="ai_add_audience_text">Good for:\u0020</string>
+    <!-- Chip: how viewers place an order during a live sale -->
+    <string name="ai_add_order">+ How to order</string>
+    <string name="ai_add_order_text">To order: tap cart item no.\u0020</string>
+    <string name="ai_add_tone">+ Tone</string>
+    <string name="ai_add_tone_text">Tone: cheerful, friendly, talking directly to viewers</string>
+    <string name="ai_length_label">Approximate length</string>
+    <string name="ai_writing">Writing your script…</string>
+    <string name="ai_writing_body">This usually takes a few seconds.</string>
+    <!-- %1$s = Livestream/Short video, %2$s = "6 cards" or "120 words", %3$s = "about 1 minute" -->
+    <string name="ai_result_meta">%1$s · %2$s · %3$s</string>
+    <string name="ai_result_title">Your script is ready</string>
+    <string name="ai_back_to_idea">Back to edit your idea</string>
+    <string name="ai_play_now">Play now</string>
+    <string name="ai_rewrite">Rewrite</string>
+    <string name="ai_demo_notice">This is the offline simulation (Firebase AI Logic isn\'t set up). It only rearranges the ideas you entered.</string>
+    <!-- %1$d = number of blanks, %2$s = list of blanks like "[PRICE] and [OFFER]" -->
+    <plurals name="ai_placeholders_notice">
+        <item quantity="one">%1$d blank left for you to fill in: %2$s. Tap to edit.</item>
+        <item quantity="other">%1$d blanks left for you to fill in: %2$s. Tap to edit.</item>
+    </plurals>
+    <!-- %1$s = list of numbers the AI added -->
+    <string name="ai_new_numbers_notice">The AI added numbers you didn\'t enter (%1$s). Check them before playing.</string>
+    <string name="ai_rewriting">Rewriting…</string>
+    <!-- Offline demo script lines (spoken by a live seller) -->
+    <string name="demo_live_open">Hi everyone, stay with me for a few minutes</string>
+    <!-- Keep the bracketed blanks, translate the words inside -->
+    <string name="demo_live_price">Price [PRICE], offer [OFFER]</string>
+    <string name="demo_live_order">Tap the cart to order now</string>
+    <string name="demo_live_recap">Just joined? Here\'s the offer again</string>
+    <string name="demo_short_hook">Did you know this?</string>
+    <string name="demo_short_follow">Follow for more</string>
+
+    <!-- Editor, optimize, attachments, create sheet -->
+    <!-- Default title is stored when a script is copied. %1$s = original title -->
+    <string name="script_copy_title">%1$s (copy)</string>
+    <string name="action_redo">Redo</string>
+    <!-- Dialog button: dismiss after reading instructions -->
+    <string name="action_got_it">Got it</string>
+    <string name="editor_title">Edit script</string>
+    <!-- Autosave status under the editor title -->
+    <string name="editor_saved">Saved</string>
+    <string name="editor_saving">Saving…</string>
+    <!-- Chip: let AI rewrite the script so it is easier to say out loud -->
+    <string name="editor_ai_optimize">AI: make it easy to say</string>
+    <string name="editor_web_edit">Edit in web browser</string>
+    <string name="weblink_body">Open this link on your computer to keep editing. It is this script\'s own link and keeps working, so bookmark it to come back later. Changes sync both ways automatically.</string>
+    <string name="weblink_connected">Linked to %1$s. Only this browser can open the link.</string>
+    <string name="weblink_connected_unknown">Linked to a browser. Only that browser can open the link.</string>
+    <string name="weblink_waiting">No browser linked yet. Open the link on your computer within 30 minutes.</string>
+    <string name="weblink_slot_expired">No browser linked.</string>
+    <string name="weblink_reopen">Reopen to link a browser</string>
+    <string name="weblink_relink">Link another browser</string>
+    <string name="weblink_relink_confirm_title">Link another browser?</string>
+    <string name="weblink_relink_confirm_body">The browser linked now will lose access. For the next 30 minutes, the first browser to open the link gets linked. The link stays the same.</string>
+    <string name="weblink_relink_done">Link reopened for 30 minutes. Open it in the browser you want to use.</string>
+    <string name="editor_web_updated">Updated with changes from the browser</string>
+    <string name="weblink_body_relay">Open this link on your computer to keep editing. It is this script\'s own link, so bookmark it to come back later. The script stays on this phone: keep the app open with internet while you edit, and changes sync both ways.</string>
+    <string name="weblink_editing">Editing now in %1$s</string>
+    <string name="weblink_idle">No browser has the link open right now.</string>
+    <string name="weblink_offline">Can\'t reach the server. Check your internet connection.</string>
+    <string name="weblink_renew">Create a new link</string>
+    <string name="weblink_renew_confirm_title">Create a new link?</string>
+    <string name="weblink_renew_confirm_body">The current link stops working right away and any browser using it is disconnected. Use this if you shared the link by mistake.</string>
+    <string name="weblink_renew_done">New link created. The old link no longer works.</string>
+    <string name="web_relay_not_configured">Web editing isn\'t set up for this build. Set tele.webHost in gradle.properties and deploy the website and the relay server (web/, server/).</string>
+    <!-- Chip: split scrolling text into key-point cards -->
+    <string name="editor_split">Split into cards</string>
+    <!-- Add a new key-point card -->
+    <string name="editor_add_card">Add point</string>
+    <string name="editor_title_hint">Script title</string>
+    <string name="editor_edit_title">Edit script title</string>
+    <!-- Script format: continuous scrolling text (tab / segmented option) -->
+    <string name="mode_text_long">Scrolling text</string>
+    <!-- Script format: key-point cards (tab / segmented option) -->
+    <string name="mode_cards_long">Key-point cards</string>
+    <string name="editor_body_hint">Type or paste your script here. Each line break is a pause when reading.</string>
+    <string name="editor_body_desc">Script content</string>
+    <!-- Card label, e.g. "Card 3" -->
+    <string name="editor_card_n">Card %1$d</string>
+    <string name="editor_card_delete">Delete card %1$d</string>
+    <string name="editor_card_hint">Enter a key point…</string>
+    <!-- Appended after the word count of a card, e.g. "15 words · keep it under 12 words" -->
+    <string name="editor_card_too_long">" · keep it under %1$d words"</string>
+    <string name="editor_card_up">Move card %1$d up</string>
+    <string name="editor_card_down">Move card %1$d down</string>
+    <string name="editor_card_duplicate">Duplicate card %1$d</string>
+    <string name="editor_nothing_to_split">There\'s no text to split yet.</string>
+    <plurals name="editor_split_done">
+        <item quantity="one">Split into %d card</item>
+        <item quantity="other">Split into %d cards</item>
+    </plurals>
+    <string name="editor_script_empty">The script is empty.</string>
+    <string name="editor_optimized_applied">Optimized version applied</string>
+    <plurals name="attachment_max">
+        <item quantity="one">You can attach up to %d file.</item>
+        <item quantity="other">You can attach up to %d files.</item>
+    </plurals>
+    <string name="optimize_title">Make it easy to say</string>
+    <string name="optimize_promise">The AI keeps your facts and never adds prices or numbers you didn\'t write.</string>
+    <string name="optimize_format">Output format</string>
+    <string name="optimize_instruction_label">Extra request (optional)</string>
+    <string name="optimize_instruction_hint">Example: shorten to 1 minute, more upbeat. Leave empty and the AI just makes it easy to say.</string>
+    <string name="optimize_instruction_desc">Extra request</string>
+    <string name="optimize_paste_desc">Paste copied text</string>
+    <string name="optimize_speak_desc">Say your request</string>
+    <string name="optimize_speak_prompt">Say your request</string>
+    <string name="optimize_loading">Optimizing…</string>
+    <string name="optimize_run">Optimize script</string>
+    <string name="optimize_preview">Preview</string>
+    <!-- %1$s = list of numbers -->
+    <string name="optimize_new_numbers">New numbers not in the original (%1$s) are highlighted for you to check.</string>
+    <string name="optimize_keep_old">Keep original</string>
+    <string name="optimize_use_new">Use this version</string>
+    <string name="attach_title">Add attachment</string>
+    <string name="attach_body">The AI reads the files to edit your script as you ask.</string>
+    <!-- %1$s = file name -->
+    <string name="attach_remove">Remove file %1$s</string>
+    <string name="attach_camera">Take photo</string>
+    <string name="attach_camera_sub">Price lists, flyers, product labels</string>
+    <string name="attach_gallery">Photo library</string>
+    <plurals name="attach_gallery_sub">
+        <item quantity="one">Choose up to %d photo</item>
+        <item quantity="other">Choose up to %d photos</item>
+    </plurals>
+    <string name="attach_file">Import from file</string>
+    <string name="attach_file_sub">PDF, Word (.docx), TXT, CSV</string>
+    <string name="attach_camera_failed">Couldn\'t open the camera.</string>
+    <string name="attach_camera_denied">Allow camera access to take photos.</string>
+    <string name="create_title">Create a new script</string>
+    <string name="create_subtitle">Pick the quickest way for you.</string>
+    <string name="create_ai_sub">Type a few points about your product and the AI writes the script.</string>
+    <!-- Option: write the script on a computer browser, it syncs to the phone -->
+    <string name="create_web">Write on a computer</string>
+    <string name="create_web_sub">Type in a browser, it appears on your phone.</string>
+    <!-- Small badge on a new feature; keep it very short (uppercase where the script allows) -->
+    <string name="badge_new">NEW</string>
+    <string name="create_blank">Start from scratch</string>
+    <string name="create_blank_sub">Type text or key points one by one</string>
+    <!-- Example sources; adapt messaging apps to the local market -->
+    <string name="create_paste_sub">From WhatsApp, ChatGPT, notes…</string>
+    <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
+
+    <!-- Settings and permission -->
+    <!-- Parts of the display summary line in Settings -->
+    <string name="summary_size_medium">Medium text</string>
+    <string name="summary_size_large">Large text</string>
+    <string name="summary_size_xlarge">Extra large text</string>
+    <string name="summary_bg_clear">clear background</string>
+    <string name="summary_bg_medium">semi-transparent background</string>
+    <string name="summary_bg_dark">dark background</string>
+    <!-- e.g. "Large text · 140 words/min · dark background" -->
+    <string name="overlay_summary">%1$s · %2$s · %3$s</string>
+    <string name="settings_readability">Readability</string>
+    <string name="settings_app_text_size">Text size in the app</string>
+    <string name="settings_scale_normal">Normal</string>
+    <string name="settings_scale_large">Large</string>
+    <string name="settings_scale_xlarge">Extra large</string>
+    <string name="settings_autodim">Fade when not touched</string>
+    <string name="settings_autodim_sub">Shows only the text, covers less of the camera</string>
+    <string name="settings_haptics">Vibrate on button press</string>
+    <string name="settings_haptics_sub">Feel the tap without looking</string>
+    <string name="settings_remember_last">Remember last settings</string>
+    <string name="settings_remember_last_sub">Tap ▶ to play with your previous settings</string>
+    <string name="settings_permissions">Permissions</string>
+    <!-- Android permission name: draw over other apps -->
+    <string name="perm_overlay">Display over other apps</string>
+    <string name="perm_battery">Keep running with the screen off</string>
+    <string name="perm_notifications">Control notification</string>
+    <!-- Status badges next to permissions -->
+    <string name="status_granted">Allowed</string>
+    <string name="status_grant">Allow</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_needs_on">Turn on</string>
+    <string name="status_on">On</string>
+    <string name="settings_brand_guide">Guides by phone brand</string>
+    <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
+    <string name="settings_share">Share app</string>
+    <!-- Share message. %1$s = Play Store link -->
+    <string name="settings_share_text">Floating Teleprompter – read your script right on your live screen: %1$s</string>
+    <string name="settings_feedback">Feedback and support</string>
+    <!-- Email subject. %1$s = app version -->
+    <string name="settings_feedback_subject">Floating Teleprompter feedback %1$s</string>
+    <string name="settings_version">Version %1$s</string>
+    <!-- Button: skip granting the permission for now -->
+    <string name="perm_later">Later</string>
+    <string name="perm_title">One step to float text over other apps</string>
+    <string name="perm_body">Android needs you to allow this app to display over other apps. You only do this once.</string>
+    <string name="perm_open_settings">Open settings</string>
+    <!-- %1$s = the "Open settings" button label (shown in bold) -->
+    <string name="perm_step1">Tap %1$s below</string>
+    <string name="perm_step2">Turn on the switch next to the app name</string>
+    <string name="perm_step3">Go back and the text starts on its own</string>
+    <!-- %1$s = link text perm_brand_link -->
+    <string name="perm_brand_question">Using Xiaomi, Oppo or Vivo? %1$s</string>
+    <string name="perm_brand_link">See the guide for your phone</string>
+    <!-- Illustration of Android settings path. Use the Android system wording in your language -->
+    <string name="perm_illustration_path">Settings › Display over other apps</string>
+    <!-- Phone brand guides: settings paths and option names should match the phone's system wording in your language -->
+    <string name="guide_xiaomi">Settings › Apps › Floating Teleprompter › Other permissions: turn on \"Display pop-up windows while running in the background\" and \"Display over other apps\". Turn on Autostart. In Recents, hold the app and tap the lock icon.</string>
+    <string name="guide_oppo">Settings › Apps › Floating Teleprompter: turn on \"Display over other apps\" and \"Allow auto launch\". Under Battery, choose \"Allow background activity\". Lock the app in Recents.</string>
+    <string name="guide_vivo">i Manager › App manager › Floating Teleprompter: turn on \"Floating window\" and \"Autostart\". Battery › High background power consumption: allow.</string>
+    <string name="guide_samsung">Settings › Apps › Floating Teleprompter › Battery: choose \"Unrestricted\". Device care › Battery › Background usage limits: remove the app from \"Sleeping apps\".</string>
+
+    <!-- Write on a computer (web pairing) -->
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="web_error_sign_in">Couldn\'t sign in anonymously.</string>
+    <string name="web_error_qr_expired">This QR code has expired. Reload the page on your computer.</string>
+    <string name="web_error_session_expired">The session has expired. Reload the page on your computer.</string>
+    <string name="web_error_taken">This session is already paired with another device.</string>
+    <string name="web_error_expired_or_taken">The session has expired or is already paired.</string>
+    <!-- %1$s = website address, e.g. tele.web.app -->
+    <string name="web_error_bad_qr">Wrong QR code. Scan the code on %1$s.</string>
+    <string name="web_error_link">Couldn\'t create the link. Check your connection and try again.</string>
+    <string name="web_reconnecting">Reconnecting…</string>
+    <string name="web_scan_prompt">Fit the QR code on your computer screen inside the frame</string>
+    <string name="web_scanner_loading">Loading the QR scanner…</string>
+    <string name="web_copied">Copied</string>
+    <string name="web_use_script">Use this script</string>
+    <string name="web_disconnect">Disconnect</string>
+    <string name="web_new_session">Start a new session</string>
+    <string name="web_resend_link">Resend link</string>
+    <string name="web_scan">Scan QR code</string>
+    <string name="web_send_link">Send a link to yourself</string>
+    <string name="web_not_configured">Firebase isn\'t set up for this build. Add app/google-services.json and deploy the website (web/ folder) to use this feature.</string>
+    <string name="web_waiting">Waiting for your computer to connect…</string>
+    <string name="web_connecting">Connecting…</string>
+    <string name="web_waiting_link">Open the link you just sent on a computer or another phone. Your script will appear here automatically.</string>
+    <plurals name="web_expired">
+        <item quantity="one">The session expired after %d minute of inactivity.</item>
+        <item quantity="other">The session expired after %d minutes of inactivity.</item>
+    </plurals>
+    <!-- Example apps to send yourself a link; adapt to apps popular in your market -->
+    <plurals name="web_link_body">
+        <item quantity="one">The link works once and expires after %d minute. Send it to yourself by email, WhatsApp or Messenger, then open it on your computer.</item>
+        <item quantity="other">The link works once and expires after %d minutes. Send it to yourself by email, WhatsApp or Messenger, then open it on your computer.</item>
+    </plurals>
+    <string name="web_share_title">Send script-writing link</string>
+    <string name="web_open_here">Open on this device</string>
+    <string name="web_step1">On your computer, open</string>
+    <string name="web_copy_address">Copy address</string>
+    <string name="web_step2">Scan the QR code on the screen</string>
+    <string name="web_step3">Type or paste, the text appears here</string>
+    <string name="web_connected">Connected</string>
+    <!-- %1$s = the computer's browser and OS, e.g. "Chrome · Windows" -->
+    <string name="web_connected_to">Connected · %1$s</string>
+    <string name="web_start_typing">Start typing on your computer; the text will appear here in about 1 second.</string>
+    <!-- Status of the script being received from the computer -->
+    <string name="web_status_done">computer tapped Done</string>
+    <string name="web_status_receiving">receiving</string>
+
+    <!-- Splash screen -->
+    <!-- Short slogan under the app name on the launch screen -->
+    <string name="splash_tagline">Look and speak, never miss a line</string>
+    <!-- Screen reader label: tapping anywhere on the launch screen skips it -->
+    <string name="splash_skip_desc">Tap to continue</string>
+    <!-- Website shown at the bottom of the launch screen; never translate -->
+    <string name="splash_domain" translatable="false">Teleppapp.com</string>
+    <!-- S02 Khảo sát và S03 Đang chuẩn bị (thiết kế v2) -->
+    <!-- Survey: line above each question. %1$d = question number, %2$d = total, %3$s = short hint (survey_hint_q1..3) -->
+    <string name="survey_eyebrow">Question %1$d of %2$d · %3$s</string>
+    <!-- Survey hint next to "Question 1 of 3" -->
+    <string name="survey_hint_q1">Takes under 10 seconds</string>
+    <!-- Survey hint next to "Question 2 of 3": two questions remain including this one -->
+    <string name="survey_hint_q2">2 to go</string>
+    <string name="survey_hint_q3">Last one</string>
+    <string name="survey_sub_purpose">We\'ll preset the mode that suits you best.</string>
+    <string name="survey_sub_frequency">So the app has the right things ready for you.</string>
+    <string name="survey_sub_pain">The app will tackle this first.</string>
+    <!-- Survey: small note at the bottom; picking an answer goes to the next question automatically -->
+    <string name="survey_footer">Moves on once you choose · Change anytime in Settings</string>
+    <!-- Setup screen: short chips summarising the survey answers (keep very short) -->
+    <string name="setup_chip_live">Live selling</string>
+    <string name="setup_chip_short">Short videos</string>
+    <string name="setup_chip_talk">Presenting</string>
+    <string name="setup_chip_meet">Online meetings</string>
+    <string name="setup_chip_forget">Forgetting lines</string>
+    <string name="setup_chip_eyes">Looking off-camera</string>
+    <string name="setup_chip_cover">Text covers screen</string>
+    <string name="setup_chip_slow">Setup hassle</string>
+    <!-- Setup screen: checklist of the settings being applied, each with a title and a line below -->
+    <string name="setup_step_live">Key-point cards for live</string>
+    <string name="setup_step_live_sub">Glance at them, no need to read every word</string>
+    <string name="setup_step_short">Faster pace for short videos</string>
+    <string name="setup_step_slow_pace">Slower, clearer pace</string>
+    <string name="setup_step_talk_sub">Suits talks and lectures</string>
+    <string name="setup_step_meet_sub">Suits online meetings</string>
+    <string name="setup_step_default">Standard settings</string>
+    <!-- %1$d = reading speed in words per minute, %2$d = countdown seconds -->
+    <string name="setup_step_pace_sub">%1$d words/min, %2$d-second countdown</string>
+    <string name="setup_step_daily">Open and play right away</string>
+    <string name="setup_step_daily_sub">Remembers your last settings</string>
+    <string name="setup_step_weekly">Scripts saved for reuse</string>
+    <string name="setup_step_weekly_sub">Most recently edited on top</string>
+    <string name="setup_step_some">Fresh settings every time</string>
+    <string name="setup_step_some_sub">Each play starts from the defaults</string>
+    <string name="setup_title_loading">Creating your teleprompter</string>
+    <string name="setup_sub_loading">Based on your answers</string>
+    <string name="setup_sub_loading_default">Using recommended settings</string>
+    <string name="setup_title_ready_live">Ready for your first live</string>
+    <string name="setup_title_ready">Everything\'s ready</string>
+    <string name="setup_sub_ready">3 settings preset. Change them anytime.</string>
+    <!-- Setup screen: button that opens the app once everything is ready -->
+    <string name="setup_start">Let\'s go</string>
+</resources>
