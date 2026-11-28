@@ -328,6 +328,15 @@
     <string name="weblink_relink_confirm_title">Andere browser koppelen?</string>
     <string name="weblink_relink_confirm_body">De nu gekoppelde browser verliest toegang. De komende 30 minuten wordt de eerste browser gekoppeld die de link opent. De link blijft hetzelfde.</string>
     <string name="weblink_relink_done">Link 30 minuten opnieuw geopend. Open hem in de browser die je wilt gebruiken.</string>
+    <string name="weblink_body_relay">Open de link op je computer om makkelijker te bewerken. Bewaar de link om altijd terug te keren. Houd de app open en online om direct te synchroniseren.</string>
+    <string name="weblink_editing">Wordt nu bewerkt in %1$s</string>
+    <string name="weblink_idle">Geen enkele browser heeft de link nu open.</string>
+    <string name="weblink_offline">Kan de server niet bereiken. Controleer je internetverbinding.</string>
+    <string name="weblink_renew">Nieuwe link maken</string>
+    <string name="weblink_renew_confirm_title">Nieuwe link maken?</string>
+    <string name="weblink_renew_confirm_body">De huidige link werkt meteen niet meer en elke browser die hem gebruikt, wordt losgekoppeld. Gebruik dit als je de link per ongeluk hebt gedeeld.</string>
+    <string name="weblink_renew_done">Nieuwe link gemaakt. De oude link werkt niet meer.</string>
+    <string name="web_relay_not_configured">Bewerken via het web is niet ingesteld voor deze build. Stel tele.webHost in gradle.properties in en zet de website en de relayserver online (web/, server/).</string>
     <string name="editor_web_updated">Bijgewerkt met wijzigingen uit de browser</string>
     <string name="editor_split">Opsplitsen in kaarten</string>
     <string name="editor_add_card">Punt toevoegen</string>
@@ -406,8 +415,6 @@
     <string name="settings_scale_normal">Normaal</string>
     <string name="settings_scale_large">Groot</string>
     <string name="settings_scale_xlarge">Extra groot</string>
-    <string name="settings_autodim">Vervagen als je niet tikt</string>
-    <string name="settings_autodim_sub">Alleen de tekst blijft, bedekt de camera minder</string>
     <string name="settings_haptics">Trillen bij het tikken op knoppen</string>
     <string name="settings_haptics_sub">Voel dat je tikt zonder te kijken</string>
     <string name="settings_remember_last">Laatste instellingen onthouden</string>

@@ -328,6 +328,15 @@
     <string name="weblink_relink_confirm_title">অন্য ব্রাউজার যুক্ত করবেন?</string>
     <string name="weblink_relink_confirm_body">এখন যুক্ত ব্রাউজারটি আর লিংক খুলতে পারবে না। পরের ৩০ মিনিটে যে ব্রাউজার আগে লিংক খুলবে সেটি যুক্ত হবে। লিংক একই থাকবে।</string>
     <string name="weblink_relink_done">৩০ মিনিটের জন্য লিংক আবার খোলা হয়েছে। যে ব্রাউজার ব্যবহার করতে চান সেখানে খুলুন।</string>
+    <string name="weblink_body_relay">সহজে লিখতে কম্পিউটারে লিংকটি খুলুন। যেকোনো সময় ফিরে আসতে লিংকটি সেভ করুন। সঙ্গে সঙ্গে সিঙ্ক করতে অ্যাপ খোলা ও ইন্টারনেট চালু রাখুন।</string>
+    <string name="weblink_editing">এখন %1$s-এ এডিট হচ্ছে</string>
+    <string name="weblink_idle">এখন কোনো ব্রাউজারে লিংকটি খোলা নেই।</string>
+    <string name="weblink_offline">সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করুন।</string>
+    <string name="weblink_renew">নতুন লিংক তৈরি করুন</string>
+    <string name="weblink_renew_confirm_title">নতুন লিংক তৈরি করবেন?</string>
+    <string name="weblink_renew_confirm_body">বর্তমান লিংকটি সঙ্গে সঙ্গে কাজ করা বন্ধ করবে এবং যে ব্রাউজার এটি ব্যবহার করছে তার সংযোগ বিচ্ছিন্ন হবে। ভুল করে লিংক শেয়ার করে ফেললে এটি ব্যবহার করুন।</string>
+    <string name="weblink_renew_done">নতুন লিংক তৈরি হয়েছে। পুরোনো লিংক আর কাজ করবে না।</string>
+    <string name="web_relay_not_configured">এই বিল্ডে ওয়েবে এডিট করার সুবিধা সেট আপ করা নেই। gradle.properties-এ tele.webHost সেট করুন এবং ওয়েবসাইট ও রিলে সার্ভার (web/, server/) ডিপ্লয় করুন।</string>
     <string name="editor_web_updated">ব্রাউজারের পরিবর্তন দিয়ে আপডেট হয়েছে</string>
     <string name="editor_split">কার্ডে ভাগ করুন</string>
     <string name="editor_add_card">কথা যোগ করুন</string>
@@ -406,8 +415,6 @@
     <string name="settings_scale_normal">সাধারণ</string>
     <string name="settings_scale_large">বড়</string>
     <string name="settings_scale_xlarge">অনেক বড়</string>
-    <string name="settings_autodim">না ছুঁলে ঝাপসা করুন</string>
-    <string name="settings_autodim_sub">শুধু লেখা থাকে, ক্যামেরা কম ঢাকে</string>
     <string name="settings_haptics">বোতাম চাপলে কম্পন</string>
     <string name="settings_haptics_sub">না দেখেও বুঝবেন চাপ দিয়েছেন</string>
     <string name="settings_remember_last">শেষ সেটিংস মনে রাখুন</string>

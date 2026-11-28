@@ -89,7 +89,6 @@ class SettingsViewModel @Inject constructor(private val repo: SettingsRepository
     val settings: StateFlow<AppSettings> = repo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
 
     fun setScale(s: AppTextScale) = viewModelScope.launch { repo.setTextScale(s) }
-    fun setAutoDim(on: Boolean) = viewModelScope.launch { repo.setAutoDim(on) }
     fun setHaptics(on: Boolean) = viewModelScope.launch { repo.setHaptics(on) }
     fun setRememberLast(on: Boolean) = viewModelScope.launch { repo.setRememberLast(on) }
     fun setAutoRotate(on: Boolean) = viewModelScope.launch { repo.updateAllOverlays { it.copy(autoRotate = on) } }
@@ -167,8 +166,6 @@ fun SettingsScreen(
             Column {
                 SectionHeader(stringResource(R.string.overlay_channel_name), color = TeleColors.Primary)
                 Group {
-                    SwitchRow(stringResource(R.string.settings_autodim), stringResource(R.string.settings_autodim_sub), s.autoDim, vm::setAutoDim)
-                    GlassDivider()
                     SwitchRow(stringResource(R.string.settings_haptics), stringResource(R.string.settings_haptics_sub), s.haptics, vm::setHaptics)
                     GlassDivider()
                     SwitchRow(stringResource(R.string.setup_autorotate), stringResource(R.string.setup_autorotate_hint), s.defaultOverlay.autoRotate, vm::setAutoRotate)

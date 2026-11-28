@@ -328,6 +328,15 @@
     <string name="weblink_relink_confirm_title">Anderen Browser verknüpfen?</string>
     <string name="weblink_relink_confirm_body">Der aktuell verknüpfte Browser verliert den Zugriff. In den nächsten 30 Minuten wird der erste Browser verknüpft, der den Link öffnet. Der Link bleibt gleich.</string>
     <string name="weblink_relink_done">Link für 30 Minuten wieder geöffnet. Öffne ihn im gewünschten Browser.</string>
+    <string name="weblink_body_relay">Öffne den Link am Computer und bearbeite bequemer. Speichere ihn, um jederzeit zurückzukehren. Lass die App geöffnet und online, damit alles sofort synchronisiert.</string>
+    <string name="weblink_editing">Wird gerade in %1$s bearbeitet</string>
+    <string name="weblink_idle">Gerade hat kein Browser den Link geöffnet.</string>
+    <string name="weblink_offline">Server nicht erreichbar. Prüfe deine Internetverbindung.</string>
+    <string name="weblink_renew">Neuen Link erstellen</string>
+    <string name="weblink_renew_confirm_title">Neuen Link erstellen?</string>
+    <string name="weblink_renew_confirm_body">Der aktuelle Link funktioniert sofort nicht mehr und jeder Browser, der ihn nutzt, wird getrennt. Nutze das, wenn du den Link versehentlich geteilt hast.</string>
+    <string name="weblink_renew_done">Neuer Link erstellt. Der alte Link funktioniert nicht mehr.</string>
+    <string name="web_relay_not_configured">Die Web-Bearbeitung ist in diesem Build nicht eingerichtet. Setze tele.webHost in gradle.properties und stelle die Website und den Relay-Server bereit (web/, server/).</string>
     <string name="editor_web_updated">Mit Änderungen aus dem Browser aktualisiert</string>
     <string name="editor_split">In Karten aufteilen</string>
     <string name="editor_add_card">Punkt hinzufügen</string>
@@ -406,8 +415,6 @@
     <string name="settings_scale_normal">Normal</string>
     <string name="settings_scale_large">Groß</string>
     <string name="settings_scale_xlarge">Sehr groß</string>
-    <string name="settings_autodim">Ohne Berührung abblenden</string>
-    <string name="settings_autodim_sub">Nur der Text bleibt, verdeckt die Kamera weniger</string>
     <string name="settings_haptics">Vibration beim Tippen</string>
     <string name="settings_haptics_sub">Spüre den Tipp, ohne hinzusehen</string>
     <string name="settings_remember_last">Letzte Einstellungen merken</string>

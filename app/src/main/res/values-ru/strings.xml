@@ -340,6 +340,15 @@
     <string name="weblink_relink_confirm_title">Связать другой браузер?</string>
     <string name="weblink_relink_confirm_body">Текущий браузер потеряет доступ. В ближайшие 30 минут будет связан первый браузер, который откроет ссылку. Ссылка не изменится.</string>
     <string name="weblink_relink_done">Ссылка снова открыта на 30 минут. Откройте её в нужном браузере.</string>
+    <string name="weblink_body_relay">Откройте ссылку на компьютере, чтобы удобнее редактировать. Сохраните её, чтобы вернуться в любой момент. Держите приложение открытым и в сети для мгновенной синхронизации.</string>
+    <string name="weblink_editing">Сейчас редактируется в %1$s</string>
+    <string name="weblink_idle">Сейчас ни один браузер не открыл ссылку.</string>
+    <string name="weblink_offline">Не удаётся связаться с сервером. Проверьте подключение к интернету.</string>
+    <string name="weblink_renew">Создать новую ссылку</string>
+    <string name="weblink_renew_confirm_title">Создать новую ссылку?</string>
+    <string name="weblink_renew_confirm_body">Текущая ссылка сразу перестанет работать, а браузеры, которые её используют, будут отключены. Используйте, если случайно поделились ссылкой.</string>
+    <string name="weblink_renew_done">Новая ссылка создана. Старая ссылка больше не работает.</string>
+    <string name="web_relay_not_configured">Веб-редактирование не настроено в этой сборке. Укажите tele.webHost в gradle.properties и разверните сайт и сервер-ретранслятор (web/, server/).</string>
     <string name="editor_web_updated">Обновлено изменениями из браузера</string>
     <string name="editor_split">Разбить на карточки</string>
     <string name="editor_add_card">Добавить тезис</string>
@@ -424,8 +433,6 @@
     <string name="settings_scale_normal">Обычный</string>
     <string name="settings_scale_large">Крупный</string>
     <string name="settings_scale_xlarge">Очень крупный</string>
-    <string name="settings_autodim">Тускнеть без касаний</string>
-    <string name="settings_autodim_sub">Остаётся только текст, меньше закрывает камеру</string>
     <string name="settings_haptics">Вибрация при нажатии</string>
     <string name="settings_haptics_sub">Понятно, что нажали, даже не глядя</string>
     <string name="settings_remember_last">Запоминать последние настройки</string>

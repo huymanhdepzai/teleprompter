@@ -322,6 +322,15 @@
     <string name="weblink_relink_confirm_title">다른 브라우저를 연결할까요?</string>
     <string name="weblink_relink_confirm_body">지금 연결된 브라우저는 더 이상 링크를 열 수 없어요. 앞으로 30분 동안 링크를 먼저 여는 브라우저가 연결돼요. 링크는 그대로예요.</string>
     <string name="weblink_relink_done">30분 동안 링크를 다시 열었어요. 사용할 브라우저에서 여세요.</string>
+    <string name="weblink_body_relay">컴퓨터에서 링크를 열면 더 편하게 편집할 수 있어요. 링크를 저장해 두면 언제든 다시 열 수 있어요. 앱을 열어 두고 인터넷에 연결하면 즉시 동기화돼요.</string>
+    <string name="weblink_editing">지금 %1$s에서 편집 중</string>
+    <string name="weblink_idle">지금 이 링크를 연 브라우저가 없어요.</string>
+    <string name="weblink_offline">서버에 연결할 수 없어요. 인터넷 연결을 확인하세요.</string>
+    <string name="weblink_renew">새 링크 만들기</string>
+    <string name="weblink_renew_confirm_title">새 링크를 만들까요?</string>
+    <string name="weblink_renew_confirm_body">현재 링크는 즉시 사용할 수 없게 되고, 이 링크를 사용하는 브라우저는 연결이 끊겨요. 링크를 실수로 공유했을 때 사용하세요.</string>
+    <string name="weblink_renew_done">새 링크를 만들었어요. 이전 링크는 더 이상 쓸 수 없어요.</string>
+    <string name="web_relay_not_configured">이 빌드에는 웹 편집이 설정되어 있지 않아요. gradle.properties에 tele.webHost를 설정하고 웹사이트와 릴레이 서버(web/, server/)를 배포하세요.</string>
     <string name="editor_web_updated">브라우저의 변경 사항으로 업데이트했어요</string>
     <string name="editor_split">카드로 나누기</string>
     <string name="editor_add_card">핵심 추가</string>
@@ -397,8 +406,6 @@
     <string name="settings_scale_normal">보통</string>
     <string name="settings_scale_large">크게</string>
     <string name="settings_scale_xlarge">아주 크게</string>
-    <string name="settings_autodim">터치하지 않으면 흐리게</string>
-    <string name="settings_autodim_sub">글자만 남아 카메라를 덜 가립니다</string>
     <string name="settings_haptics">버튼 누를 때 진동</string>
     <string name="settings_haptics_sub">보지 않아도 눌렀는지 알 수 있습니다</string>
     <string name="settings_remember_last">마지막 설정 기억</string>

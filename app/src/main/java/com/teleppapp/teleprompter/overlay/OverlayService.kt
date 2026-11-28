@@ -122,11 +122,11 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
             val app = settings.current()
             rememberLast = app.rememberLastOverlay
             val config = settings.effectiveOverlay(script)
-            showWindow(script, config, app.autoDim, app.haptics, fromStart)
+            showWindow(script, config, app.haptics, fromStart)
         }
     }
 
-    private fun showWindow(script: Script, config: OverlayConfig, autoDim: Boolean, haptics: Boolean, fromStart: Boolean = false) {
+    private fun showWindow(script: Script, config: OverlayConfig, haptics: Boolean, fromStart: Boolean = false) {
         session?.dispose()
         val cards = script.cards.filter { it.isNotBlank() }
         // Kịch bản dạng thẻ nhưng chưa có thẻ → tách từ văn bản; dạng văn bản mà trống → ghép từ thẻ.
@@ -141,7 +141,7 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
         val s = OverlaySession(
             scriptId = script.id, title = script.title, mode = mode,
             body = body, cards = finalCards, initialConfig = config,
-            autoDimEnabled = autoDim, hapticsEnabled = haptics,
+            hapticsEnabled = haptics,
             startPosition = if (fromStart) 0 else script.lastPosition, scope = lifecycleScope,
             onPlayingChanged = ::onPlayingChanged,
         )

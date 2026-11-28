@@ -334,6 +334,15 @@
     <string name="weblink_relink_confirm_title">Associer un autre navigateur ?</string>
     <string name="weblink_relink_confirm_body">Le navigateur associé perdra l\'accès. Pendant 30 minutes, le premier navigateur qui ouvre le lien sera associé. Le lien reste le même.</string>
     <string name="weblink_relink_done">Lien rouvert pendant 30 minutes. Ouvrez-le dans le navigateur souhaité.</string>
+    <string name="weblink_body_relay">Ouvrez le lien sur votre ordinateur pour éditer plus facilement. Enregistrez-le pour revenir à tout moment. Gardez l\'app ouverte et connectée pour synchroniser instantanément.</string>
+    <string name="weblink_editing">En cours d\'édition dans %1$s</string>
+    <string name="weblink_idle">Aucun navigateur n\'a le lien ouvert pour le moment.</string>
+    <string name="weblink_offline">Impossible de joindre le serveur. Vérifiez votre connexion Internet.</string>
+    <string name="weblink_renew">Créer un nouveau lien</string>
+    <string name="weblink_renew_confirm_title">Créer un nouveau lien ?</string>
+    <string name="weblink_renew_confirm_body">Le lien actuel cesse de fonctionner immédiatement et tout navigateur qui l\'utilise est déconnecté. Utilisez cette option si vous avez partagé le lien par erreur.</string>
+    <string name="weblink_renew_done">Nouveau lien créé. L\'ancien lien ne fonctionne plus.</string>
+    <string name="web_relay_not_configured">L\'édition web n\'est pas configurée pour cette version. Définissez tele.webHost dans gradle.properties et déployez le site web et le serveur relais (web/, server/).</string>
     <string name="editor_web_updated">Mis à jour avec les modifications du navigateur</string>
     <string name="editor_split">Découper en cartes</string>
     <string name="editor_add_card">Ajouter une idée</string>
@@ -415,8 +424,6 @@
     <string name="settings_scale_normal">Normale</string>
     <string name="settings_scale_large">Grande</string>
     <string name="settings_scale_xlarge">Très grande</string>
-    <string name="settings_autodim">Estomper sans contact</string>
-    <string name="settings_autodim_sub">Seul le texte reste visible, la caméra est moins masquée</string>
     <string name="settings_haptics">Vibrer à l\'appui des boutons</string>
     <string name="settings_haptics_sub">Sentez l\'appui sans regarder</string>
     <string name="settings_remember_last">Mémoriser les derniers réglages</string>

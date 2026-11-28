@@ -328,6 +328,15 @@
     <string name="weblink_relink_confirm_title">Başka tarayıcı bağlansın mı?</string>
     <string name="weblink_relink_confirm_body">Şu an bağlı tarayıcı erişimini kaybeder. Sonraki 30 dakikada bağlantıyı ilk açan tarayıcı bağlanır. Bağlantı aynı kalır.</string>
     <string name="weblink_relink_done">Bağlantı 30 dakikalığına yeniden açıldı. Kullanmak istediğin tarayıcıda aç.</string>
+    <string name="weblink_body_relay">Daha rahat düzenlemek için bağlantıyı bilgisayarda açın. İstediğiniz zaman dönmek için kaydedin. Anında eşitleme için uygulamayı açık ve çevrimiçi tutun.</string>
+    <string name="weblink_editing">Şu anda %1$s üzerinde düzenleniyor</string>
+    <string name="weblink_idle">Şu anda bağlantıyı açık tutan bir tarayıcı yok.</string>
+    <string name="weblink_offline">Sunucuya ulaşılamıyor. İnternet bağlantını kontrol et.</string>
+    <string name="weblink_renew">Yeni bağlantı oluştur</string>
+    <string name="weblink_renew_confirm_title">Yeni bağlantı oluşturulsun mu?</string>
+    <string name="weblink_renew_confirm_body">Mevcut bağlantı hemen çalışmayı bırakır ve onu kullanan tarayıcıların bağlantısı kesilir. Bağlantıyı yanlışlıkla paylaştıysan bunu kullan.</string>
+    <string name="weblink_renew_done">Yeni bağlantı oluşturuldu. Eski bağlantı artık çalışmıyor.</string>
+    <string name="web_relay_not_configured">Bu derlemede web düzenleme ayarlanmamış. gradle.properties içinde tele.webHost değerini ayarla ve web sitesini ile aktarma sunucusunu (web/, server/) yayınla.</string>
     <string name="editor_web_updated">Tarayıcıdaki değişikliklerle güncellendi</string>
     <string name="editor_split">Kartlara böl</string>
     <string name="editor_add_card">Fikir ekle</string>
@@ -406,8 +415,6 @@
     <string name="settings_scale_normal">Normal</string>
     <string name="settings_scale_large">Büyük</string>
     <string name="settings_scale_xlarge">Çok büyük</string>
-    <string name="settings_autodim">Dokunulmayınca soluklaştır</string>
-    <string name="settings_autodim_sub">Sadece metin kalır, kamerayı daha az kapatır</string>
     <string name="settings_haptics">Düğmeye basınca titreşim</string>
     <string name="settings_haptics_sub">Bakmadan bastığını anla</string>
     <string name="settings_remember_last">Son ayarları hatırla</string>

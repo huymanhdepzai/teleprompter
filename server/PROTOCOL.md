@@ -43,7 +43,7 @@ Server → client:
 | `{t:"guest", room, guest}` / `{t:"guest-left", room, guest}` | Điện thoại | Trình duyệt vào / rời |
 | `{t:"joined", room, guest, host}` | Trình duyệt | Đã vào phòng; `host` = điện thoại có đang online |
 | `{t:"host", room, online}` | Trình duyệt | Điện thoại online / offline |
-| `{t:"closed", room}` | Trình duyệt | Link đã bị thu hồi |
+| `{t:"closed", room}` | Trình duyệt | Link đã bị thu hồi. Cũng là trả lời cho `join` vào link đã thu hồi: server nhớ linkId bị `unhost` kèm `kick` trong 30 ngày (chỉ trong RAM, mất khi khởi động lại); host lại đúng khóa thì bỏ dấu này |
 | `{t:"msg", room, from, data}` | Cả hai | `from` = `"host"` hoặc id trình duyệt |
 | `{t:"error", code, room?}` | Cả hai | Xem bảng lỗi |
 

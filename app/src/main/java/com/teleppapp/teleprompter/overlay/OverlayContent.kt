@@ -115,8 +115,8 @@ fun OverlayContent(session: OverlaySession, host: OverlayWindowHost) {
     val config = session.config
 
     // Tự mờ sau 3 giây không chạm (chỉ khi đang chạy).
-    LaunchedEffect(session.lastInteraction, session.playing, session.autoDimEnabled) {
-        if (session.autoDimEnabled && session.playing) {
+    LaunchedEffect(session.lastInteraction, session.playing) {
+        if (session.playing) {
             delay(3_000)
             session.dimmed = true
         }

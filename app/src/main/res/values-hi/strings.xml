@@ -328,6 +328,15 @@
     <string name="weblink_relink_confirm_title">दूसरा ब्राउज़र जोड़ें?</string>
     <string name="weblink_relink_confirm_body">अभी जुड़ा ब्राउज़र लिंक नहीं खोल पाएगा। अगले 30 मिनट में जो ब्राउज़र पहले लिंक खोलेगा, वह जुड़ जाएगा। लिंक वही रहेगा।</string>
     <string name="weblink_relink_done">लिंक 30 मिनट के लिए फिर खोला गया। जिस ब्राउज़र में चाहें वहाँ खोलें।</string>
+    <string name="weblink_body_relay">आसानी से लिखने के लिए यह लिंक कंप्यूटर पर खोलें। कभी भी लौटने के लिए लिंक सेव करें। तुरंत सिंक के लिए ऐप खुला और इंटरनेट चालू रखें।</string>
+    <string name="weblink_editing">अभी %1$s में एडिट हो रहा है</string>
+    <string name="weblink_idle">अभी किसी ब्राउज़र में लिंक खुला नहीं है।</string>
+    <string name="weblink_offline">सर्वर तक नहीं पहुँच पा रहे। अपना इंटरनेट कनेक्शन जाँचें।</string>
+    <string name="weblink_renew">नया लिंक बनाएँ</string>
+    <string name="weblink_renew_confirm_title">नया लिंक बनाएँ?</string>
+    <string name="weblink_renew_confirm_body">मौजूदा लिंक तुरंत काम करना बंद कर देगा और उसे इस्तेमाल कर रहे ब्राउज़र का कनेक्शन कट जाएगा। अगर आपने गलती से लिंक शेयर कर दिया हो तो इसका इस्तेमाल करें।</string>
+    <string name="weblink_renew_done">नया लिंक बन गया। पुराना लिंक अब काम नहीं करेगा।</string>
+    <string name="web_relay_not_configured">इस बिल्ड में वेब एडिटिंग सेट अप नहीं है। gradle.properties में tele.webHost सेट करें और वेबसाइट व रिले सर्वर (web/, server/) डिप्लॉय करें।</string>
     <string name="editor_web_updated">ब्राउज़र के बदलावों से अपडेट हुआ</string>
     <string name="editor_split">कार्ड में बांटें</string>
     <string name="editor_add_card">बात जोड़ें</string>
@@ -406,8 +415,6 @@
     <string name="settings_scale_normal">सामान्य</string>
     <string name="settings_scale_large">बड़ा</string>
     <string name="settings_scale_xlarge">बहुत बड़ा</string>
-    <string name="settings_autodim">न छूने पर धुंधला करें</string>
-    <string name="settings_autodim_sub">सिर्फ़ टेक्स्ट दिखता है, कैमरा कम ढकता है</string>
     <string name="settings_haptics">बटन दबाने पर वाइब्रेट करें</string>
     <string name="settings_haptics_sub">बिना देखे पता चले कि दबाया</string>
     <string name="settings_remember_last">आखिरी सेटिंग याद रखें</string>

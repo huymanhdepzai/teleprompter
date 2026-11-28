@@ -352,6 +352,15 @@
     <string name="weblink_relink_confirm_title">ربط متصفح آخر؟</string>
     <string name="weblink_relink_confirm_body">سيفقد المتصفح المرتبط حاليًا الوصول. خلال الـ 30 دقيقة القادمة، أول متصفح يفتح الرابط سيُربط. يبقى الرابط كما هو.</string>
     <string name="weblink_relink_done">أُعيد فتح الرابط لمدة 30 دقيقة. افتحه في المتصفح الذي تريد استخدامه.</string>
+    <string name="weblink_body_relay">افتح الرابط على الكمبيوتر لتحرير أسهل. احفظ الرابط للعودة في أي وقت. أبقِ التطبيق مفتوحًا ومتصلًا بالإنترنت للمزامنة فورًا.</string>
+    <string name="weblink_editing">يتم التحرير الآن في %1$s</string>
+    <string name="weblink_idle">لا يوجد متصفح يفتح الرابط الآن.</string>
+    <string name="weblink_offline">تعذّر الوصول إلى الخادم. تحقّق من اتصالك بالإنترنت.</string>
+    <string name="weblink_renew">إنشاء رابط جديد</string>
+    <string name="weblink_renew_confirm_title">إنشاء رابط جديد؟</string>
+    <string name="weblink_renew_confirm_body">سيتوقف الرابط الحالي عن العمل فورًا وسيُفصل أي متصفح يستخدمه. استخدم هذا إذا شاركت الرابط عن طريق الخطأ.</string>
+    <string name="weblink_renew_done">تم إنشاء رابط جديد. الرابط القديم لم يعد يعمل.</string>
+    <string name="web_relay_not_configured">التحرير عبر الويب غير مُعدّ في هذا الإصدار. اضبط tele.webHost في gradle.properties وانشر الموقع وخادم الترحيل (web/، server/).</string>
     <string name="editor_web_updated">تم التحديث بالتغييرات من المتصفح</string>
     <string name="editor_split">تقسيم إلى بطاقات</string>
     <string name="editor_add_card">إضافة فكرة</string>
@@ -442,8 +451,6 @@
     <string name="settings_scale_normal">عادي</string>
     <string name="settings_scale_large">كبير</string>
     <string name="settings_scale_xlarge">كبير جدًا</string>
-    <string name="settings_autodim">التعتيم عند عدم اللمس</string>
-    <string name="settings_autodim_sub">يظهر النص فقط ويغطي الكاميرا بشكل أقل</string>
     <string name="settings_haptics">الاهتزاز عند الضغط على الأزرار</string>
     <string name="settings_haptics_sub">تعرف أنك ضغطت دون أن تنظر</string>
     <string name="settings_remember_last">تذكّر آخر الإعدادات</string>

@@ -340,6 +340,15 @@
     <string name="weblink_relink_confirm_title">Пов\'язати інший браузер?</string>
     <string name="weblink_relink_confirm_body">Поточний браузер втратить доступ. Протягом 30 хвилин буде пов\'язано перший браузер, що відкриє посилання. Посилання не зміниться.</string>
     <string name="weblink_relink_done">Посилання знову відкрито на 30 хвилин. Відкрийте його в потрібному браузері.</string>
+    <string name="weblink_body_relay">Відкрийте посилання на комп\'ютері, щоб зручніше редагувати. Збережіть його, щоб повернутися будь-коли. Тримайте застосунок відкритим і в мережі для миттєвої синхронізації.</string>
+    <string name="weblink_editing">Зараз редагується в %1$s</string>
+    <string name="weblink_idle">Зараз жоден браузер не відкрив посилання.</string>
+    <string name="weblink_offline">Не вдається зв\'язатися із сервером. Перевірте підключення до інтернету.</string>
+    <string name="weblink_renew">Створити нове посилання</string>
+    <string name="weblink_renew_confirm_title">Створити нове посилання?</string>
+    <string name="weblink_renew_confirm_body">Поточне посилання одразу перестане працювати, а браузери, що ним користуються, буде від\'єднано. Скористайтеся цим, якщо випадково поділилися посиланням.</string>
+    <string name="weblink_renew_done">Нове посилання створено. Старе посилання більше не працює.</string>
+    <string name="web_relay_not_configured">Веб-редагування не налаштовано в цій збірці. Укажіть tele.webHost у gradle.properties і розгорніть сайт та сервер-ретранслятор (web/, server/).</string>
     <string name="editor_web_updated">Оновлено змінами з браузера</string>
     <string name="editor_split">Розбити на картки</string>
     <string name="editor_add_card">Додати тезу</string>
@@ -424,8 +433,6 @@
     <string name="settings_scale_normal">Звичайний</string>
     <string name="settings_scale_large">Великий</string>
     <string name="settings_scale_xlarge">Дуже великий</string>
-    <string name="settings_autodim">Тьмяніти без дотиків</string>
-    <string name="settings_autodim_sub">Залишається лише текст, менше закриває камеру</string>
     <string name="settings_haptics">Вібрація під час натискання</string>
     <string name="settings_haptics_sub">Зрозуміло, що натиснули, навіть не дивлячись</string>
     <string name="settings_remember_last">Запам’ятовувати останні налаштування</string>

@@ -143,6 +143,15 @@ try {
   log('F. Tạo link mới (thu hồi) → trang báo link hết tác dụng');
   phone.send({ t: 'unhost', room: perm, kick: true });
   check(await waitFor(`document.getElementById('msg-title').textContent.includes('không còn dùng được') && !document.getElementById('view-message').hidden`, 'thông báo thu hồi'), 'trang báo "Link này không còn dùng được"');
+  const permUrl = `http://127.0.0.1:${PORT}/p/${perm}#k=${permK}`;
+  const revokedShown = `document.getElementById('msg-title').textContent.includes('không còn dùng được') && !document.getElementById('view-message').hidden`;
+  // Đang ở đúng URL này nên tải lại trang để mở lại link như người dùng.
+  await call('Page.reload'); await sleep(500);
+  check(await waitFor(revokedShown, 'mở lại link cũ'), 'mở lại link đã thu hồi: báo "không còn dùng được", không phải "Đang chờ điện thoại"');
+  // Trình duyệt chưa từng thấy link này (không có dấu trong localStorage): server báo closed.
+  await evalJs(`localStorage.clear()`);
+  await call('Page.reload'); await sleep(500);
+  check(await waitFor(revokedShown, 'server báo thu hồi'), 'máy khác mở link đã thu hồi: server báo "không còn dùng được"');
 
   log('G. Link thiếu khóa / mã QR mở bằng trình duyệt');
   await call('Page.navigate', { url: `http://127.0.0.1:${PORT}/p/${perm}` });

@@ -133,6 +133,18 @@ function markDraftUnsent() {
   if (d) { d.sent = false; localStorage.setItem(LS_DRAFT, JSON.stringify(d)); }
 }
 const clearDraft = () => localStorage.removeItem(LS_DRAFT);
+
+// Link riêng đã bị thu hồi mà máy này từng thấy: mở lại thì báo ngay, kể cả khi server đã khởi động lại và quên.
+const LS_CLOSED = 'tele.closedLinks';
+const MAX_CLOSED = 50;
+function readClosed() {
+  try { const a = JSON.parse(localStorage.getItem(LS_CLOSED) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
+}
+function rememberClosed(id) {
+  const list = readClosed().filter((x) => x !== id);
+  list.push(id);
+  try { localStorage.setItem(LS_CLOSED, JSON.stringify(list.slice(-MAX_CLOSED))); } catch { /* bỏ qua */ }
+}
 const unsentDraftHere = () => { const d = readDraft(); return d && d.sent === false && d.room === room && hasContent(d) ? d : null; };
 
 // ───────────────────────── Giao diện chung ─────────────────────────
@@ -474,17 +486,16 @@ async function onMoved(msg) {
 
 /** Điện thoại đóng phòng: hủy kết nối, xóa kịch bản, hoặc tạo link mới cho kịch bản. */
 function onClosed() {
-  const wasLinked = linked;
+  // kind 'link' = link riêng của kịch bản (kể cả khi vừa mở lại link đã thu hồi, chưa kịp nhận state).
+  const wasLinked = linked || kind === 'link';
+  const closedRoom = room;
   leaveRoom();
   setPill(null);
   const keep = hasContent();
   if (keep) saveDraft(false);
   if (wasLinked) {
-    showMessage({
-      title: 'Link này không còn dùng được',
-      text: 'Kịch bản đã bị xóa trên điện thoại, hoặc điện thoại đã tạo link mới cho kịch bản. Bản nháp vẫn được giữ ở máy này.',
-      action: 'Soạn kịch bản mới', onAction: () => location.assign('/'),
-    });
+    rememberClosed(closedRoom);
+    showLinkRevoked(keep);
     return;
   }
   showMessage({
@@ -494,6 +505,15 @@ function onClosed() {
       : 'Điện thoại đã đóng kết nối. Ghép lại để soạn tiếp.',
     action: 'Ghép lại', onAction: () => newSession(false),
     action2: keep ? 'Bắt đầu kịch bản mới' : null, onAction2: () => newSession(true),
+  });
+}
+
+function showLinkRevoked(keep) {
+  showMessage({
+    title: 'Link này không còn dùng được',
+    text: 'Kịch bản đã bị xóa trên điện thoại, hoặc điện thoại đã tạo link mới cho kịch bản.'
+      + (keep ? ' Bản nháp vẫn được giữ ở máy này.' : ''),
+    action: 'Soạn kịch bản mới', onAction: () => location.assign('/'),
   });
 }
 
@@ -547,6 +567,7 @@ async function boot() {
       return;
     }
     if (!k) { showBadLink(); return; }
+    if (readClosed().includes(m[1])) { showLinkRevoked(false); return; }
     await enterRoom(m[1], k, 'link');
     // Có bản nháp chưa gửi của link này: soạn tiếp ngay, gửi khi điện thoại kết nối.
     const d = unsentDraftHere();

@@ -2,6 +2,15 @@ package com.teleppapp.teleprompter.ui.editor
 
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.material.icons.rounded.KeyboardHide
+import androidx.compose.ui.focus.onFocusChanged
 import com.teleppapp.teleprompter.util.res
 import com.teleppapp.teleprompter.R
 import androidx.compose.ui.res.pluralStringResource
@@ -122,6 +131,10 @@ fun EditorScreen(
         // Đồng bộ khi tên đổi từ bên ngoài (tải xong, hoàn tác/làm lại).
         if (titleField.text != state.title) titleField = TextFieldValue(state.title, TextRange(state.title.length))
     }
+    var titleFocused by remember { mutableStateOf(false) }
+    // Đang gõ nội dung: bàn phím mở và không phải đang sửa tên → thu gọn đầu/cuối màn
+    // để dành chỗ cho vùng soạn (thanh công cụ một hàng sát bàn phím, ẩn tên + chế độ + Tiếp tục).
+    val compact = WindowInsets.isImeVisible && !titleFocused
     val editTitle: () -> Unit = {
         titleField = titleField.copy(selection = TextRange(titleField.text.length))
         titleFocus.requestFocus()
@@ -181,31 +194,58 @@ fun EditorScreen(
         },
         bottomBar = {
             Column(Modifier.navigationBarsPadding().imePadding()) {
-                // FlowRow: chip xuống dòng khi bản dịch dài hơn tiếng Anh, không bị cắt.
-                FlowRow(
-                    Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    GlassChip(stringResource(R.string.editor_ai_optimize), { showOptimize = true }, icon = Icons.Rounded.AutoAwesome, accent = true)
-                    // Lưu bản mới nhất rồi mở link riêng của kịch bản để chỉnh tiếp trên máy tính.
-                    GlassChip(stringResource(R.string.editor_web_edit), { scope.launch { vm.flush(); webVm.open() } }, icon = Icons.Rounded.Computer)
-                    if (state.mode == ScriptMode.TEXT) GlassChip(stringResource(R.string.editor_split), vm::splitIntoCards, icon = Icons.Rounded.ViewAgenda)
-                    else GlassChip(stringResource(R.string.editor_add_card), vm::addCard, icon = Icons.Rounded.Add)
+                val onWeb: () -> Unit = { scope.launch { vm.flush(); webVm.open() } }
+                if (compact) {
+                    // Thanh công cụ gọn khi đang gõ: một hàng, nút phụ chỉ có biểu tượng.
+                    Row(
+                        Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            // Nhãn AI dài (bản dịch) thì tự rút gọn "…", không đẩy nút Xong ra ngoài.
+                            GlassChip(
+                                stringResource(R.string.editor_ai_optimize), { showOptimize = true },
+                                Modifier.weight(1f, fill = false), icon = Icons.Rounded.AutoAwesome, accent = true, height = 38.dp,
+                            )
+                            CardGlassButton(Icons.Rounded.Computer, stringResource(R.string.editor_web_edit), iconSize = 20.dp, onClick = onWeb)
+                            if (state.mode == ScriptMode.TEXT) CardGlassButton(Icons.Rounded.ViewAgenda, stringResource(R.string.editor_split), iconSize = 20.dp, onClick = vm::splitIntoCards)
+                            else CardGlassButton(Icons.Rounded.Add, stringResource(R.string.editor_add_card), onClick = vm::addCard)
+                        }
+                        GlassChip(stringResource(R.string.action_done), { focusManager.clearFocus(); keyboard?.hide() }, icon = Icons.Rounded.KeyboardHide, height = 38.dp)
+                    }
+                } else {
+                    // FlowRow: chip xuống dòng khi bản dịch dài hơn tiếng Anh, không bị cắt.
+                    FlowRow(
+                        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        GlassChip(stringResource(R.string.editor_ai_optimize), { showOptimize = true }, icon = Icons.Rounded.AutoAwesome, accent = true)
+                        // Lưu bản mới nhất rồi mở link riêng của kịch bản để chỉnh tiếp trên máy tính.
+                        GlassChip(stringResource(R.string.editor_web_edit), onWeb, icon = Icons.Rounded.Computer)
+                        if (state.mode == ScriptMode.TEXT) GlassChip(stringResource(R.string.editor_split), vm::splitIntoCards, icon = Icons.Rounded.ViewAgenda)
+                        else GlassChip(stringResource(R.string.editor_add_card), vm::addCard, icon = Icons.Rounded.Add)
+                    }
+                    // Một nút duy nhất: sang S14 "Tùy chỉnh hiển thị", phát từ đó.
+                    PrimaryButton(
+                        stringResource(R.string.action_continue),
+                        { scope.launch { vm.flush(); onOverlaySetup(vm.scriptId) } },
+                        Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 28.dp),
+                        icon = Icons.AutoMirrored.Rounded.ArrowForward,
+                        enabled = state.words > 0,
+                    )
                 }
-                // Một nút duy nhất: sang S14 "Tùy chỉnh hiển thị", phát từ đó.
-                PrimaryButton(
-                    stringResource(R.string.action_continue),
-                    { scope.launch { vm.flush(); onOverlaySetup(vm.scriptId) } },
-                    Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 28.dp),
-                    icon = Icons.AutoMirrored.Rounded.ArrowForward,
-                    enabled = state.words > 0,
-                )
             }
         },
     ) { padding ->
         if (!state.loaded) return@Scaffold
         Column(Modifier.fillMaxSize().padding(padding)) {
+            AnimatedVisibility(
+                visible = !compact,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut(),
+            ) {
             Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
@@ -219,7 +259,7 @@ fun EditorScreen(
                             keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
                             textStyle = TextStyle(fontFamily = BeVietnamPro, fontSize = 26.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, color = TeleColors.TextPrimary),
                             cursorBrush = SolidColor(TeleColors.Primary),
-                            modifier = Modifier.fillMaxWidth().focusRequester(titleFocus).semantics { contentDescription = titleHint },
+                            modifier = Modifier.fillMaxWidth().focusRequester(titleFocus).onFocusChanged { titleFocused = it.isFocused }.semantics { contentDescription = titleHint },
                         )
                     }
                     IconButton(onClick = editTitle, modifier = Modifier.size(48.dp)) {
@@ -233,7 +273,8 @@ fun EditorScreen(
                     modifier = Modifier.padding(top = 14.dp),
                 )
             }
-            Box(Modifier.weight(1f).padding(top = 14.dp)) {
+            } // AnimatedVisibility
+            Box(Modifier.weight(1f).padding(top = if (compact) 4.dp else 14.dp)) {
                 if (state.mode == ScriptMode.TEXT) {
                     TextTab(state.body, vm::setBody)
                 } else {

@@ -340,6 +340,15 @@
     <string name="weblink_relink_confirm_title">Połączyć inną przeglądarkę?</string>
     <string name="weblink_relink_confirm_body">Obecnie połączona przeglądarka straci dostęp. Przez następne 30 minut połączy się pierwsza przeglądarka, która otworzy link. Link pozostaje ten sam.</string>
     <string name="weblink_relink_done">Link otwarty ponownie na 30 minut. Otwórz go w wybranej przeglądarce.</string>
+    <string name="weblink_body_relay">Otwórz link na komputerze, by wygodniej edytować. Zapisz go, by wrócić w każdej chwili. Zostaw aplikację otwartą i online, by synchronizować na bieżąco.</string>
+    <string name="weblink_editing">Edytowane teraz w %1$s</string>
+    <string name="weblink_idle">Żadna przeglądarka nie ma teraz otwartego linku.</string>
+    <string name="weblink_offline">Nie można połączyć się z serwerem. Sprawdź połączenie z internetem.</string>
+    <string name="weblink_renew">Utwórz nowy link</string>
+    <string name="weblink_renew_confirm_title">Utworzyć nowy link?</string>
+    <string name="weblink_renew_confirm_body">Obecny link od razu przestanie działać, a każda przeglądarka, która go używa, zostanie rozłączona. Użyj tego, jeśli udostępniłeś link przez pomyłkę.</string>
+    <string name="weblink_renew_done">Utworzono nowy link. Stary link już nie działa.</string>
+    <string name="web_relay_not_configured">Edycja w przeglądarce nie jest skonfigurowana w tej wersji. Ustaw tele.webHost w gradle.properties i wdróż stronę oraz serwer pośredniczący (web/, server/).</string>
     <string name="editor_web_updated">Zaktualizowano zmianami z przeglądarki</string>
     <string name="editor_split">Podziel na karty</string>
     <string name="editor_add_card">Dodaj punkt</string>
@@ -424,8 +433,6 @@
     <string name="settings_scale_normal">Normalny</string>
     <string name="settings_scale_large">Duży</string>
     <string name="settings_scale_xlarge">Bardzo duży</string>
-    <string name="settings_autodim">Przyciemniaj bez dotyku</string>
-    <string name="settings_autodim_sub">Zostaje tylko tekst, mniej zasłania kamerę</string>
     <string name="settings_haptics">Wibracja po naciśnięciu przycisku</string>
     <string name="settings_haptics_sub">Poczujesz dotknięcie bez patrzenia</string>
     <string name="settings_remember_last">Zapamiętuj ostatnie ustawienia</string>

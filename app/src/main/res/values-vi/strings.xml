@@ -341,7 +341,7 @@
     <string name="weblink_relink_confirm_body">Trình duyệt đang gắn sẽ không mở được link nữa. Trong 30 phút tới, trình duyệt nào mở link trước sẽ được gắn. Link giữ nguyên.</string>
     <string name="weblink_relink_done">Đã mở lại link trong 30 phút. Mở link trên trình duyệt bạn muốn dùng.</string>
     <string name="editor_web_updated">Đã cập nhật thay đổi từ trình duyệt</string>
-    <string name="weblink_body_relay">Mở link này trên máy tính để soạn tiếp. Đây là link riêng của kịch bản: hãy lưu lại để quay lại chỉnh. Kịch bản chỉ nằm trên điện thoại này, nên khi soạn trên máy tính hãy để app mở và có mạng; thay đổi tự cập nhật cả hai bên.</string>
+    <string name="weblink_body_relay">Mở link trên máy tính để soạn thoải mái hơn. Lưu link để dùng lại bất cứ lúc nào. Giữ app mở và có mạng để đồng bộ tức thì.</string>
     <string name="weblink_editing">Đang soạn trên %1$s</string>
     <string name="weblink_idle">Chưa có trình duyệt nào đang mở link.</string>
     <string name="weblink_offline">Không kết nối được máy chủ. Kiểm tra mạng của điện thoại.</string>
@@ -424,8 +424,6 @@
     <string name="settings_scale_normal">Thường</string>
     <string name="settings_scale_large">Lớn</string>
     <string name="settings_scale_xlarge">Rất lớn</string>
-    <string name="settings_autodim">Tự mờ khi không chạm</string>
-    <string name="settings_autodim_sub">Chỉ còn chữ, đỡ che camera</string>
     <string name="settings_haptics">Rung khi bấm nút</string>
     <string name="settings_haptics_sub">Biết đã bấm mà không cần nhìn</string>
     <string name="settings_remember_last">Nhớ thiết lập gần nhất</string>

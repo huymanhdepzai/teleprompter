@@ -439,7 +439,7 @@
     <string name="weblink_relink_confirm_body">The browser linked now will lose access. For the next 30 minutes, the first browser to open the link gets linked. The link stays the same.</string>
     <string name="weblink_relink_done">Link reopened for 30 minutes. Open it in the browser you want to use.</string>
     <string name="editor_web_updated">Updated with changes from the browser</string>
-    <string name="weblink_body_relay">Open this link on your computer to keep editing. It is this script\'s own link, so bookmark it to come back later. The script stays on this phone: keep the app open with internet while you edit, and changes sync both ways.</string>
+    <string name="weblink_body_relay">Open on your computer for easier editing. Bookmark the link to return anytime. Keep the app open and online to sync instantly.</string>
     <string name="weblink_editing">Editing now in %1$s</string>
     <string name="weblink_idle">No browser has the link open right now.</string>
     <string name="weblink_offline">Can\'t reach the server. Check your internet connection.</string>
@@ -540,8 +540,6 @@
     <string name="settings_scale_normal">Normal</string>
     <string name="settings_scale_large">Large</string>
     <string name="settings_scale_xlarge">Extra large</string>
-    <string name="settings_autodim">Fade when not touched</string>
-    <string name="settings_autodim_sub">Shows only the text, covers less of the camera</string>
     <string name="settings_haptics">Vibrate on button press</string>
     <string name="settings_haptics_sub">Feel the tap without looking</string>
     <string name="settings_remember_last">Remember last settings</string>

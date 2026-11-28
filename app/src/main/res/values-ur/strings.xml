@@ -328,6 +328,15 @@
     <string name="weblink_relink_confirm_title">دوسرا براؤزر جوڑیں؟</string>
     <string name="weblink_relink_confirm_body">ابھی جڑا براؤزر لنک نہیں کھول سکے گا۔ اگلے 30 منٹ میں جو براؤزر پہلے لنک کھولے گا وہ جڑ جائے گا۔ لنک وہی رہے گا۔</string>
     <string name="weblink_relink_done">لنک 30 منٹ کے لیے دوبارہ کھول دیا گیا۔ جس براؤزر میں چاہیں وہاں کھولیں۔</string>
+    <string name="weblink_body_relay">آسانی سے لکھنے کے لیے یہ لنک کمپیوٹر پر کھولیں۔ کسی بھی وقت واپس آنے کے لیے لنک محفوظ کریں۔ فوری سنک کے لیے ایپ کھلی اور انٹرنیٹ سے جڑی رکھیں۔</string>
+    <string name="weblink_editing">ابھی %1$s میں ترمیم ہو رہی ہے</string>
+    <string name="weblink_idle">ابھی کسی براؤزر میں یہ لنک کھلا نہیں ہے۔</string>
+    <string name="weblink_offline">سرور تک رسائی نہیں ہو رہی۔ اپنا انٹرنیٹ کنکشن چیک کریں۔</string>
+    <string name="weblink_renew">نیا لنک بنائیں</string>
+    <string name="weblink_renew_confirm_title">نیا لنک بنائیں؟</string>
+    <string name="weblink_renew_confirm_body">موجودہ لنک فوراً کام کرنا بند کر دے گا اور اسے استعمال کرنے والے براؤزر کا رابطہ منقطع ہو جائے گا۔ اگر آپ نے غلطی سے لنک شیئر کر دیا ہو تو یہ استعمال کریں۔</string>
+    <string name="weblink_renew_done">نیا لنک بن گیا۔ پرانا لنک اب کام نہیں کرے گا۔</string>
+    <string name="web_relay_not_configured">اس بلڈ میں ویب پر ترمیم سیٹ اپ نہیں ہے۔ gradle.properties میں tele.webHost سیٹ کریں اور ویب سائٹ اور ریلے سرور (web/، server/) ڈیپلائے کریں۔</string>
     <string name="editor_web_updated">براؤزر کی تبدیلیوں سے اپ ڈیٹ ہو گیا</string>
     <string name="editor_split">کارڈز میں تقسیم کریں</string>
     <string name="editor_add_card">نکتہ شامل کریں</string>
@@ -406,8 +415,6 @@
     <string name="settings_scale_normal">عام</string>
     <string name="settings_scale_large">بڑا</string>
     <string name="settings_scale_xlarge">بہت بڑا</string>
-    <string name="settings_autodim">نہ چھونے پر مدھم کریں</string>
-    <string name="settings_autodim_sub">صرف متن رہ جاتا ہے، کیمرا کم ڈھکتا ہے</string>
     <string name="settings_haptics">بٹن دبانے پر وائبریشن</string>
     <string name="settings_haptics_sub">دیکھے بغیر پتا چلے کہ دبایا</string>
     <string name="settings_remember_last">آخری ترتیبات یاد رکھیں</string>

@@ -45,6 +45,12 @@ export const DEFAULTS = {
   /** Vượt giới hạn tốc độ quá số lần này thì đóng kết nối. */
   maxRateViolations: 200,
   heartbeatMs: 30_000,
+  /**
+   * Nhớ (chỉ trong RAM) các linkId đã bị thu hồi (`unhost` kèm `kick`) trong bao lâu, để ai mở lại link cũ
+   * thì nhận `closed` ngay thay vì tưởng điện thoại đang offline. Mất khi server khởi động lại.
+   */
+  closedRoomTtlMs: 30 * 24 * 60 * 60 * 1000,
+  maxClosedRooms: 100_000,
   /** Thư mục trang web để phục vụ khi chạy thử trên máy; null = không phục vụ (Nginx làm). */
   staticDir: null,
 };
@@ -85,6 +91,21 @@ export function createRelay(options = {}) {
   const connsPerIp = new Map();
   /** ip → { n, resetAt } số lần join trong phút hiện tại */
   const joinsPerIp = new Map();
+  /** linkId đã thu hồi → hết hạn lúc nào. Map giữ thứ tự thêm vào nên phần tử đầu là cũ nhất. */
+  const closedRooms = new Map();
+
+  const markClosed = (id) => {
+    closedRooms.delete(id);
+    closedRooms.set(id, Date.now() + cfg.closedRoomTtlMs);
+    while (closedRooms.size > cfg.maxClosedRooms) closedRooms.delete(closedRooms.keys().next().value);
+  };
+  const isClosed = (id) => {
+    const exp = closedRooms.get(id);
+    if (exp === undefined) return false;
+    if (Date.now() < exp) return true;
+    closedRooms.delete(id);
+    return false;
+  };
 
   const getRoom = (id) => {
     let r = rooms.get(id);
@@ -145,6 +166,8 @@ export function createRelay(options = {}) {
       if (typeof key !== 'string' || !HOST_KEY_RE.test(key) || linkIdFor(key) !== room) { fail(conn, 'bad-key', room); continue; }
       if (!conn.hosted.has(room) && conn.hosted.size >= cfg.maxRoomsPerConn) { fail(conn, 'too-many-rooms', room); continue; }
 
+      // Đúng khóa thì vẫn là chủ phòng: cho làm host lại và bỏ dấu thu hồi.
+      closedRooms.delete(room);
       const r = getRoom(room);
       if (r.host && r.host !== conn) {
         // Cùng điện thoại kết nối lại (kết nối cũ chưa kịp đóng): kết nối mới thay chỗ.
@@ -164,6 +187,7 @@ export function createRelay(options = {}) {
     conn.hosted.delete(room);
     if (!r || r.host !== conn) return;
     r.host = null;
+    if (kick) markClosed(room);
     for (const [gid, g] of r.guests) {
       if (kick) {
         g.joined.delete(room);
@@ -188,6 +212,8 @@ export function createRelay(options = {}) {
     if (conn.joined.has(room)) { fail(conn, 'already-joined', room); return; }
     if (conn.joined.size >= cfg.maxJoinsPerConn) { fail(conn, 'too-many-rooms', room); return; }
     if (!allowJoin(conn.ip)) { fail(conn, 'rate-limited', room); return; }
+    // Link đã bị thu hồi: báo ngay, không cho vào phòng chờ điện thoại.
+    if (isClosed(room)) { send(conn, { t: 'closed', room }); return; }
     const r = getRoom(room);
     if (r.guests.size >= cfg.maxGuestsPerRoom) { dropIfEmpty(room); fail(conn, 'room-full', room); return; }
 
@@ -316,6 +342,7 @@ export function createRelay(options = {}) {
     }
     const now = Date.now();
     for (const [ip, e] of joinsPerIp) if (now >= e.resetAt) joinsPerIp.delete(ip);
+    for (const [id, exp] of closedRooms) { if (now < exp) break; closedRooms.delete(id); }
   }, cfg.heartbeatMs);
   heartbeat.unref();
 

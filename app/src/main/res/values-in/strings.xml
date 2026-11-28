@@ -322,6 +322,15 @@
     <string name="weblink_relink_confirm_title">Tautkan browser lain?</string>
     <string name="weblink_relink_confirm_body">Browser yang tertaut sekarang akan kehilangan akses. Selama 30 menit ke depan, browser pertama yang membuka link akan tertaut. Link tetap sama.</string>
     <string name="weblink_relink_done">Link dibuka lagi selama 30 menit. Buka di browser yang ingin Anda pakai.</string>
+    <string name="weblink_body_relay">Buka tautan di komputer agar lebih mudah mengedit. Simpan tautannya untuk kembali kapan saja. Biarkan aplikasi tetap terbuka dan online agar langsung sinkron.</string>
+    <string name="weblink_editing">Sedang diedit di %1$s</string>
+    <string name="weblink_idle">Belum ada browser yang membuka link ini.</string>
+    <string name="weblink_offline">Tidak dapat terhubung ke server. Periksa koneksi internet Anda.</string>
+    <string name="weblink_renew">Buat link baru</string>
+    <string name="weblink_renew_confirm_title">Buat link baru?</string>
+    <string name="weblink_renew_confirm_body">Link saat ini langsung tidak berlaku dan browser yang memakainya akan terputus. Gunakan ini jika Anda tidak sengaja membagikan link.</string>
+    <string name="weblink_renew_done">Link baru dibuat. Link lama tidak berlaku lagi.</string>
+    <string name="web_relay_not_configured">Pengeditan web belum disiapkan untuk build ini. Atur tele.webHost di gradle.properties lalu deploy situs web dan server relay (web/, server/).</string>
     <string name="editor_web_updated">Diperbarui dengan perubahan dari browser</string>
     <string name="editor_split">Pecah jadi kartu</string>
     <string name="editor_add_card">Tambah poin</string>
@@ -397,8 +406,6 @@
     <string name="settings_scale_normal">Normal</string>
     <string name="settings_scale_large">Besar</string>
     <string name="settings_scale_xlarge">Sangat besar</string>
-    <string name="settings_autodim">Redupkan saat tidak disentuh</string>
-    <string name="settings_autodim_sub">Hanya teks yang tampil, tidak banyak menutupi kamera</string>
     <string name="settings_haptics">Getar saat tombol ditekan</string>
     <string name="settings_haptics_sub">Tahu sudah menekan tanpa melihat</string>
     <string name="settings_remember_last">Ingat setelan terakhir</string>

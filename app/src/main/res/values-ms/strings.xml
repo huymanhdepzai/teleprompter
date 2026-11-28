@@ -322,6 +322,15 @@
     <string name="weblink_relink_confirm_title">Pautkan pelayar lain?</string>
     <string name="weblink_relink_confirm_body">Pelayar yang dipautkan sekarang akan hilang akses. Dalam 30 minit akan datang, pelayar pertama yang membuka pautan akan dipautkan. Pautan kekal sama.</string>
     <string name="weblink_relink_done">Pautan dibuka semula selama 30 minit. Bukanya dalam pelayar yang anda mahu.</string>
+    <string name="weblink_body_relay">Buka pautan di komputer untuk menyunting dengan lebih mudah. Simpan pautan untuk kembali bila-bila masa. Biarkan apl terbuka dan dalam talian untuk segerak serta-merta.</string>
+    <string name="weblink_editing">Sedang disunting dalam %1$s</string>
+    <string name="weblink_idle">Tiada pelayar yang membuka pautan ini sekarang.</string>
+    <string name="weblink_offline">Tidak dapat mencapai pelayan. Semak sambungan internet anda.</string>
+    <string name="weblink_renew">Cipta pautan baharu</string>
+    <string name="weblink_renew_confirm_title">Cipta pautan baharu?</string>
+    <string name="weblink_renew_confirm_body">Pautan semasa berhenti berfungsi serta-merta dan mana-mana pelayar yang menggunakannya akan diputuskan. Gunakan ini jika anda terkongsi pautan secara tidak sengaja.</string>
+    <string name="weblink_renew_done">Pautan baharu dicipta. Pautan lama tidak lagi berfungsi.</string>
+    <string name="web_relay_not_configured">Penyuntingan web belum disediakan untuk binaan ini. Tetapkan tele.webHost dalam gradle.properties dan gunakan laman web serta pelayan geganti (web/, server/).</string>
     <string name="editor_web_updated">Dikemas kini dengan perubahan daripada pelayar</string>
     <string name="editor_split">Pecah kepada kad</string>
     <string name="editor_add_card">Tambah isi</string>
@@ -397,8 +406,6 @@
     <string name="settings_scale_normal">Biasa</string>
     <string name="settings_scale_large">Besar</string>
     <string name="settings_scale_xlarge">Sangat besar</string>
-    <string name="settings_autodim">Pudar apabila tidak disentuh</string>
-    <string name="settings_autodim_sub">Hanya teks yang kekal, kurang menutup kamera</string>
     <string name="settings_haptics">Getar apabila butang ditekan</string>
     <string name="settings_haptics_sub">Tahu sudah ditekan tanpa melihat</string>
     <string name="settings_remember_last">Ingat tetapan terakhir</string>

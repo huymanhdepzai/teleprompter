@@ -322,6 +322,15 @@
     <string name="weblink_relink_confirm_title">要連結其他瀏覽器嗎？</string>
     <string name="weblink_relink_confirm_body">目前連結的瀏覽器將無法再開啟連結。接下來 30 分鐘內，第一個開啟連結的瀏覽器會被連結。連結保持不變。</string>
     <string name="weblink_relink_done">已重新開放連結 30 分鐘。請在要使用的瀏覽器中開啟。</string>
+    <string name="weblink_body_relay">在電腦開啟連結，編輯更輕鬆。儲存連結，隨時回來繼續。保持 App 開啟並連網，即時同步。</string>
+    <string name="weblink_editing">正在 %1$s 中編輯</string>
+    <string name="weblink_idle">目前沒有瀏覽器開啟這個連結。</string>
+    <string name="weblink_offline">無法連線到伺服器，請檢查網路連線。</string>
+    <string name="weblink_renew">建立新連結</string>
+    <string name="weblink_renew_confirm_title">要建立新連結嗎？</string>
+    <string name="weblink_renew_confirm_body">目前的連結會立即失效，正在使用它的瀏覽器會中斷連線。如果不小心分享了連結，請使用此功能。</string>
+    <string name="weblink_renew_done">已建立新連結，舊連結已無法使用。</string>
+    <string name="web_relay_not_configured">此版本尚未設定網頁編輯。請在 gradle.properties 設定 tele.webHost，並部署網站與中繼伺服器（web/、server/）。</string>
     <string name="editor_web_updated">已套用瀏覽器上的變更</string>
     <string name="editor_split">分成卡片</string>
     <string name="editor_add_card">新增重點</string>
@@ -397,8 +406,6 @@
     <string name="settings_scale_normal">標準</string>
     <string name="settings_scale_large">大</string>
     <string name="settings_scale_xlarge">特大</string>
-    <string name="settings_autodim">未觸碰時自動變淡</string>
-    <string name="settings_autodim_sub">只留下文字，較不會擋住鏡頭</string>
     <string name="settings_haptics">按下按鈕時震動</string>
     <string name="settings_haptics_sub">不用看也知道按到了</string>
     <string name="settings_remember_last">記住上次的設定</string>

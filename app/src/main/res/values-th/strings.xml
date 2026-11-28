@@ -322,6 +322,15 @@
     <string name="weblink_relink_confirm_title">เชื่อมเบราว์เซอร์อื่นไหม?</string>
     <string name="weblink_relink_confirm_body">เบราว์เซอร์ที่เชื่อมอยู่จะเปิดลิงก์ไม่ได้อีก ใน 30 นาทีข้างหน้า เบราว์เซอร์แรกที่เปิดลิงก์จะได้เชื่อม ลิงก์ยังเหมือนเดิม</string>
     <string name="weblink_relink_done">เปิดลิงก์อีกครั้ง 30 นาทีแล้ว เปิดในเบราว์เซอร์ที่คุณต้องการ</string>
+    <string name="weblink_body_relay">เปิดลิงก์บนคอมพิวเตอร์เพื่อแก้ไขได้สะดวกขึ้น บันทึกลิงก์ไว้เพื่อกลับมาได้ทุกเมื่อ เปิดแอปค้างไว้และเชื่อมต่ออินเทอร์เน็ตเพื่อซิงค์ทันที</string>
+    <string name="weblink_editing">กำลังแก้ไขใน %1$s</string>
+    <string name="weblink_idle">ตอนนี้ยังไม่มีเบราว์เซอร์ใดเปิดลิงก์นี้</string>
+    <string name="weblink_offline">เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="weblink_renew">สร้างลิงก์ใหม่</string>
+    <string name="weblink_renew_confirm_title">สร้างลิงก์ใหม่ไหม</string>
+    <string name="weblink_renew_confirm_body">ลิงก์ปัจจุบันจะใช้ไม่ได้ทันที และเบราว์เซอร์ที่ใช้ลิงก์นี้อยู่จะถูกตัดการเชื่อมต่อ ใช้ตัวเลือกนี้หากคุณแชร์ลิงก์ไปโดยไม่ตั้งใจ</string>
+    <string name="weblink_renew_done">สร้างลิงก์ใหม่แล้ว ลิงก์เดิมใช้ไม่ได้อีกต่อไป</string>
+    <string name="web_relay_not_configured">บิลด์นี้ยังไม่ได้ตั้งค่าการแก้ไขบนเว็บ ตั้งค่า tele.webHost ใน gradle.properties แล้วดีพลอยเว็บไซต์และเซิร์ฟเวอร์รีเลย์ (web/, server/)</string>
     <string name="editor_web_updated">อัปเดตตามการแก้ไขจากเบราว์เซอร์แล้ว</string>
     <string name="editor_split">แบ่งเป็นการ์ด</string>
     <string name="editor_add_card">เพิ่มประเด็น</string>
@@ -397,8 +406,6 @@
     <string name="settings_scale_normal">ปกติ</string>
     <string name="settings_scale_large">ใหญ่</string>
     <string name="settings_scale_xlarge">ใหญ่มาก</string>
-    <string name="settings_autodim">จางลงเมื่อไม่ได้แตะ</string>
-    <string name="settings_autodim_sub">เหลือแค่ข้อความ บังกล้องน้อยลง</string>
     <string name="settings_haptics">สั่นเมื่อกดปุ่ม</string>
     <string name="settings_haptics_sub">รู้ว่ากดแล้วโดยไม่ต้องมอง</string>
     <string name="settings_remember_last">จำการตั้งค่าล่าสุด</string>

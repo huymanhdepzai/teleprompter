@@ -322,6 +322,15 @@
     <string name="weblink_relink_confirm_title">別のブラウザと連携しますか？</string>
     <string name="weblink_relink_confirm_body">今のブラウザはリンクを開けなくなります。これから30分の間に最初にリンクを開いたブラウザと連携します。リンクは変わりません。</string>
     <string name="weblink_relink_done">30分間リンクを開放しました。使いたいブラウザで開いてください。</string>
+    <string name="weblink_body_relay">パソコンでリンクを開けば、もっと快適に編集できます。リンクを保存すればいつでも戻れます。アプリを開いたままオンラインにしておくと即座に同期されます。</string>
+    <string name="weblink_editing">%1$s で編集中</string>
+    <string name="weblink_idle">現在このリンクを開いているブラウザはありません。</string>
+    <string name="weblink_offline">サーバーに接続できません。インターネット接続を確認してください。</string>
+    <string name="weblink_renew">新しいリンクを作成</string>
+    <string name="weblink_renew_confirm_title">新しいリンクを作成しますか？</string>
+    <string name="weblink_renew_confirm_body">現在のリンクはすぐに使えなくなり、開いているブラウザは切断されます。誤ってリンクを共有した場合に使ってください。</string>
+    <string name="weblink_renew_done">新しいリンクを作成しました。古いリンクは使えなくなりました。</string>
+    <string name="web_relay_not_configured">このビルドではWeb編集が設定されていません。gradle.properties に tele.webHost を設定し、Webサイトと中継サーバー（web/、server/）をデプロイしてください。</string>
     <string name="editor_web_updated">ブラウザでの変更を反映しました</string>
     <string name="editor_split">カードに分ける</string>
     <string name="editor_add_card">要点を追加</string>
@@ -397,8 +406,6 @@
     <string name="settings_scale_normal">標準</string>
     <string name="settings_scale_large">大</string>
     <string name="settings_scale_xlarge">特大</string>
-    <string name="settings_autodim">触れないと薄くする</string>
-    <string name="settings_autodim_sub">文字だけを残してカメラをふさぎにくくします</string>
     <string name="settings_haptics">ボタンを押すと振動</string>
     <string name="settings_haptics_sub">見なくても押したことが分かります</string>
     <string name="settings_remember_last">前回の設定を記憶</string>

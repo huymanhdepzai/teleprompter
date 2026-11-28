@@ -28,7 +28,6 @@ class OverlaySession(
     val body: String,
     val cards: List<String>,
     initialConfig: OverlayConfig,
-    val autoDimEnabled: Boolean,
     val hapticsEnabled: Boolean,
     startPosition: Int,
     private val scope: CoroutineScope,

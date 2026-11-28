@@ -209,6 +209,43 @@ test('host nhiều phòng trong một tin; thu hồi link đuổi trình duyệt
   web.close(); phone.close();
 });
 
+test('mở lại link đã thu hồi thì nhận closed ngay, không phải chờ điện thoại', async () => {
+  const { key, room } = newLink();
+  const phone = await connect();
+  phone.send({ t: 'host', room, key }); await phone.next(is('hosted'));
+  const web = await connect();
+  web.send({ t: 'join', room }); await web.next(is('joined'));
+  phone.send({ t: 'unhost', room, kick: true });
+  await web.next(is('closed'));
+  web.close();
+
+  // Mở lại link cũ (cả khi điện thoại đã offline): báo closed, không vào phòng.
+  phone.close(); await phone.closed();
+  const again = await connect();
+  again.send({ t: 'join', room });
+  assert.deepEqual(await again.next(), { t: 'closed', room });
+  again.send({ t: 'msg', room, data: 'x' });
+  assert.equal((await again.next(is('error'))).code, 'not-member');
+
+  // Chủ phòng thật (đúng khóa) host lại thì link dùng được lại.
+  const phone2 = await connect();
+  phone2.send({ t: 'host', room, key }); await phone2.next(is('hosted'));
+  again.send({ t: 'join', room });
+  assert.equal((await again.next(is('joined'))).host, true);
+  again.close(); phone2.close();
+});
+
+test('điện thoại thôi host không kèm kick thì link vẫn chờ điện thoại', async () => {
+  const { key, room } = newLink();
+  const phone = await connect();
+  phone.send({ t: 'host', room, key }); await phone.next(is('hosted'));
+  phone.send({ t: 'unhost', room }); await phone.next(is('unhosted'));
+  const web = await connect();
+  web.send({ t: 'join', room });
+  assert.equal((await web.next(is('joined'))).host, false);
+  web.close(); phone.close();
+});
+
 test('người lạ không gửi được vào phòng mình chưa join', async () => {
   const { key, room } = newLink();
   const phone = await connect();

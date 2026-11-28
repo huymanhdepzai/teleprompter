@@ -334,6 +334,15 @@
     <string name="weblink_relink_confirm_title">Vincular outro navegador?</string>
     <string name="weblink_relink_confirm_body">O navegador vinculado agora perderá o acesso. Nos próximos 30 minutos, o primeiro navegador que abrir o link será vinculado. O link continua o mesmo.</string>
     <string name="weblink_relink_done">Link reaberto por 30 minutos. Abra no navegador que você quer usar.</string>
+    <string name="weblink_body_relay">Abra o link no computador para editar com mais conforto. Salve o link para voltar quando quiser. Mantenha o app aberto e online para sincronizar na hora.</string>
+    <string name="weblink_editing">Editando agora em %1$s</string>
+    <string name="weblink_idle">Nenhum navegador está com o link aberto agora.</string>
+    <string name="weblink_offline">Não foi possível acessar o servidor. Verifique sua conexão com a internet.</string>
+    <string name="weblink_renew">Criar um novo link</string>
+    <string name="weblink_renew_confirm_title">Criar um novo link?</string>
+    <string name="weblink_renew_confirm_body">O link atual para de funcionar na hora e qualquer navegador que o esteja usando é desconectado. Use isto se você compartilhou o link por engano.</string>
+    <string name="weblink_renew_done">Novo link criado. O link antigo não funciona mais.</string>
+    <string name="web_relay_not_configured">A edição pela web não está configurada nesta versão. Defina tele.webHost em gradle.properties e publique o site e o servidor de retransmissão (web/, server/).</string>
     <string name="editor_web_updated">Atualizado com as mudanças do navegador</string>
     <string name="editor_split">Dividir em cartões</string>
     <string name="editor_add_card">Adicionar ideia</string>
@@ -415,8 +424,6 @@
     <string name="settings_scale_normal">Normal</string>
     <string name="settings_scale_large">Grande</string>
     <string name="settings_scale_xlarge">Muito grande</string>
-    <string name="settings_autodim">Esmaecer quando não tocada</string>
-    <string name="settings_autodim_sub">Mostra só o texto e cobre menos a câmera</string>
     <string name="settings_haptics">Vibrar ao tocar nos botões</string>
     <string name="settings_haptics_sub">Sinta o toque sem olhar</string>
     <string name="settings_remember_last">Lembrar as últimas configurações</string>

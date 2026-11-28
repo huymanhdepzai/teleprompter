@@ -31,7 +31,6 @@ data class AppSettings(
     val survey: SurveyAnswers = SurveyAnswers(),
     val textScale: AppTextScale = AppTextScale.Normal,
     val rememberLastOverlay: Boolean = true,
-    val autoDim: Boolean = true,
     val haptics: Boolean = true,
     val defaultOverlay: OverlayConfig = OverlayConfig(),
     val lastOverlay: OverlayConfig? = null,
@@ -52,7 +51,6 @@ class SettingsRepository @Inject constructor(
         val surveyPain = stringPreferencesKey("survey_pain")
         val textScale = stringPreferencesKey("appTextScale")
         val rememberLast = booleanPreferencesKey("rememberLastOverlay")
-        val autoDim = booleanPreferencesKey("autoDim")
         val haptics = booleanPreferencesKey("haptics")
         val defaultOverlay = stringPreferencesKey("defaultOverlayConfig")
         val lastOverlay = stringPreferencesKey("lastOverlayConfig")
@@ -67,7 +65,6 @@ class SettingsRepository @Inject constructor(
             survey = SurveyAnswers(p[K.surveyPurpose], p[K.surveyFrequency], p[K.surveyPain]),
             textScale = p[K.textScale]?.let { runCatching { AppTextScale.valueOf(it) }.getOrNull() } ?: AppTextScale.Normal,
             rememberLastOverlay = p[K.rememberLast] ?: true,
-            autoDim = p[K.autoDim] ?: true,
             haptics = p[K.haptics] ?: true,
             defaultOverlay = p[K.defaultOverlay]?.let(::decode) ?: OverlayConfig(),
             lastOverlay = p[K.lastOverlay]?.let(::decode),
@@ -93,7 +90,6 @@ class SettingsRepository @Inject constructor(
 
     suspend fun setTextScale(scale: AppTextScale) = context.dataStore.edit { it[K.textScale] = scale.name }
     suspend fun setRememberLast(on: Boolean) = context.dataStore.edit { it[K.rememberLast] = on }
-    suspend fun setAutoDim(on: Boolean) = context.dataStore.edit { it[K.autoDim] = on }
     suspend fun setHaptics(on: Boolean) = context.dataStore.edit { it[K.haptics] = on }
 
     suspend fun setDefaultOverlay(c: OverlayConfig) = context.dataStore.edit { it[K.defaultOverlay] = encode(c.clamped()) }
@@ -116,7 +112,7 @@ class SettingsRepository @Inject constructor(
 
     /**
      * S02 → S03: dùng câu trả lời để đặt giá trị mặc định thật.
-     * Livestream → Thẻ + tự lặp; "cửa sổ che giao diện" → nền trong hơn, tự mờ;
+     * Livestream → Thẻ + tự lặp; "cửa sổ che giao diện" → nền trong hơn;
      * "nhìn lệch camera" → đặt cửa sổ sát mép trên; dùng hằng ngày / ngại thiết lập → nhớ thiết lập gần nhất.
      */
     suspend fun applySurvey(answers: SurveyAnswers) {
@@ -140,7 +136,6 @@ class SettingsRepository @Inject constructor(
             p[K.defaultOverlay] = encode(c)
             p[K.preferredMode] = mode.name
             p[K.rememberLast] = remember
-            p[K.autoDim] = true
         }
     }
 

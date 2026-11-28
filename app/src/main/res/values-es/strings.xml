@@ -334,6 +334,15 @@
     <string name="weblink_relink_confirm_title">¿Vincular otro navegador?</string>
     <string name="weblink_relink_confirm_body">El navegador vinculado ahora perderá el acceso. Durante los próximos 30 minutos, el primer navegador que abra el enlace quedará vinculado. El enlace no cambia.</string>
     <string name="weblink_relink_done">Enlace reabierto durante 30 minutos. Ábrelo en el navegador que quieras usar.</string>
+    <string name="weblink_body_relay">Abre el enlace en tu ordenador para editar con más comodidad. Guárdalo para volver cuando quieras. Mantén la app abierta y con conexión para sincronizar al instante.</string>
+    <string name="weblink_editing">Editando ahora en %1$s</string>
+    <string name="weblink_idle">Ningún navegador tiene el enlace abierto ahora.</string>
+    <string name="weblink_offline">No se puede conectar con el servidor. Revisa tu conexión a internet.</string>
+    <string name="weblink_renew">Crear un enlace nuevo</string>
+    <string name="weblink_renew_confirm_title">¿Crear un enlace nuevo?</string>
+    <string name="weblink_renew_confirm_body">El enlace actual deja de funcionar de inmediato y cualquier navegador que lo use se desconecta. Úsalo si compartiste el enlace por error.</string>
+    <string name="weblink_renew_done">Enlace nuevo creado. El enlace anterior ya no funciona.</string>
+    <string name="web_relay_not_configured">La edición web no está configurada en esta compilación. Define tele.webHost en gradle.properties y despliega el sitio web y el servidor de retransmisión (web/, server/).</string>
     <string name="editor_web_updated">Actualizado con los cambios del navegador</string>
     <string name="editor_split">Dividir en tarjetas</string>
     <string name="editor_add_card">Agregar idea</string>
@@ -415,8 +424,6 @@
     <string name="settings_scale_normal">Normal</string>
     <string name="settings_scale_large">Grande</string>
     <string name="settings_scale_xlarge">Muy grande</string>
-    <string name="settings_autodim">Atenuar si no se toca</string>
-    <string name="settings_autodim_sub">Muestra solo el texto y tapa menos la cámara</string>
     <string name="settings_haptics">Vibrar al pulsar botones</string>
     <string name="settings_haptics_sub">Siente el toque sin mirar</string>
     <string name="settings_remember_last">Recordar los últimos ajustes</string>
