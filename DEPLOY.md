@@ -67,21 +67,21 @@ Clone vào thư mục khác `/opt/teleprompter` thì sửa đường dẫn trong
 sudo useradd --system --no-create-home --shell /usr/sbin/nologin teleppapp
 ```
 
-**e) Chứng chỉ HTTPS** (DNS `teleppapp.com` và `www` phải đã trỏ về IP server). Lần đầu dùng một cấu hình tạm chỉ có cổng 80:
+**e) Chứng chỉ HTTPS** (DNS `teleppapp.com` phải đã trỏ về IP server). Lần đầu dùng một cấu hình tạm chỉ có cổng 80:
 
 ```bash
 sudo mkdir -p /var/www/letsencrypt
-sudo tee /etc/nginx/sites-available/teleppapp.com.conf > /dev/null <<'EOF'
-server {
-    listen 80;
-    listen [::]:80;
-    server_name teleppapp.com www.teleppapp.com;
-    location /.well-known/acme-challenge/ { root /var/www/letsencrypt; }
-}
-EOF
-sudo ln -sf /etc/nginx/sites-available/teleppapp.com.conf /etc/nginx/sites-enabled/
+# Nginx bản nginx.org (chỉ có /etc/nginx/conf.d):
+F=/etc/nginx/conf.d/teleppapp.com.conf
+# Nginx bản Ubuntu (có sites-available) thì dùng: F=/etc/nginx/sites-available/teleppapp.com.conf
+# và sau đó: sudo ln -sf $F /etc/nginx/sites-enabled/
+echo "server {" | sudo tee $F
+echo "  listen 80;" | sudo tee -a $F
+echo "  server_name teleppapp.com;" | sudo tee -a $F
+echo "  location /.well-known/acme-challenge/ { root /var/www/letsencrypt; }" | sudo tee -a $F
+echo "}" | sudo tee -a $F
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot certonly --webroot -w /var/www/letsencrypt -d teleppapp.com -d www.teleppapp.com
+sudo certbot certonly --webroot -w /var/www/letsencrypt -d teleppapp.com
 ```
 
 Certbot tự gia hạn chứng chỉ; cấu hình đầy đủ vẫn giữ đường dẫn `acme-challenge` cho việc này.

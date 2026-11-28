@@ -14,8 +14,13 @@ echo "→ Cài thư viện cho server chuyển tiếp"
 
 echo "→ Cập nhật file systemd và Nginx"
 sudo cp "$REPO/server/deploy/teleppapp-relay.service" /etc/systemd/system/teleppapp-relay.service
-sudo cp "$REPO/web/deploy/nginx/teleppapp.com.conf" /etc/nginx/sites-available/teleppapp.com.conf
-sudo ln -sf /etc/nginx/sites-available/teleppapp.com.conf /etc/nginx/sites-enabled/teleppapp.com.conf
+# Nginx bản Debian/Ubuntu dùng sites-available + sites-enabled; bản nginx.org chỉ có conf.d.
+if [ -d /etc/nginx/sites-available ]; then
+  sudo cp "$REPO/web/deploy/nginx/teleppapp.com.conf" /etc/nginx/sites-available/teleppapp.com.conf
+  sudo ln -sf /etc/nginx/sites-available/teleppapp.com.conf /etc/nginx/sites-enabled/teleppapp.com.conf
+else
+  sudo cp "$REPO/web/deploy/nginx/teleppapp.com.conf" /etc/nginx/conf.d/teleppapp.com.conf
+fi
 sudo systemctl daemon-reload
 
 echo "→ Khởi động lại server chuyển tiếp"
