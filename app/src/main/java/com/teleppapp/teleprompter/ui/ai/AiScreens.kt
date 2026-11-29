@@ -8,10 +8,6 @@ import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -40,9 +36,9 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.LiveTv
+import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.Videocam
+import androidx.compose.material.icons.automirrored.rounded.Subject
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -84,7 +80,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import com.teleppapp.teleprompter.R
-import com.teleppapp.teleprompter.data.ai.ContentKind
+import com.teleppapp.teleprompter.data.model.ScriptMode
 import com.teleppapp.teleprompter.ui.components.GlassBackground
 import com.teleppapp.teleprompter.ui.components.GlassChip
 import com.teleppapp.teleprompter.ui.components.GlassSegmented
@@ -160,22 +156,16 @@ fun AiCreateScreen(vm: AiViewModel, onBack: () -> Unit, onResult: (String) -> Un
                     .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(22.dp),
             ) {
-                // Bước 1 – Bạn quay gì? Thanh kính trượt, mô tả của lựa chọn hiện ngay bên dưới.
+                // Bước 1 – Định dạng đầu ra: Văn bản cuộn hoặc Thẻ ý chính (thanh kính trượt).
                 Column {
-                    StepHeader(1, stringResource(R.string.ai_kind_label))
-                    val live = SegmentOption(ContentKind.LIVE, stringResource(R.string.ai_kind_live), stringResource(R.string.ai_kind_live_sub), Icons.Rounded.LiveTv)
-                    val short = SegmentOption(ContentKind.SHORT, stringResource(R.string.ai_kind_short), stringResource(R.string.ai_kind_short_sub), Icons.Rounded.Videocam)
-                    GlassSegmented(options = listOf(live, short), selected = state.kind, onSelect = vm::setKind, height = 52.dp)
-                    AnimatedContent(
-                        targetState = if (state.kind == ContentKind.LIVE) live.sub.orEmpty() else short.sub.orEmpty(),
-                        transitionSpec = { fadeIn() togetherWith fadeOut() },
-                        label = "kindHint",
-                    ) { hint ->
-                        Text(
-                            hint, fontSize = 13.sp, color = TeleColors.TextSecondary, textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                        )
-                    }
+                    StepHeader(1, stringResource(R.string.optimize_format))
+                    GlassSegmented(
+                        options = listOf(
+                            SegmentOption(ScriptMode.TEXT, stringResource(R.string.mode_text_long), icon = Icons.AutoMirrored.Rounded.Subject),
+                            SegmentOption(ScriptMode.CARDS, stringResource(R.string.mode_cards_long), icon = Icons.Rounded.ViewAgenda),
+                        ),
+                        selected = state.format, onSelect = vm::setFormat, height = 52.dp,
+                    )
                 }
 
                 // Bước 2 – Ý tưởng: thẻ kính chứa ô nhập, bộ đếm ký tự và các nút dán / xóa / nói.

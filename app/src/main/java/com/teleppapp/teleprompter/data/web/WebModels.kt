@@ -17,10 +17,24 @@ data class WireMsg(
     val mode: String? = null,
     val rev: Long? = null,
     val baseRev: Long? = null,
+    /** Trang web cũ: câu mô tả đã ghép sẵn (bằng tiếng Việt). Trang mới gửi [browser] + [os]. */
     val client: String? = null,
+    /** Tên trình duyệt, không dịch (Chrome, Edge, Safari…); rỗng = không nhận ra. */
+    val browser: String? = null,
+    /** Tên hệ điều hành, không dịch (Windows, macOS…); rỗng = không nhận ra. */
+    val os: String? = null,
     val url: String? = null,
     val linked: Boolean? = null,
 ) {
+    /**
+     * Thông tin trình duyệt để lưu và hiển thị sau: "trình duyệt\thệ điều hành" (ghép thành câu theo ngôn ngữ
+     * của máy bằng [browserLabel]); trang web cũ chỉ có [client] thì giữ nguyên câu đó.
+     */
+    fun browserKey(): String = when {
+        browser != null || os != null -> "${browser.orEmpty().take(40)}\t${os.orEmpty().take(40)}"
+        else -> client.orEmpty().take(80)
+    }
+
     companion object {
         const val HELLO = "hello"
         const val STATE = "state"

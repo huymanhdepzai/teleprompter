@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Плаваюче вікно</string>
     <string name="overlay_channel_desc">Керування запущеним вікном телесуфлера</string>
     <string name="action_cancel">Скасувати</string>
@@ -213,7 +213,7 @@
     <string name="onb_consent">Продовжуючи, ви погоджуєтеся з документами: %1$s і %2$s.</string>
     <string name="onb_terms">Умови використання</string>
     <string name="onb_privacy">Політика конфіденційності</string>
-    <string name="onb_hero_desc">Телефон веде ефір, на екрані вікно з текстом Floating Teleprompter</string>
+    <string name="onb_hero_desc">Телефон веде ефір, на екрані вікно з текстом Floating Teleprompter On Screen</string>
     <string name="survey_prev">Попереднє запитання</string>
     <string name="survey_skip">Пропустити</string>
     <string name="survey_q_purpose">Для чого вам застосунок?</string>
@@ -262,12 +262,7 @@
     <string name="ai_demo_footer">Firebase не налаштовано: працює офлайн-імітація ШІ.</string>
     <string name="ai_no_invent_footer">ШІ не додає ціни й цифри, яких ви не вказали.</string>
     <string name="ai_generate">Написати сценарій</string>
-    <string name="ai_kind_label">Що ви знімаєте?</string>
-    <string name="ai_kind_live">Прямий ефір</string>
-    <string name="ai_kind_live_sub">Розбити на картки з тезами</string>
-    <string name="ai_kind_short">Коротке відео</string>
-    <string name="ai_kind_short_sub">Безперервний прокручуваний текст</string>
-    <string name="ai_idea_label">Опишіть товар кількома пунктами</string>
+    <string name="ai_idea_label">Опишіть зміст кількома пунктами</string>
     <string name="ai_idea_hint" formatted="false">Зміст, ціна, акція, тривалість, стиль… Наприклад: сонцезахисний крем 50 мл, ціна [ЦІНА], сьогодні ввечері знижка 30% на перші 50 замовлень.</string>
     <string name="ai_idea_desc">Ідея сценарію</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -435,9 +430,9 @@
     <string name="settings_brand_guide">Інструкції для різних телефонів</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Поділитися застосунком</string>
-    <string name="settings_share_text">Floating Teleprompter — читайте сценарій просто на екрані ефіру: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen — читайте сценарій просто на екрані ефіру: %1$s</string>
     <string name="settings_feedback">Відгуки та підтримка</string>
-    <string name="settings_feedback_subject">Відгук про Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">Відгук про Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">Версія %1$s</string>
     <string name="perm_later">Пізніше</string>
     <string name="perm_title">Один крок, щоб текст з’являвся поверх інших застосунків</string>
@@ -449,10 +444,10 @@
     <string name="perm_brand_question">У вас Xiaomi, Oppo чи Vivo? %1$s</string>
     <string name="perm_brand_link">Окрема інструкція</string>
     <string name="perm_illustration_path">Налаштування › Поверх інших застосунків</string>
-    <string name="guide_xiaomi">Налаштування › Застосунки › Floating Teleprompter › Інші дозволи: увімкніть «Показувати спливаючі вікна під час роботи у фоні» та «Поверх інших застосунків». Увімкніть Автозапуск. У нещодавніх застосунках утримуйте застосунок і торкніться значка замка.</string>
-    <string name="guide_oppo">Налаштування › Застосунки › Floating Teleprompter: увімкніть «Поверх інших застосунків» і «Дозволити автозапуск». У розділі «Батарея» виберіть «Дозволити роботу у фоні». Закріпіть застосунок у нещодавніх.</string>
-    <string name="guide_vivo">i Manager › Диспетчер застосунків › Floating Teleprompter: увімкніть «Плаваюче вікно» та «Автозапуск». Батарея › Високе енергоспоживання у фоні: дозволити.</string>
-    <string name="guide_samsung">Налаштування › Застосунки › Floating Teleprompter › Батарея: виберіть «Без обмежень». Обслуговування пристрою › Батарея › Обмеження використання у фоні: приберіть застосунок зі «Сплячих застосунків».</string>
+    <string name="guide_xiaomi">Налаштування › Застосунки › Floating Teleprompter On Screen › Інші дозволи: увімкніть «Показувати спливаючі вікна під час роботи у фоні» та «Поверх інших застосунків». Увімкніть Автозапуск. У нещодавніх застосунках утримуйте застосунок і торкніться значка замка.</string>
+    <string name="guide_oppo">Налаштування › Застосунки › Floating Teleprompter On Screen: увімкніть «Поверх інших застосунків» і «Дозволити автозапуск». У розділі «Батарея» виберіть «Дозволити роботу у фоні». Закріпіть застосунок у нещодавніх.</string>
+    <string name="guide_vivo">i Manager › Диспетчер застосунків › Floating Teleprompter On Screen: увімкніть «Плаваюче вікно» та «Автозапуск». Батарея › Високе енергоспоживання у фоні: дозволити.</string>
+    <string name="guide_samsung">Налаштування › Застосунки › Floating Teleprompter On Screen › Батарея: виберіть «Без обмежень». Обслуговування пристрою › Батарея › Обмеження використання у фоні: приберіть застосунок зі «Сплячих застосунків».</string>
     <string name="action_copy">Копіювати</string>
     <string name="action_share">Поділитися</string>
     <string name="web_error_sign_in">Не вдалося увійти анонімно.</string>
@@ -496,6 +491,9 @@
     <string name="web_step3">Друкуйте або вставляйте — текст з’явиться тут</string>
     <string name="web_connected">Підключено</string>
     <string name="web_connected_to">Підключено · %1$s</string>
+    <string name="web_browser_on_os">%1$s на %2$s</string>
+    <string name="web_browser_generic">Браузер</string>
+    <string name="web_lang" translatable="false">uk</string>
     <string name="web_start_typing">Почніть друкувати на комп’ютері — текст з’явиться тут приблизно за 1 секунду.</string>
     <string name="web_status_done">на комп’ютері натиснули «Готово»</string>
     <string name="web_status_receiving">отримання</string>

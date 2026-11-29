@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Janela flutuante</string>
     <string name="overlay_channel_desc">Controles da janela do teleprompter em execução</string>
     <string name="action_cancel">Cancelar</string>
@@ -208,7 +208,7 @@
     <string name="onb_consent">Ao continuar, você concorda com os %1$s e a %2$s.</string>
     <string name="onb_terms">Termos</string>
     <string name="onb_privacy">Política de Privacidade</string>
-    <string name="onb_hero_desc">Celular fazendo live com a janela de texto do Floating Teleprompter na tela</string>
+    <string name="onb_hero_desc">Celular fazendo live com a janela de texto do Floating Teleprompter On Screen na tela</string>
     <string name="survey_prev">Pergunta anterior</string>
     <string name="survey_skip">Pular</string>
     <string name="survey_q_purpose">Para que você vai usar o app?</string>
@@ -257,12 +257,7 @@
     <string name="ai_demo_footer">Firebase não configurado: usando a simulação de IA off-line.</string>
     <string name="ai_no_invent_footer">A IA nunca adiciona preços ou números que você não digitou.</string>
     <string name="ai_generate">Escrever roteiro</string>
-    <string name="ai_kind_label">O que você vai gravar?</string>
-    <string name="ai_kind_live">Live</string>
-    <string name="ai_kind_live_sub">Dividido em cartões de ideias-chave</string>
-    <string name="ai_kind_short">Vídeo curto</string>
-    <string name="ai_kind_short_sub">Texto contínuo rolando</string>
-    <string name="ai_idea_label">Descreva seu produto em alguns tópicos</string>
+    <string name="ai_idea_label">Descreva seu conteúdo em alguns tópicos</string>
     <string name="ai_idea_hint" formatted="false">Conteúdo, preço, oferta, duração, estilo… Exemplo: Protetor solar 50 ml, preço [PREÇO], 30% mais barato hoje à noite nos 50 primeiros pedidos.</string>
     <string name="ai_idea_desc">Ideia do roteiro</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -426,9 +421,9 @@
     <string name="settings_brand_guide">Guias por marca de celular</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Compartilhar app</string>
-    <string name="settings_share_text">Floating Teleprompter: leia seu roteiro direto na tela da sua live: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen: leia seu roteiro direto na tela da sua live: %1$s</string>
     <string name="settings_feedback">Feedback e suporte</string>
-    <string name="settings_feedback_subject">Feedback do Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">Feedback do Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">Versão %1$s</string>
     <string name="perm_later">Mais tarde</string>
     <string name="perm_title">Um passo para o texto flutuar sobre outros apps</string>
@@ -440,10 +435,10 @@
     <string name="perm_brand_question">Usa Xiaomi, Oppo ou Vivo? %1$s</string>
     <string name="perm_brand_link">Veja o guia do seu celular</string>
     <string name="perm_illustration_path">Configurações › Sobrepor a outros apps</string>
-    <string name="guide_xiaomi">Configurações › Apps › Floating Teleprompter › Outras permissões: ative \"Exibir janelas pop-up enquanto em segundo plano\" e \"Sobrepor a outros apps\". Ative a Inicialização automática. Em Recentes, mantenha o app pressionado e toque no cadeado.</string>
-    <string name="guide_oppo">Configurações › Apps › Floating Teleprompter: ative \"Sobrepor a outros apps\" e \"Permitir inicialização automática\". Em Bateria, escolha \"Permitir atividade em segundo plano\". Bloqueie o app em Recentes.</string>
-    <string name="guide_vivo">i Manager › Gerenciador de apps › Floating Teleprompter: ative \"Janela flutuante\" e \"Inicialização automática\". Bateria › Alto consumo em segundo plano: permitir.</string>
-    <string name="guide_samsung">Configurações › Aplicativos › Floating Teleprompter › Bateria: escolha \"Sem restrições\". Assistência do aparelho › Bateria › Limites de uso em segundo plano: remova o app de \"Apps em suspensão\".</string>
+    <string name="guide_xiaomi">Configurações › Apps › Floating Teleprompter On Screen › Outras permissões: ative \"Exibir janelas pop-up enquanto em segundo plano\" e \"Sobrepor a outros apps\". Ative a Inicialização automática. Em Recentes, mantenha o app pressionado e toque no cadeado.</string>
+    <string name="guide_oppo">Configurações › Apps › Floating Teleprompter On Screen: ative \"Sobrepor a outros apps\" e \"Permitir inicialização automática\". Em Bateria, escolha \"Permitir atividade em segundo plano\". Bloqueie o app em Recentes.</string>
+    <string name="guide_vivo">i Manager › Gerenciador de apps › Floating Teleprompter On Screen: ative \"Janela flutuante\" e \"Inicialização automática\". Bateria › Alto consumo em segundo plano: permitir.</string>
+    <string name="guide_samsung">Configurações › Aplicativos › Floating Teleprompter On Screen › Bateria: escolha \"Sem restrições\". Assistência do aparelho › Bateria › Limites de uso em segundo plano: remova o app de \"Apps em suspensão\".</string>
     <string name="action_copy">Copiar</string>
     <string name="action_share">Compartilhar</string>
     <string name="web_error_sign_in">Não foi possível entrar de forma anônima.</string>
@@ -485,6 +480,9 @@
     <string name="web_step3">Digite ou cole, o texto aparece aqui</string>
     <string name="web_connected">Conectado</string>
     <string name="web_connected_to">Conectado · %1$s</string>
+    <string name="web_browser_on_os">%1$s no %2$s</string>
+    <string name="web_browser_generic">Navegador</string>
+    <string name="web_lang" translatable="false">pt-BR</string>
     <string name="web_start_typing">Comece a digitar no computador; o texto aparece aqui em cerca de 1 segundo.</string>
     <string name="web_status_done">o computador tocou em Concluído</string>
     <string name="web_status_receiving">recebendo</string>

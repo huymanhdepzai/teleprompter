@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">플로팅 창</string>
     <string name="overlay_channel_desc">실행 중인 프롬프터 창 제어</string>
     <string name="action_cancel">취소</string>
@@ -198,7 +198,7 @@
     <string name="onb_consent">계속하면 %1$s 및 %2$s에 동의하게 됩니다.</string>
     <string name="onb_terms">이용약관</string>
     <string name="onb_privacy">개인정보처리방침</string>
-    <string name="onb_hero_desc">화면에 Floating Teleprompter 텍스트 창을 띄우고 라이브 방송 중인 휴대폰</string>
+    <string name="onb_hero_desc">화면에 Floating Teleprompter On Screen 텍스트 창을 띄우고 라이브 방송 중인 휴대폰</string>
     <string name="survey_prev">이전 질문</string>
     <string name="survey_skip">건너뛰기</string>
     <string name="survey_q_purpose">앱을 어떤 용도로 쓰시나요?</string>
@@ -247,12 +247,7 @@
     <string name="ai_demo_footer">Firebase가 설정되지 않아 오프라인 AI 시뮬레이션을 사용합니다.</string>
     <string name="ai_no_invent_footer">AI는 입력하지 않은 가격이나 숫자를 절대 추가하지 않습니다.</string>
     <string name="ai_generate">대본 쓰기</string>
-    <string name="ai_kind_label">무엇을 촬영하나요?</string>
-    <string name="ai_kind_live">라이브 방송</string>
-    <string name="ai_kind_live_sub">핵심 카드로 나누기</string>
-    <string name="ai_kind_short">숏폼 영상</string>
-    <string name="ai_kind_short_sub">끊김 없이 흐르는 텍스트</string>
-    <string name="ai_idea_label">상품에 대해 몇 가지 알려 주세요</string>
+    <string name="ai_idea_label">내용에 대해 몇 가지 알려 주세요</string>
     <string name="ai_idea_hint" formatted="false">내용, 가격, 혜택, 길이, 분위기… 예: 선크림 50ml, 가격 [가격], 오늘 밤 선착순 50명 30% 할인.</string>
     <string name="ai_idea_desc">대본 아이디어</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -408,9 +403,9 @@
     <string name="settings_brand_guide">제조사별 안내</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">앱 공유</string>
-    <string name="settings_share_text">Floating Teleprompter – 라이브 화면에서 바로 대본을 읽으세요: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – 라이브 화면에서 바로 대본을 읽으세요: %1$s</string>
     <string name="settings_feedback">의견 및 지원</string>
-    <string name="settings_feedback_subject">Floating Teleprompter 의견 %1$s</string>
+    <string name="settings_feedback_subject">Floating Teleprompter On Screen 의견 %1$s</string>
     <string name="settings_version">버전 %1$s</string>
     <string name="perm_later">나중에</string>
     <string name="perm_title">다른 앱 위에 글자를 띄우는 한 단계</string>
@@ -422,10 +417,10 @@
     <string name="perm_brand_question">Xiaomi, Oppo, Vivo를 쓰시나요? %1$s</string>
     <string name="perm_brand_link">기종별 안내 보기</string>
     <string name="perm_illustration_path">설정 › 다른 앱 위에 표시</string>
-    <string name="guide_xiaomi">설정 › 앱 › Floating Teleprompter › 기타 권한: \"백그라운드에서 실행 중 팝업 창 표시\"와 \"다른 앱 위에 표시\"를 켭니다. 자동 시작을 켭니다. 최근 앱에서 앱을 길게 눌러 잠금 아이콘을 탭합니다.</string>
-    <string name="guide_oppo">설정 › 앱 › Floating Teleprompter: \"다른 앱 위에 표시\"와 \"자동 실행 허용\"을 켭니다. 배터리에서 \"백그라운드 활동 허용\"을 선택합니다. 최근 앱에서 앱을 잠급니다.</string>
-    <string name="guide_vivo">i Manager › 앱 관리자 › Floating Teleprompter: \"플로팅 창\"과 \"자동 시작\"을 켭니다. 배터리 › 백그라운드 전력 소비 높음: 허용합니다.</string>
-    <string name="guide_samsung">설정 › 애플리케이션 › Floating Teleprompter › 배터리: \"제한 없음\"을 선택합니다. 디바이스 케어 › 배터리 › 백그라운드 사용 제한: \"절전 상태 앱\"에서 앱을 뺍니다.</string>
+    <string name="guide_xiaomi">설정 › 앱 › Floating Teleprompter On Screen › 기타 권한: \"백그라운드에서 실행 중 팝업 창 표시\"와 \"다른 앱 위에 표시\"를 켭니다. 자동 시작을 켭니다. 최근 앱에서 앱을 길게 눌러 잠금 아이콘을 탭합니다.</string>
+    <string name="guide_oppo">설정 › 앱 › Floating Teleprompter On Screen: \"다른 앱 위에 표시\"와 \"자동 실행 허용\"을 켭니다. 배터리에서 \"백그라운드 활동 허용\"을 선택합니다. 최근 앱에서 앱을 잠급니다.</string>
+    <string name="guide_vivo">i Manager › 앱 관리자 › Floating Teleprompter On Screen: \"플로팅 창\"과 \"자동 시작\"을 켭니다. 배터리 › 백그라운드 전력 소비 높음: 허용합니다.</string>
+    <string name="guide_samsung">설정 › 애플리케이션 › Floating Teleprompter On Screen › 배터리: \"제한 없음\"을 선택합니다. 디바이스 케어 › 배터리 › 백그라운드 사용 제한: \"절전 상태 앱\"에서 앱을 뺍니다.</string>
     <string name="action_copy">복사</string>
     <string name="action_share">공유</string>
     <string name="web_error_sign_in">익명으로 로그인할 수 없습니다.</string>
@@ -463,6 +458,9 @@
     <string name="web_step3">입력하거나 붙여넣으면 여기에 표시됩니다</string>
     <string name="web_connected">연결됨</string>
     <string name="web_connected_to">연결됨 · %1$s</string>
+    <string name="web_browser_on_os">%2$s의 %1$s</string>
+    <string name="web_browser_generic">브라우저</string>
+    <string name="web_lang" translatable="false">ko</string>
     <string name="web_start_typing">컴퓨터에서 입력을 시작하면 약 1초 후 여기에 표시됩니다.</string>
     <string name="web_status_done">컴퓨터에서 완료를 누름</string>
     <string name="web_status_receiving">받는 중</string>

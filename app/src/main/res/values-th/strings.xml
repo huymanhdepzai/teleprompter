@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">หน้าต่างลอย</string>
     <string name="overlay_channel_desc">ตัวควบคุมหน้าต่างเทเลพรอมป์เตอร์ที่กำลังทำงาน</string>
     <string name="action_cancel">ยกเลิก</string>
@@ -198,7 +198,7 @@
     <string name="onb_consent">เมื่อดำเนินการต่อ แสดงว่าคุณยอมรับ%1$sและ%2$s</string>
     <string name="onb_terms">ข้อกำหนด</string>
     <string name="onb_privacy">นโยบายความเป็นส่วนตัว</string>
-    <string name="onb_hero_desc">โทรศัพท์กำลังไลฟ์ โดยมีหน้าต่างข้อความ Floating Teleprompter บนหน้าจอ</string>
+    <string name="onb_hero_desc">โทรศัพท์กำลังไลฟ์ โดยมีหน้าต่างข้อความ Floating Teleprompter On Screen บนหน้าจอ</string>
     <string name="survey_prev">คำถามก่อนหน้า</string>
     <string name="survey_skip">ข้าม</string>
     <string name="survey_q_purpose">คุณจะใช้แอปนี้ทำอะไร</string>
@@ -247,12 +247,7 @@
     <string name="ai_demo_footer">ยังไม่ได้ตั้งค่า Firebase: กำลังใช้ AI จำลองแบบออฟไลน์</string>
     <string name="ai_no_invent_footer">AI จะไม่เพิ่มราคาหรือตัวเลขที่คุณไม่ได้ใส่</string>
     <string name="ai_generate">เขียนสคริปต์</string>
-    <string name="ai_kind_label">คุณจะถ่ายอะไร</string>
-    <string name="ai_kind_live">ไลฟ์สด</string>
-    <string name="ai_kind_live_sub">แบ่งเป็นการ์ดประเด็นสำคัญ</string>
-    <string name="ai_kind_short">วิดีโอสั้น</string>
-    <string name="ai_kind_short_sub">ข้อความเลื่อนต่อเนื่อง</string>
-    <string name="ai_idea_label">บอกเกี่ยวกับสินค้าของคุณสักสองสามข้อ</string>
+    <string name="ai_idea_label">บอกเกี่ยวกับเนื้อหาของคุณสักสองสามข้อ</string>
     <string name="ai_idea_hint" formatted="false">เนื้อหา ราคา โปรโมชัน ความยาว สไตล์… ตัวอย่าง: ครีมกันแดด 50 มล. ราคา [ราคา] คืนนี้ลด 30% สำหรับ 50 ออเดอร์แรก</string>
     <string name="ai_idea_desc">ไอเดียสคริปต์</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -408,9 +403,9 @@
     <string name="settings_brand_guide">คำแนะนำตามยี่ห้อโทรศัพท์</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">แชร์แอป</string>
-    <string name="settings_share_text">Floating Teleprompter – อ่านสคริปต์บนหน้าจอไลฟ์ได้ทันที: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – อ่านสคริปต์บนหน้าจอไลฟ์ได้ทันที: %1$s</string>
     <string name="settings_feedback">ความคิดเห็นและการสนับสนุน</string>
-    <string name="settings_feedback_subject">ความคิดเห็นเกี่ยวกับ Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">ความคิดเห็นเกี่ยวกับ Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">เวอร์ชัน %1$s</string>
     <string name="perm_later">ไว้ทีหลัง</string>
     <string name="perm_title">อีกขั้นตอนเดียวเพื่อให้ข้อความลอยเหนือแอปอื่น</string>
@@ -422,10 +417,10 @@
     <string name="perm_brand_question">ใช้ Xiaomi, Oppo หรือ Vivo อยู่ใช่ไหม %1$s</string>
     <string name="perm_brand_link">ดูคำแนะนำเฉพาะรุ่น</string>
     <string name="perm_illustration_path">การตั้งค่า › แสดงทับแอปอื่น</string>
-    <string name="guide_xiaomi">การตั้งค่า › แอป › Floating Teleprompter › สิทธิ์อื่น ๆ: เปิด \"แสดงหน้าต่างป๊อปอัปขณะทำงานในพื้นหลัง\" และ \"แสดงทับแอปอื่น\" เปิดการเริ่มอัตโนมัติ ในหน้าแอปล่าสุด กดแอปค้างไว้แล้วแตะไอคอนแม่กุญแจ</string>
-    <string name="guide_oppo">การตั้งค่า › แอป › Floating Teleprompter: เปิด \"แสดงทับแอปอื่น\" และ \"อนุญาตให้เริ่มอัตโนมัติ\" ในแบตเตอรี่ เลือก \"อนุญาตกิจกรรมในพื้นหลัง\" ล็อกแอปในหน้าแอปล่าสุด</string>
-    <string name="guide_vivo">i Manager › ตัวจัดการแอป › Floating Teleprompter: เปิด \"หน้าต่างลอย\" และ \"เริ่มอัตโนมัติ\" แบตเตอรี่ › ใช้พลังงานในพื้นหลังสูง: อนุญาต</string>
-    <string name="guide_samsung">การตั้งค่า › แอปพลิเคชัน › Floating Teleprompter › แบตเตอรี่: เลือก \"ไม่จำกัด\" การดูแลอุปกรณ์ › แบตเตอรี่ › ข้อจำกัดการใช้งานในพื้นหลัง: นำแอปออกจาก \"แอปที่อยู่ในโหมดสลีป\"</string>
+    <string name="guide_xiaomi">การตั้งค่า › แอป › Floating Teleprompter On Screen › สิทธิ์อื่น ๆ: เปิด \"แสดงหน้าต่างป๊อปอัปขณะทำงานในพื้นหลัง\" และ \"แสดงทับแอปอื่น\" เปิดการเริ่มอัตโนมัติ ในหน้าแอปล่าสุด กดแอปค้างไว้แล้วแตะไอคอนแม่กุญแจ</string>
+    <string name="guide_oppo">การตั้งค่า › แอป › Floating Teleprompter On Screen: เปิด \"แสดงทับแอปอื่น\" และ \"อนุญาตให้เริ่มอัตโนมัติ\" ในแบตเตอรี่ เลือก \"อนุญาตกิจกรรมในพื้นหลัง\" ล็อกแอปในหน้าแอปล่าสุด</string>
+    <string name="guide_vivo">i Manager › ตัวจัดการแอป › Floating Teleprompter On Screen: เปิด \"หน้าต่างลอย\" และ \"เริ่มอัตโนมัติ\" แบตเตอรี่ › ใช้พลังงานในพื้นหลังสูง: อนุญาต</string>
+    <string name="guide_samsung">การตั้งค่า › แอปพลิเคชัน › Floating Teleprompter On Screen › แบตเตอรี่: เลือก \"ไม่จำกัด\" การดูแลอุปกรณ์ › แบตเตอรี่ › ข้อจำกัดการใช้งานในพื้นหลัง: นำแอปออกจาก \"แอปที่อยู่ในโหมดสลีป\"</string>
     <string name="action_copy">คัดลอก</string>
     <string name="action_share">แชร์</string>
     <string name="web_error_sign_in">ลงชื่อเข้าใช้แบบไม่ระบุตัวตนไม่ได้</string>
@@ -463,6 +458,9 @@
     <string name="web_step3">พิมพ์หรือวาง ข้อความจะขึ้นที่นี่</string>
     <string name="web_connected">เชื่อมต่อแล้ว</string>
     <string name="web_connected_to">เชื่อมต่อแล้ว · %1$s</string>
+    <string name="web_browser_on_os">%1$s บน %2$s</string>
+    <string name="web_browser_generic">เบราว์เซอร์</string>
+    <string name="web_lang" translatable="false">th</string>
     <string name="web_start_typing">เริ่มพิมพ์บนคอมพิวเตอร์ ข้อความจะขึ้นที่นี่ในประมาณ 1 วินาที</string>
     <string name="web_status_done">กดเสร็จสิ้นบนคอมพิวเตอร์แล้ว</string>
     <string name="web_status_receiving">กำลังรับ</string>

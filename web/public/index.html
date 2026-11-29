@@ -5,10 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#F7F6F3">
-  <meta name="description" content="Soạn kịch bản livestream trên máy tính, quét mã QR để kịch bản tự sang app Floating Teleprompter trên điện thoại. Miễn phí, không cần đăng nhập.">
-  <meta property="og:title" content="Floating Teleprompter – Soạn kịch bản trên máy tính">
+  <meta name="description" content="Soạn kịch bản livestream trên máy tính, quét mã QR để kịch bản tự sang app Floating Teleprompter On Screen trên điện thoại. Miễn phí, không cần đăng nhập.">
+  <meta property="og:title" content="Floating Teleprompter On Screen – Soạn kịch bản trên máy tính">
   <meta property="og:description" content="Gõ trên máy tính, đọc ngay trên điện thoại. Quét mã QR là xong.">
-  <title>Soạn kịch bản trên máy tính – Floating Teleprompter</title>
+  <title>Soạn kịch bản trên máy tính – Floating Teleprompter On Screen</title>
+  <!-- Ngôn ngữ khác tiếng Việt: ẩn trang tới khi gắn xong bản dịch (i18n.js), tránh chớp chữ tiếng Việt. Tối đa 2,5 giây. -->
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('lang') || new URLSearchParams(location.hash.slice(1)).get('lang');
+        var s = null; try { s = localStorage.getItem('tele.lang'); } catch (e) {}
+        var c = String(q || s || (navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+        if (c.indexOf('vi') !== 0) {
+          document.documentElement.classList.add('i18n-pending');
+          setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 2500);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,33 +33,38 @@
   <script type="module" src="/app.js"></script>
 </head>
 <body data-view="view-loading">
-  <a class="skip-link" href="#qr-card">Bỏ qua, tới mã QR</a>
+  <a class="skip-link" href="#qr-card" data-i18n="skip">Bỏ qua, tới mã QR</a>
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/" aria-label="Floating Teleprompter – trang chủ">
+      <a class="brand" href="/" aria-label="Floating Teleprompter On Screen – trang chủ" data-i18n-attr="aria-label:brand.home">
         <span class="brand-mark" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h7"/></svg>
         </span>
-        <span class="brand-text">Floating Teleprompter<span class="brand-sub">Soạn trên máy tính</span></span>
+        <span class="brand-text">Floating Teleprompter On Screen<span class="brand-sub" data-i18n="brand.sub">Soạn trên máy tính</span></span>
       </a>
 
-      <nav class="nav" aria-label="Mục trên trang">
-        <a href="#tinh-nang">Tính năng</a>
-        <a href="#kieu-kich-ban">Kiểu kịch bản</a>
-        <a href="#rieng-tu">Riêng tư</a>
-        <a href="#hoi-dap">Hỏi đáp</a>
+      <nav class="nav" aria-label="Mục trên trang" data-i18n-attr="aria-label:nav.label">
+        <a href="#tinh-nang" data-i18n="nav.features">Tính năng</a>
+        <a href="#kieu-kich-ban" data-i18n="nav.modes">Kiểu kịch bản</a>
+        <a href="#rieng-tu" data-i18n="nav.privacy">Riêng tư</a>
+        <a href="#hoi-dap" data-i18n="nav.faq">Hỏi đáp</a>
       </nav>
 
       <div class="topbar-status">
         <span id="sync" class="sync" aria-live="polite"></span>
         <div id="pill" class="pill pill-wait" role="status" hidden>
-          <span class="dot"></span><span id="pill-text">Đang chờ điện thoại</span>
+          <span class="dot"></span><span id="pill-text" data-i18n="pill.waiting">Đang chờ điện thoại</span>
         </div>
         <a id="qr-jump" class="qr-jump" href="#qr-card" hidden>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2"/></svg>
-          Hiện mã QR
+          <span data-i18n="qr.jump">Hiện mã QR</span>
         </a>
+        <label class="lang-switch">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span class="sr-only" data-i18n="lang.label">Ngôn ngữ</span>
+          <select id="lang-select" class="lang-select"></select>
+        </label>
       </div>
     </div>
   </header>
@@ -53,7 +72,7 @@
   <!-- Đang tải -->
   <main id="view-loading" class="center-view">
     <div class="spinner" aria-hidden="true"></div>
-    <p class="muted">Đang chuẩn bị mã QR…</p>
+    <p class="muted" data-i18n="loading.qr">Đang chuẩn bị mã QR…</p>
   </main>
 
   <!-- Trang chờ: trang sản phẩm, mã QR là điểm nhấn duy nhất ở màn đầu -->
@@ -64,124 +83,124 @@
         <div class="hero-intro">
           <span class="eyebrow-chip">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Miễn phí · Không cần đăng nhập
+            <span data-i18n="hero.chip">Miễn phí · Không cần đăng nhập</span>
           </span>
-          <h1 id="hero-title">Soạn kịch bản trên máy tính, <span class="accent">đọc ngay trên điện thoại</span></h1>
-          <p class="lead">Gõ hoặc dán kịch bản livestream bằng bàn phím quen thuộc. Quét mã QR một lần, chữ tự hiện trong app Floating Teleprompter – sẵn sàng lên sóng.</p>
+          <h1 id="hero-title" data-i18n-html="hero.title">Soạn kịch bản trên máy tính, <span class="accent">đọc ngay trên điện thoại</span></h1>
+          <p class="lead" data-i18n="hero.lead">Gõ hoặc dán kịch bản livestream bằng bàn phím quen thuộc. Quét mã QR một lần, chữ tự hiện trong app Floating Teleprompter On Screen – sẵn sàng lên sóng.</p>
         </div>
 
         <section id="qr-card" class="qr-card" aria-labelledby="qr-title" tabindex="-1">
           <div class="qr-head">
-            <h2 id="qr-title">Quét mã bằng app</h2>
+            <h2 id="qr-title" data-i18n="qr.title">Quét mã bằng app</h2>
             <span class="waiting" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
           <div class="qr-frame">
             <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
             <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
-            <div id="qr" class="qr" role="img" aria-label="Mã QR để ghép điện thoại"></div>
+            <div id="qr" class="qr" role="img" aria-label="Mã QR để ghép điện thoại" data-i18n-attr="aria-label:qr.aria"></div>
           </div>
           <div class="qr-timer">
             <div class="qr-bar" aria-hidden="true"><span id="qr-progress"></span></div>
             <p id="qr-expiry" class="qr-expiry"></p>
           </div>
-          <button id="qr-renew" type="button" class="btn btn-primary btn-block" hidden>Tạo mã mới</button>
-          <p class="qr-path">Trong app: <b>Kịch bản mới</b> › <b>Soạn trên máy tính</b> › <b>Quét mã QR</b></p>
+          <button id="qr-renew" type="button" class="btn btn-primary btn-block" hidden data-i18n="qr.renew">Tạo mã mới</button>
+          <p class="qr-path" data-i18n-html="qr.path">Trong app: <b>Tạo kịch bản mới</b> › <b>Soạn trên máy tính</b> › <b>Quét mã QR</b></p>
         </section>
 
         <div class="hero-steps">
           <ol class="steps">
             <li>
               <span class="step-no">1</span>
-              <div><b>Mở app trên điện thoại</b><span>Floating Teleprompter → Kịch bản mới → Soạn trên máy tính.</span></div>
+              <div><b data-i18n="steps.1.title">Mở app trên điện thoại</b><span data-i18n="steps.1.text">Floating Teleprompter On Screen → Tạo kịch bản mới → Soạn trên máy tính.</span></div>
             </li>
             <li>
               <span class="step-no">2</span>
-              <div><b>Quét mã QR</b><span>Bấm “Quét mã QR” rồi hướng camera vào mã trên màn hình này.</span></div>
+              <div><b data-i18n="steps.2.title">Quét mã QR</b><span data-i18n="steps.2.text">Bấm “Quét mã QR” rồi hướng camera vào mã trên màn hình này.</span></div>
             </li>
             <li>
               <span class="step-no">3</span>
-              <div><b>Gõ hoặc dán kịch bản</b><span>Trang tự chuyển sang trình soạn. Chữ hiện trên điện thoại sau khoảng 1 giây.</span></div>
+              <div><b data-i18n="steps.3.title">Gõ hoặc dán kịch bản</b><span data-i18n="steps.3.text">Trang tự chuyển sang trình soạn. Chữ hiện trên điện thoại sau khoảng 1 giây.</span></div>
             </li>
           </ol>
           <div class="hint-box">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
-            <span><b>Không quét được?</b> Trong app bấm <b>Gửi link cho chính mình</b>, rồi mở link đó trên máy tính này.</span>
+            <span data-i18n-html="hint"><b>Không quét được?</b> Trong app bấm <b>Gửi link cho chính mình</b>, rồi mở link đó trên máy tính này.</span>
           </div>
         </div>
       </div>
 
-      <ul class="trust" aria-label="Điểm nổi bật">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Đồng bộ trong 1 giây</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Không cần tài khoản</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Mã hóa đầu cuối</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Nhận tệp Word, TXT</li>
+      <ul class="trust" aria-label="Điểm nổi bật" data-i18n-attr="aria-label:trust.label">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span data-i18n="trust.sync">Đồng bộ trong 1 giây</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trust.noAccount">Không cần tài khoản</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span data-i18n="trust.e2e">Mã hóa đầu cuối</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-i18n="trust.files">Nhận tệp Word, TXT</span></li>
       </ul>
     </section>
 
     <section id="tinh-nang" class="section" aria-labelledby="features-title">
       <div class="section-head">
-        <p class="kicker">Tính năng</p>
-        <h2 id="features-title">Mọi thứ cần để chuẩn bị một buổi live</h2>
-        <p class="section-sub">Bàn phím to, màn hình rộng để viết. Điện thoại chỉ việc đọc.</p>
+        <p class="kicker" data-i18n="nav.features">Tính năng</p>
+        <h2 id="features-title" data-i18n="features.title">Mọi thứ cần để chuẩn bị một buổi live</h2>
+        <p class="section-sub" data-i18n="features.sub">Bàn phím to, màn hình rộng để viết. Điện thoại chỉ việc đọc.</p>
       </div>
       <div class="features">
         <article class="feature">
           <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>
-          <h3>Tự sang điện thoại</h3>
-          <p>Không cần bấm lưu hay gửi. Ngừng gõ khoảng 1 giây là nội dung đã nằm trong app.</p>
+          <h3 data-i18n="features.1.title">Tự sang điện thoại</h3>
+          <p data-i18n="features.1.text">Không cần bấm lưu hay gửi. Ngừng gõ khoảng 1 giây là nội dung đã nằm trong app.</p>
         </article>
         <article class="feature">
           <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg></span>
-          <h3>Kéo thả tệp Word, TXT</h3>
-          <p>Thả tệp .docx, .txt, .md vào trang. Dán từ Word, Google Docs hay ChatGPT đều giữ nguyên xuống dòng.</p>
+          <h3 data-i18n="features.2.title">Kéo thả tệp Word, TXT</h3>
+          <p data-i18n="features.2.text">Thả tệp .docx, .txt, .md vào trang. Dán từ Word, Google Docs hay ChatGPT đều giữ nguyên xuống dòng.</p>
         </article>
         <article class="feature">
           <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
-          <h3>Biết trước thời lượng</h3>
-          <p>Đếm số từ và ước tính số phút đọc theo tốc độ mặc định của app khi bạn đang gõ.</p>
+          <h3 data-i18n="features.3.title">Biết trước thời lượng</h3>
+          <p data-i18n="features.3.text">Đếm số từ và ước tính số phút đọc theo tốc độ mặc định của app khi bạn đang gõ.</p>
         </article>
         <article class="feature">
           <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h10"/></svg></span>
-          <h3>Văn bản hoặc thẻ ý chính</h3>
-          <p>Viết kịch bản đầy đủ để cuộn, hoặc chia thành các thẻ ngắn để liếc khi nói tự nhiên.</p>
+          <h3 data-i18n="features.4.title">Văn bản hoặc thẻ ý chính</h3>
+          <p data-i18n="features.4.text">Viết kịch bản đầy đủ để cuộn, hoặc chia thành các thẻ ngắn để liếc khi nói tự nhiên.</p>
         </article>
         <article class="feature">
           <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M12 19h.01"/></svg></span>
-          <h3>Mất mạng không mất chữ</h3>
-          <p>Bản nháp được giữ trên máy tính và tự gửi lại khi có mạng hoặc khi bạn ghép lại.</p>
+          <h3 data-i18n="features.5.title">Mất mạng không mất chữ</h3>
+          <p data-i18n="features.5.text">Bản nháp được giữ trên máy tính và tự gửi lại khi có mạng hoặc khi bạn ghép lại.</p>
         </article>
         <article class="feature">
           <span class="feature-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></span>
-          <h3>Đánh dấu chỗ cần điền</h3>
-          <p>Viết trong ngoặc vuông như <span class="fill-in">[GIÁ]</span> để app tô vàng, nhắc bạn trước khi lên sóng.</p>
+          <h3 data-i18n="features.6.title">Đánh dấu chỗ cần điền</h3>
+          <p data-i18n-html="features.6.text">Viết trong ngoặc vuông như <span class="fill-in">[GIÁ]</span> để app tô vàng, nhắc bạn trước khi lên sóng.</p>
         </article>
       </div>
     </section>
 
     <section id="kieu-kich-ban" class="section section-alt" aria-labelledby="modes-title">
       <div class="section-head">
-        <p class="kicker">Kiểu kịch bản</p>
-        <h2 id="modes-title">Một nơi soạn, hai cách đọc</h2>
-        <p class="section-sub">Chọn kiểu ở đầu trình soạn. Mỗi kiểu lưu riêng, đổi qua lại không mất chữ.</p>
+        <p class="kicker" data-i18n="nav.modes">Kiểu kịch bản</p>
+        <h2 id="modes-title" data-i18n="modes.title">Một nơi soạn, hai cách đọc</h2>
+        <p class="section-sub" data-i18n="modes.sub">Chọn kiểu ở đầu trình soạn. Mỗi kiểu lưu riêng, đổi qua lại không mất chữ.</p>
       </div>
       <div class="modes">
         <article class="mode">
           <div class="mode-preview mode-text" aria-hidden="true">
-            <p class="dim">Chào cả nhà, hôm nay mình lên live sớm một chút…</p>
-            <p class="reading">Sản phẩm đầu tiên là bộ nồi inox 5 món, giá chỉ <span class="fill-in">[GIÁ]</span>.</p>
-            <p class="dim">Ai chốt trong 10 phút đầu được tặng thêm…</p>
+            <p class="dim" data-i18n="modes.text.sample1">Chào cả nhà, hôm nay mình lên live sớm một chút…</p>
+            <p class="reading" data-i18n-html="modes.text.sample2">Sản phẩm đầu tiên là bộ nồi inox 5 món, giá chỉ <span class="fill-in">[GIÁ]</span>.</p>
+            <p class="dim" data-i18n="modes.text.sample3">Ai chốt trong 10 phút đầu được tặng thêm…</p>
           </div>
-          <h3>Văn bản cuộn</h3>
-          <p>Kịch bản đầy đủ, tự cuộn theo tốc độ bạn chọn. Mỗi lần xuống dòng là một nhịp nghỉ khi đọc.</p>
+          <h3 data-i18n="mode.text">Văn bản cuộn</h3>
+          <p data-i18n="modes.text.desc">Kịch bản đầy đủ, tự cuộn theo tốc độ bạn chọn. Mỗi lần xuống dòng là một nhịp nghỉ khi đọc.</p>
         </article>
         <article class="mode">
           <div class="mode-preview mode-cards" aria-hidden="true">
-            <div class="mini-card done"><span>1</span>Chào khán giả, giới thiệu bản thân</div>
-            <div class="mini-card now"><span>2</span>Bộ nồi inox 5 món – <span class="fill-in">[GIÁ]</span></div>
-            <div class="mini-card"><span>3</span>Quà tặng 10 phút đầu</div>
+            <div class="mini-card done"><span>1</span><span data-i18n="modes.cards.sample1">Chào khán giả, giới thiệu bản thân</span></div>
+            <div class="mini-card now"><span>2</span><span data-i18n-html="modes.cards.sample2">Bộ nồi inox 5 món – <span class="fill-in">[GIÁ]</span></span></div>
+            <div class="mini-card"><span>3</span><span data-i18n="modes.cards.sample3">Quà tặng 10 phút đầu</span></div>
           </div>
-          <h3>Thẻ ý chính</h3>
-          <p>Mỗi thẻ một ý ngắn. Nhấn Enter để sang thẻ mới, dán nhiều dòng sẽ thành nhiều thẻ.</p>
+          <h3 data-i18n="mode.cards">Thẻ ý chính</h3>
+          <p data-i18n="modes.cards.desc">Mỗi thẻ một ý ngắn. Nhấn Enter để sang thẻ mới, dán nhiều dòng sẽ thành nhiều thẻ.</p>
         </article>
       </div>
     </section>
@@ -189,75 +208,75 @@
     <section id="rieng-tu" class="section" aria-labelledby="privacy-title">
       <div class="privacy">
         <div class="privacy-intro">
-          <p class="kicker">Riêng tư</p>
-          <h2 id="privacy-title">Kịch bản chỉ nằm trên điện thoại của bạn</h2>
-          <p class="section-sub">Giá, khuyến mãi, thông tin khách hàng trong kịch bản không bị lưu lại trên mạng.</p>
+          <p class="kicker" data-i18n="nav.privacy">Riêng tư</p>
+          <h2 id="privacy-title" data-i18n="privacy.title">Kịch bản chỉ nằm trên điện thoại của bạn</h2>
+          <p class="section-sub" data-i18n="privacy.sub">Giá, khuyến mãi, thông tin khách hàng trong kịch bản không bị lưu lại trên mạng.</p>
         </div>
         <ul class="privacy-list">
-          <li><b>Máy chủ không lưu gì.</b> Máy chủ chỉ chuyển chữ từ máy tính sang điện thoại; kịch bản được lưu trên điện thoại.</li>
-          <li><b>Mã hóa đầu cuối.</b> Khóa nằm trong link của bạn và không bao giờ gửi lên máy chủ, nên máy chủ không đọc được nội dung.</li>
-          <li><b>Mã QR sống 3 phút.</b> Hết hạn thì trang tự tạo mã mới.</li>
-          <li><b>Không cần tài khoản.</b> Không hỏi email, số điện thoại hay mật khẩu.</li>
+          <li data-i18n-html="privacy.1"><b>Máy chủ không lưu gì.</b> Máy chủ chỉ chuyển chữ từ máy tính sang điện thoại; kịch bản được lưu trên điện thoại.</li>
+          <li data-i18n-html="privacy.2"><b>Mã hóa đầu cuối.</b> Khóa nằm trong link của bạn và không bao giờ gửi lên máy chủ, nên máy chủ không đọc được nội dung.</li>
+          <li data-i18n-html="privacy.3"><b>Mã QR sống 3 phút.</b> Hết hạn thì trang tự tạo mã mới.</li>
+          <li data-i18n-html="privacy.4"><b>Không cần tài khoản.</b> Không hỏi email, số điện thoại hay mật khẩu.</li>
         </ul>
       </div>
     </section>
 
     <section id="hoi-dap" class="section section-alt" aria-labelledby="faq-title">
       <div class="section-head">
-        <p class="kicker">Hỏi đáp</p>
-        <h2 id="faq-title">Câu hỏi thường gặp</h2>
+        <p class="kicker" data-i18n="nav.faq">Hỏi đáp</p>
+        <h2 id="faq-title" data-i18n="faq.title">Câu hỏi thường gặp</h2>
       </div>
       <div class="faq">
         <details>
-          <summary>Tôi cần cài gì trên máy tính không?</summary>
-          <p>Không. Chỉ cần mở trang này bằng Chrome, Edge, Cốc Cốc, Safari hoặc Firefox. Điện thoại cần app Floating Teleprompter.</p>
+          <summary data-i18n="faq.1.q">Tôi cần cài gì trên máy tính không?</summary>
+          <p data-i18n="faq.1.a">Không. Chỉ cần mở trang này bằng Chrome, Edge, Cốc Cốc, Safari hoặc Firefox. Điện thoại cần app Floating Teleprompter On Screen.</p>
         </details>
         <details>
-          <summary>Máy tính và điện thoại có cần chung Wi-Fi không?</summary>
-          <p>Không. Hai máy chỉ cần có mạng, Wi-Fi hay 4G đều được.</p>
+          <summary data-i18n="faq.2.q">Máy tính và điện thoại có cần chung Wi-Fi không?</summary>
+          <p data-i18n="faq.2.a">Không. Hai máy chỉ cần có mạng, Wi-Fi hay 4G đều được.</p>
         </details>
         <details>
-          <summary>Điện thoại có cần mở app khi tôi soạn không?</summary>
-          <p>Có. Kịch bản chỉ được lưu trên điện thoại nên app cần đang mở và có mạng. Nếu điện thoại tắt màn hình hay mất mạng, bản nháp vẫn được giữ trên máy tính và tự gửi khi điện thoại kết nối lại.</p>
+          <summary data-i18n="faq.3.q">Điện thoại có cần mở app khi tôi soạn không?</summary>
+          <p data-i18n="faq.3.a">Có. Kịch bản chỉ được lưu trên điện thoại nên app cần đang mở và có mạng. Nếu điện thoại tắt màn hình hay mất mạng, bản nháp vẫn được giữ trên máy tính và tự gửi khi điện thoại kết nối lại.</p>
         </details>
         <details>
-          <summary>Mã QR hết hạn thì sao?</summary>
-          <p>Mã có hiệu lực 3 phút để tránh người khác quét trộm. Khi hết hạn, trang tự tạo mã mới – bạn chỉ cần quét lại.</p>
+          <summary data-i18n="faq.4.q">Mã QR hết hạn thì sao?</summary>
+          <p data-i18n="faq.4.a">Mã có hiệu lực 3 phút để tránh người khác quét trộm. Khi hết hạn, trang tự tạo mã mới – bạn chỉ cần quét lại.</p>
         </details>
         <details>
-          <summary>Camera không quét được mã?</summary>
-          <p>Phóng to trang (Ctrl và +), tăng độ sáng màn hình, giữ điện thoại cách màn hình khoảng 20–30 cm. Nếu vẫn không được, trong app bấm <b>Gửi link cho chính mình</b> rồi mở link đó trên máy tính.</p>
+          <summary data-i18n="faq.5.q">Camera không quét được mã?</summary>
+          <p data-i18n-html="faq.5.a">Phóng to trang (Ctrl và +), tăng độ sáng màn hình, giữ điện thoại cách màn hình khoảng 20–30 cm. Nếu vẫn không được, trong app bấm <b>Gửi link cho chính mình</b> rồi mở link đó trên máy tính.</p>
         </details>
         <details>
-          <summary>Kịch bản dài tối đa bao nhiêu?</summary>
-          <p>Tối đa 50.000 ký tự (khoảng 10.000 từ, hơn một giờ đọc) hoặc 500 thẻ. Tệp nhập vào tối đa 5 MB.</p>
+          <summary data-i18n="faq.6.q">Kịch bản dài tối đa bao nhiêu?</summary>
+          <p data-i18n="faq.6.a">Tối đa 50.000 ký tự (khoảng 10.000 từ, hơn một giờ đọc) hoặc 500 thẻ. Tệp nhập vào tối đa 5 MB.</p>
         </details>
         <details>
-          <summary>Đang soạn mà mất mạng hoặc lỡ đóng trang?</summary>
-          <p>Bản nháp luôn được lưu trên máy tính này. Mở lại trang và ghép lại, nội dung chưa gửi sẽ tự được khôi phục và gửi đi.</p>
+          <summary data-i18n="faq.7.q">Đang soạn mà mất mạng hoặc lỡ đóng trang?</summary>
+          <p data-i18n="faq.7.a">Bản nháp luôn được lưu trên máy tính này. Mở lại trang và ghép lại, nội dung chưa gửi sẽ tự được khôi phục và gửi đi.</p>
         </details>
       </div>
     </section>
 
     <section class="cta" aria-labelledby="cta-title">
-      <h2 id="cta-title">Sẵn sàng soạn kịch bản?</h2>
-      <p>Mã QR đang chờ ở đầu trang. Mở app và quét là bắt đầu.</p>
-      <a class="btn btn-primary" href="#qr-card">Tới mã QR</a>
+      <h2 id="cta-title" data-i18n="cta.title">Sẵn sàng soạn kịch bản?</h2>
+      <p data-i18n="cta.text">Mã QR đang chờ ở đầu trang. Mở app và quét là bắt đầu.</p>
+      <a class="btn btn-primary" href="#qr-card" data-i18n="cta.button">Tới mã QR</a>
     </section>
 
     <footer class="footer">
       <div class="footer-inner">
         <div class="brand brand-small">
           <span class="brand-mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h7"/></svg></span>
-          Floating Teleprompter
+          Floating Teleprompter On Screen
         </div>
-        <nav class="footer-nav" aria-label="Liên kết cuối trang">
-          <a href="#tinh-nang">Tính năng</a>
-          <a href="#kieu-kich-ban">Kiểu kịch bản</a>
-          <a href="#rieng-tu">Riêng tư</a>
-          <a href="#hoi-dap">Hỏi đáp</a>
+        <nav class="footer-nav" aria-label="Liên kết cuối trang" data-i18n-attr="aria-label:footer.label">
+          <a href="#tinh-nang" data-i18n="nav.features">Tính năng</a>
+          <a href="#kieu-kich-ban" data-i18n="nav.modes">Kiểu kịch bản</a>
+          <a href="#rieng-tu" data-i18n="nav.privacy">Riêng tư</a>
+          <a href="#hoi-dap" data-i18n="nav.faq">Hỏi đáp</a>
         </nav>
-        <p class="footer-note">© 2026 Floating Teleprompter. Teleprompter nổi cho người bán hàng livestream.</p>
+        <p class="footer-note" data-i18n="footer.note">© 2026 Floating Teleprompter On Screen. Teleprompter nổi cho người bán hàng livestream.</p>
       </div>
     </footer>
   </main>
@@ -265,35 +284,35 @@
   <!-- Trình soạn -->
   <main id="view-editor" class="editor" hidden>
     <section class="card editor-main">
-      <label for="title" class="field-label">Tên kịch bản</label>
-      <input id="title" class="title-input" maxlength="120" placeholder="Kịch bản không tên" autocomplete="off">
+      <label for="title" class="field-label" data-i18n="editor.titleLabel">Tên kịch bản</label>
+      <input id="title" class="title-input" maxlength="120" placeholder="Kịch bản không tên" data-i18n-attr="placeholder:editor.untitled" autocomplete="off">
 
       <div class="editor-toolbar">
-        <div class="segmented" role="group" aria-label="Kiểu kịch bản">
+        <div class="segmented" role="group" aria-label="Kiểu kịch bản" data-i18n-attr="aria-label:nav.modes">
           <button type="button" id="tab-text" aria-pressed="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-            Văn bản cuộn
+            <span data-i18n="mode.text">Văn bản cuộn</span>
           </button>
           <button type="button" id="tab-cards" aria-pressed="false">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>
-            Thẻ ý chính
+            <span data-i18n="mode.cards">Thẻ ý chính</span>
           </button>
         </div>
-        <span class="autosave muted small">Tự gửi sang điện thoại khi bạn ngừng gõ</span>
+        <span class="autosave muted small" data-i18n="editor.autosave">Tự gửi sang điện thoại khi bạn ngừng gõ</span>
       </div>
 
       <div id="pane-text">
-        <label for="body" class="sr-only">Nội dung kịch bản</label>
+        <label for="body" class="sr-only" data-i18n="editor.bodyLabel">Nội dung kịch bản</label>
         <textarea id="body" class="body-input" rows="14" maxlength="50000"
-          placeholder="Gõ hoặc dán kịch bản ở đây. Mỗi đoạn xuống dòng là một nhịp nghỉ khi đọc."></textarea>
+          placeholder="Gõ hoặc dán kịch bản ở đây. Mỗi đoạn xuống dòng là một nhịp nghỉ khi đọc." data-i18n-attr="placeholder:editor.bodyPlaceholder"></textarea>
       </div>
 
       <div id="pane-cards" hidden>
-        <p class="muted small">Mỗi thẻ là một ý ngắn để liếc khi nói. Nhấn Enter để sang thẻ mới; dán nhiều dòng sẽ thành nhiều thẻ.</p>
+        <p class="muted small" data-i18n="editor.cardsHint">Mỗi thẻ là một ý ngắn để liếc khi nói. Nhấn Enter để sang thẻ mới; dán nhiều dòng sẽ thành nhiều thẻ.</p>
         <ol id="cards" class="cards"></ol>
         <div class="cards-actions">
-          <button id="add-card" type="button" class="btn btn-quiet">+ Thêm thẻ</button>
-          <button id="split-cards" type="button" class="btn btn-tonal" hidden>Tách từ văn bản</button>
+          <button id="add-card" type="button" class="btn btn-quiet" data-i18n="editor.addCard">+ Thêm thẻ</button>
+          <button id="split-cards" type="button" class="btn btn-tonal" hidden data-i18n="editor.splitCards">Tách từ văn bản</button>
         </div>
       </div>
 
@@ -302,51 +321,51 @@
 
     <aside class="editor-side">
       <div class="card stats">
-        <div><div id="stat-words" class="stat-num">0</div><div class="stat-label">từ</div></div>
+        <div><div id="stat-words" class="stat-num">0</div><div class="stat-label" data-i18n="stats.words">từ</div></div>
         <div><div id="stat-time" class="stat-num">0:00</div><div id="stat-time-label" class="stat-label">phút đọc ở 140 từ/phút</div></div>
       </div>
 
       <label id="drop" class="drop" for="file">
         <span class="drop-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg></span>
-        <span class="drop-title">Kéo tệp Word, TXT vào đây</span>
-        <span class="drop-sub">hoặc <span class="link">chọn tệp từ máy</span> (.txt, .md, .docx)</span>
+        <span class="drop-title" data-i18n="drop.title">Kéo tệp Word, TXT vào đây</span>
+        <span class="drop-sub" data-i18n-html="drop.sub">hoặc <span class="link">chọn tệp từ máy</span> (.txt, .md, .docx)</span>
         <input id="file" type="file" accept=".txt,.md,.docx,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only">
       </label>
 
       <section id="linked-card" class="glass-card" aria-labelledby="linked-title" hidden>
         <h2 id="linked-title" class="glass-title">
           <span class="glass-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></span>
-          Link riêng của kịch bản
+          <span data-i18n="linked.title">Link riêng của kịch bản</span>
         </h2>
         <div class="link-box">
           <code id="linked-url" class="link-text"></code>
           <button id="linked-copy" type="button" class="copy-btn" aria-live="polite">
             <svg class="i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             <svg class="i-done" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            <span class="copy-label">Sao chép</span>
+            <span class="copy-label" data-i18n="copy">Sao chép</span>
           </button>
         </div>
         <ul class="glass-list">
-          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span><span>Nhấn <kbd>Ctrl</kbd> + <kbd>D</kbd> để lưu, quay lại sửa lúc nào cũng được.</span></li>
-          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span>Tự đồng bộ khi app trên điện thoại đang mở.</span></li>
-          <li class="warn"><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span>Ai có link đều sửa được. Lỡ chia sẻ? Vào app bấm <b>Thay link mới</b>.</span></li>
+          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span><span data-i18n-html="linked.bookmark">Nhấn <kbd>Ctrl</kbd> + <kbd>D</kbd> để lưu, quay lại sửa lúc nào cũng được.</span></li>
+          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></span><span data-i18n="linked.sync">Tự đồng bộ khi app trên điện thoại đang mở.</span></li>
+          <li class="warn"><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span data-i18n-html="linked.warn">Ai có link đều sửa được. Lỡ chia sẻ? Vào app bấm <b>Thay link mới</b>.</span></li>
         </ul>
       </section>
 
       <section class="glass-card" aria-labelledby="tip-title">
         <h2 id="tip-title" class="glass-title">
           <span class="glass-badge" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span>
-          Mẹo
+          <span data-i18n="tip.title">Mẹo</span>
         </h2>
         <ul class="glass-list">
-          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></svg></span><span>Mỗi lần xuống dòng là một nhịp nghỉ khi đọc.</span></li>
-          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/></svg></span><span>Dán từ Word, ChatGPT vẫn giữ xuống dòng.</span></li>
-          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5v16h3M16 4h3v16h-3"/></svg></span><span>Chỗ cần điền để trong ngoặc vuông: <span class="fill-in">[GIÁ]</span></span></li>
+          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></svg></span><span data-i18n="tip.1">Mỗi lần xuống dòng là một nhịp nghỉ khi đọc.</span></li>
+          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5"/></svg></span><span data-i18n="tip.2">Dán từ Word, ChatGPT vẫn giữ xuống dòng.</span></li>
+          <li><span class="li-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5v16h3M16 4h3v16h-3"/></svg></span><span data-i18n-html="tip.3">Chỗ cần điền để trong ngoặc vuông: <span class="fill-in">[GIÁ]</span></span></li>
         </ul>
       </section>
 
-      <button id="done" type="button" class="btn btn-primary btn-block btn-lg">Xong, dùng trên điện thoại</button>
-      <div id="done-hint" class="muted small center">hoặc nhấn <kbd>Ctrl</kbd> + <kbd>Enter</kbd></div>
+      <button id="done" type="button" class="btn btn-primary btn-block btn-lg" data-i18n="done.button">Xong, dùng trên điện thoại</button>
+      <div id="done-hint" class="muted small center" data-i18n-html="done.hint">hoặc nhấn <kbd>Ctrl</kbd> + <kbd>Enter</kbd></div>
     </aside>
   </main>
 
@@ -369,7 +388,7 @@
       <div class="conn-title"></div>
       <div class="conn-text"></div>
     </div>
-    <button type="button" class="conn-close" aria-label="Đóng thông báo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="conn-close" aria-label="Đóng thông báo" data-i18n-attr="aria-label:conn.close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </body>
 </html>

@@ -77,8 +77,12 @@ data class LinkKeys(val hostKey: String, val key: String) {
     /** Lưu trong cột scripts.webSessionId. */
     fun encode() = "$PREFIX$linkId|$hostKey|$key"
 
-    /** Link riêng gửi cho trình duyệt. */
-    fun url(host: String) = "https://$host/p/$linkId#k=$key"
+    /**
+     * Link riêng gửi cho trình duyệt. [lang] = mã ngôn ngữ trang web (vi, en, zh-TW…) để trang mở đúng ngôn ngữ
+     * của app; nằm sau dấu # nên không gửi lên server, trang web cũ bỏ qua tham số này.
+     */
+    fun url(host: String, lang: String? = null) =
+        "https://$host/p/$linkId#k=$key" + (lang?.takeIf { it.isNotBlank() }?.let { "&lang=$it" } ?: "")
 
     companion object {
         private const val PREFIX = "v2|"

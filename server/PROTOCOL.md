@@ -65,7 +65,7 @@ JSON bên trong:
 
 | Tin | Hướng | Nội dung |
 | --- | --- | --- |
-| `{type:"hello", client}` | Trình duyệt → điện thoại | Gửi mỗi khi thấy điện thoại online. Ví dụ `client: "Chrome trên Windows"` |
+| `{type:"hello", browser, os, client}` | Trình duyệt → điện thoại | Gửi mỗi khi thấy điện thoại online. `browser`, `os` là tên riêng không dịch (ví dụ `"Chrome"`, `"Windows"`; rỗng = không nhận ra); app ghép thành câu theo ngôn ngữ của máy. `client` (ví dụ `"Chrome · Windows"`) chỉ để app bản cũ hiện được, không chứa chữ của ngôn ngữ nào |
 | `{type:"state", title, body, cards, mode, rev, linked}` | Điện thoại → trình duyệt | Toàn bộ kịch bản; trả lời mỗi `hello` và gửi sau mỗi lần sửa trên máy. `rev` = mốc sửa trên điện thoại; `linked` = link riêng của kịch bản đã lưu (false = phiên ghép tạm) |
 | `{type:"edit", title, body, cards, mode, baseRev}` | Trình duyệt → điện thoại | Bản sửa (gộp gõ trong 1 giây). Hai bên cùng sửa: bản đến sau thắng; `baseRev` để dành cho việc báo xung đột sau này |
 | `{type:"saved", rev}` | Điện thoại → trình duyệt | Đã lưu vào Room, để trang hiện "Đã sang điện thoại ✓" |

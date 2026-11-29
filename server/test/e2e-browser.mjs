@@ -23,7 +23,7 @@ await relay.listen(PORT, '127.0.0.1');
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'tele-e2e-'));
 const chrome = spawn(process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', [
-  '--headless=new', '--remote-debugging-port=9333', `--user-data-dir=${profile}`, '--no-first-run', '--disable-gpu',
+  '--headless=new', '--remote-debugging-port=9333', `--user-data-dir=${profile}`, '--no-first-run', '--disable-gpu', '--lang=vi', '--accept-lang=vi',
   `http://127.0.0.1:${PORT}/`,
 ], { stdio: 'ignore' });
 
@@ -91,7 +91,7 @@ try {
   let phone = phoneConnect(); await phone.open;
   phone.send({ t: 'host', room: scanned.room, key: scanned.h });
   const hello = await nextWire(phone, scanned.room, scanned.k, 'hello');
-  check(/trên|Chrome/.test(hello.w.client), `trình duyệt chào: "${hello.w.client}"`);
+  check(hello.w.browser === 'Chrome' && hello.w.os === 'Windows' && !/trên/.test(hello.w.client), `trình duyệt chào: browser="${hello.w.browser}" os="${hello.w.os}" client="${hello.w.client}"`);
   await sendWire(phone, scanned.room, scanned.k, { type: 'state', title: '', body: '', cards: [], mode: 'TEXT', rev: 0, linked: false }, hello.from);
   await waitFor(`!document.getElementById('view-editor').hidden`, 'trình soạn hiện ra');
   check(true, 'trình soạn hiện ra sau khi điện thoại trả state');
@@ -159,6 +159,25 @@ try {
   await call('Page.navigate', { url: qrUrl.replace('https://teleppapp.com', `http://127.0.0.1:${PORT}`) });
   check(await waitFor(`document.getElementById('msg-title').textContent.includes('dành cho app')`, 'mã cho app'), 'mở link mã QR bằng trình duyệt báo "Mã này dành cho app"');
   phone.ws.close();
+
+  log('H. Đa ngôn ngữ (22 ngôn ngữ giống app)');
+  const base = `http://127.0.0.1:${PORT}`;
+  await call('Page.navigate', { url: `${base}/?lang=en` });
+  check(await waitFor(`document.documentElement.lang === 'en' && document.getElementById('qr-title').textContent === 'Scan with the app' && document.getElementById('qr-expiry').textContent.startsWith('Code valid')`, 'tiếng Anh'),
+    '?lang=en: trang chờ hiện tiếng Anh (cả chữ tĩnh lẫn đồng hồ mã QR)');
+  check(await evalJs(`document.querySelector('.qr-path b').textContent === 'New script'`), 'tên nút trong app lấy đúng từ strings.xml của app (New script)');
+  await call('Page.navigate', { url: `${base}/?lang=ar` });
+  check(await waitFor(`document.documentElement.dir === 'rtl' && document.documentElement.lang === 'ar'`, 'tiếng Ả Rập'), '?lang=ar: trang chuyển sang chiều phải sang trái');
+  await call('Page.navigate', { url: `${base}/p/${perm}#k=${permK}&lang=zh-TW` });
+  check(await waitFor(`document.documentElement.lang === 'zh-TW' && document.getElementById('msg-title').textContent === '這個連結已無法使用'`, 'link từ app có lang'),
+    'link từ app kèm &lang=zh-TW: báo lỗi bằng tiếng Trung phồn thể');
+  // Đổi ngôn ngữ bằng ô chọn: chữ đổi ngay, không tải lại trang.
+  await call('Page.navigate', { url: `${base}/?lang=vi` });
+  await waitFor(`document.getElementById('lang-select').options.length === 22 && document.getElementById('qr-title').textContent === 'Quét mã bằng app'`, 'tiếng Việt');
+  await evalJs(`window.__noReload = 1; const s = document.getElementById('lang-select'); s.value = 'ja'; s.dispatchEvent(new Event('change'))`);
+  check(await waitFor(`document.getElementById('qr-title').textContent === 'アプリで読み取る' && window.__noReload === 1`, 'đổi sang tiếng Nhật'),
+    'chọn 日本語 trong ô ngôn ngữ: chữ đổi ngay, không tải lại trang');
+  check(await evalJs(`localStorage.getItem('tele.lang') === 'ja'`), 'lựa chọn ngôn ngữ được nhớ cho lần sau');
 } catch (e) {
   console.log('LỖI', e);
   failures++;

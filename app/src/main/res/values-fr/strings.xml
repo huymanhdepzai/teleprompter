@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Fenêtre flottante</string>
     <string name="overlay_channel_desc">Commandes de la fenêtre du prompteur en cours</string>
     <string name="action_cancel">Annuler</string>
@@ -208,7 +208,7 @@
     <string name="onb_consent">En continuant, vous acceptez les %1$s et la %2$s.</string>
     <string name="onb_terms">Conditions d\'utilisation</string>
     <string name="onb_privacy">Politique de confidentialité</string>
-    <string name="onb_hero_desc">Téléphone en live avec la fenêtre de texte Floating Teleprompter à l\'écran</string>
+    <string name="onb_hero_desc">Téléphone en live avec la fenêtre de texte Floating Teleprompter On Screen à l\'écran</string>
     <string name="survey_prev">Question précédente</string>
     <string name="survey_skip">Passer</string>
     <string name="survey_q_purpose">Pour quoi utiliserez-vous l\'appli ?</string>
@@ -257,12 +257,7 @@
     <string name="ai_demo_footer">Firebase n\'est pas configuré : simulation d\'IA hors ligne utilisée.</string>
     <string name="ai_no_invent_footer">L\'IA n\'ajoute jamais de prix ni de chiffres que vous n\'avez pas saisis.</string>
     <string name="ai_generate">Écrire le script</string>
-    <string name="ai_kind_label">Que filmez-vous ?</string>
-    <string name="ai_kind_live">Live</string>
-    <string name="ai_kind_live_sub">Découpé en cartes d\'idées clés</string>
-    <string name="ai_kind_short">Vidéo courte</string>
-    <string name="ai_kind_short_sub">Texte défilant en continu</string>
-    <string name="ai_idea_label">Décrivez votre produit en quelques points</string>
+    <string name="ai_idea_label">Décrivez votre contenu en quelques points</string>
     <string name="ai_idea_hint" formatted="false">Contenu, prix, offre, durée, style… Exemple : crème solaire 50 ml, prix [PRIX], -30 % ce soir pour les 50 premières commandes.</string>
     <string name="ai_idea_desc">Idée de script</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -426,9 +421,9 @@
     <string name="settings_brand_guide">Guides par marque de téléphone</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Partager l\'appli</string>
-    <string name="settings_share_text">Floating Teleprompter : lisez votre script directement sur l\'écran de votre live : %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen : lisez votre script directement sur l\'écran de votre live : %1$s</string>
     <string name="settings_feedback">Avis et assistance</string>
-    <string name="settings_feedback_subject">Avis sur Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">Avis sur Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">Version %1$s</string>
     <string name="perm_later">Plus tard</string>
     <string name="perm_title">Une étape pour afficher le texte par-dessus les autres applis</string>
@@ -440,10 +435,10 @@
     <string name="perm_brand_question">Vous utilisez Xiaomi, Oppo ou Vivo ? %1$s</string>
     <string name="perm_brand_link">Voir le guide pour votre téléphone</string>
     <string name="perm_illustration_path">Paramètres › Superposer aux autres applis</string>
-    <string name="guide_xiaomi">Paramètres › Applications › Floating Teleprompter › Autres autorisations : activez « Afficher les fenêtres pop-up lors de l\'exécution en arrière-plan » et « Superposer aux autres applis ». Activez le Démarrage automatique. Dans les applis récentes, maintenez l\'appli et appuyez sur le cadenas.</string>
-    <string name="guide_oppo">Paramètres › Applications › Floating Teleprompter : activez « Superposer aux autres applis » et « Autoriser le lancement automatique ». Dans Batterie, choisissez « Autoriser l\'activité en arrière-plan ». Verrouillez l\'appli dans les applis récentes.</string>
-    <string name="guide_vivo">i Manager › Gestionnaire d\'applis › Floating Teleprompter : activez « Fenêtre flottante » et « Démarrage automatique ». Batterie › Forte consommation en arrière-plan : autoriser.</string>
-    <string name="guide_samsung">Paramètres › Applications › Floating Teleprompter › Batterie : choisissez « Non restreinte ». Maintenance de l\'appareil › Batterie › Limites d\'utilisation en arrière-plan : retirez l\'appli des « Applications en veille ».</string>
+    <string name="guide_xiaomi">Paramètres › Applications › Floating Teleprompter On Screen › Autres autorisations : activez « Afficher les fenêtres pop-up lors de l\'exécution en arrière-plan » et « Superposer aux autres applis ». Activez le Démarrage automatique. Dans les applis récentes, maintenez l\'appli et appuyez sur le cadenas.</string>
+    <string name="guide_oppo">Paramètres › Applications › Floating Teleprompter On Screen : activez « Superposer aux autres applis » et « Autoriser le lancement automatique ». Dans Batterie, choisissez « Autoriser l\'activité en arrière-plan ». Verrouillez l\'appli dans les applis récentes.</string>
+    <string name="guide_vivo">i Manager › Gestionnaire d\'applis › Floating Teleprompter On Screen : activez « Fenêtre flottante » et « Démarrage automatique ». Batterie › Forte consommation en arrière-plan : autoriser.</string>
+    <string name="guide_samsung">Paramètres › Applications › Floating Teleprompter On Screen › Batterie : choisissez « Non restreinte ». Maintenance de l\'appareil › Batterie › Limites d\'utilisation en arrière-plan : retirez l\'appli des « Applications en veille ».</string>
     <string name="action_copy">Copier</string>
     <string name="action_share">Partager</string>
     <string name="web_error_sign_in">Connexion anonyme impossible.</string>
@@ -485,6 +480,9 @@
     <string name="web_step3">Tapez ou collez, le texte apparaît ici</string>
     <string name="web_connected">Connecté</string>
     <string name="web_connected_to">Connecté · %1$s</string>
+    <string name="web_browser_on_os">%1$s sur %2$s</string>
+    <string name="web_browser_generic">Navigateur</string>
+    <string name="web_lang" translatable="false">fr</string>
     <string name="web_start_typing">Commencez à taper sur votre ordinateur ; le texte apparaîtra ici en 1 seconde environ.</string>
     <string name="web_status_done">OK touché sur l\'ordinateur</string>
     <string name="web_status_receiving">réception</string>

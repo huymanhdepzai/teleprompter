@@ -126,7 +126,7 @@ class WebPairViewModel @Inject constructor(
         if (_state.value.link != null) return
         val keys = LinkKeys.generate()
         start(keys, PairPhase.WAITING_LINK)
-        _state.update { it.copy(link = keys.url(host)) }
+        _state.update { it.copy(link = sync.urlFor(keys)) }
     }
 
     private fun start(keys: LinkKeys, phase: PairPhase) {
@@ -165,7 +165,7 @@ class WebPairViewModel @Inject constructor(
         when (msg.type) {
             WireMsg.HELLO -> {
                 joinTimeout?.cancel()
-                val s = (_state.value.session ?: WebSession()).copy(clientInfo = msg.client.orEmpty().take(80))
+                val s = (_state.value.session ?: WebSession()).copy(clientInfo = msg.browserKey())
                 _state.update { it.copy(phase = PairPhase.PAIRED, session = s, reconnecting = false) }
                 // Trình duyệt mới vào (hoặc tải lại trang) nhận lại nội dung đã gửi.
                 relay.send(keys.linkId, WireMsg.seal(keys, WireMsg.state(s.title, s.body, s.cards, s.mode, rev, linked = false)), to = from)

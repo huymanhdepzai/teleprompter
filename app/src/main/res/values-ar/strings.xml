@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">النافذة العائمة</string>
     <string name="overlay_channel_desc">عناصر التحكم في نافذة الملقّن العاملة</string>
     <string name="action_cancel">إلغاء</string>
@@ -223,7 +223,7 @@
     <string name="onb_consent">بالمتابعة، أنت توافق على %1$s و%2$s.</string>
     <string name="onb_terms">الشروط</string>
     <string name="onb_privacy">سياسة الخصوصية</string>
-    <string name="onb_hero_desc">هاتف يبث مباشرة وعلى شاشته نافذة نص Floating Teleprompter</string>
+    <string name="onb_hero_desc">هاتف يبث مباشرة وعلى شاشته نافذة نص Floating Teleprompter On Screen</string>
     <string name="survey_prev">السؤال السابق</string>
     <string name="survey_skip">تخطٍّ</string>
     <string name="survey_q_purpose">لماذا ستستخدم التطبيق؟</string>
@@ -272,12 +272,7 @@
     <string name="ai_demo_footer">‏Firebase غير مُعدّ: يتم استخدام محاكاة الذكاء الاصطناعي دون اتصال.</string>
     <string name="ai_no_invent_footer">لا يضيف الذكاء الاصطناعي أبدًا أسعارًا أو أرقامًا لم تكتبها.</string>
     <string name="ai_generate">اكتب النص</string>
-    <string name="ai_kind_label">ماذا ستصوّر؟</string>
-    <string name="ai_kind_live">بث مباشر</string>
-    <string name="ai_kind_live_sub">مقسّم إلى بطاقات أفكار رئيسية</string>
-    <string name="ai_kind_short">فيديو قصير</string>
-    <string name="ai_kind_short_sub">نص متحرك متواصل</string>
-    <string name="ai_idea_label">صف منتجك في بضع نقاط</string>
+    <string name="ai_idea_label">صف المحتوى في بضع نقاط</string>
     <string name="ai_idea_hint" formatted="false">المحتوى، السعر، العرض، المدة، الأسلوب… مثال: واقي شمس 50 مل، السعر [السعر]، خصم 30% الليلة لأول 50 طلبًا.</string>
     <string name="ai_idea_desc">فكرة النص</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -453,9 +448,9 @@
     <string name="settings_brand_guide">أدلة حسب نوع الهاتف</string>
     <string name="settings_brand_guide_sub">Xiaomi، Oppo، Vivo، Samsung</string>
     <string name="settings_share">مشاركة التطبيق</string>
-    <string name="settings_share_text">Floating Teleprompter: اقرأ نصك مباشرة على شاشة البث: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen: اقرأ نصك مباشرة على شاشة البث: %1$s</string>
     <string name="settings_feedback">الملاحظات والدعم</string>
-    <string name="settings_feedback_subject">ملاحظات حول Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">ملاحظات حول Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">الإصدار %1$s</string>
     <string name="perm_later">لاحقًا</string>
     <string name="perm_title">خطوة واحدة ليطفو النص فوق التطبيقات الأخرى</string>
@@ -467,10 +462,10 @@
     <string name="perm_brand_question">تستخدم Xiaomi أو Oppo أو Vivo؟ %1$s</string>
     <string name="perm_brand_link">اطّلع على الدليل الخاص بهاتفك</string>
     <string name="perm_illustration_path">الإعدادات › الظهور فوق التطبيقات الأخرى</string>
-    <string name="guide_xiaomi">الإعدادات › التطبيقات › Floating Teleprompter › أذونات أخرى: فعّل «عرض النوافذ المنبثقة أثناء التشغيل في الخلفية» و«الظهور فوق التطبيقات الأخرى». فعّل التشغيل التلقائي. في التطبيقات الأخيرة، اضغط مطولًا على التطبيق ثم على رمز القفل.</string>
-    <string name="guide_oppo">الإعدادات › التطبيقات › Floating Teleprompter: فعّل «الظهور فوق التطبيقات الأخرى» و«السماح بالتشغيل التلقائي». في البطارية، اختر «السماح بالنشاط في الخلفية». اقفل التطبيق في التطبيقات الأخيرة.</string>
-    <string name="guide_vivo">i Manager › مدير التطبيقات › Floating Teleprompter: فعّل «النافذة العائمة» و«التشغيل التلقائي». البطارية › استهلاك عالٍ للطاقة في الخلفية: اسمح.</string>
-    <string name="guide_samsung">الإعدادات › التطبيقات › Floating Teleprompter › البطارية: اختر «غير مقيّد». العناية بالجهاز › البطارية › حدود الاستخدام في الخلفية: أزل التطبيق من «التطبيقات الخاملة».</string>
+    <string name="guide_xiaomi">الإعدادات › التطبيقات › Floating Teleprompter On Screen › أذونات أخرى: فعّل «عرض النوافذ المنبثقة أثناء التشغيل في الخلفية» و«الظهور فوق التطبيقات الأخرى». فعّل التشغيل التلقائي. في التطبيقات الأخيرة، اضغط مطولًا على التطبيق ثم على رمز القفل.</string>
+    <string name="guide_oppo">الإعدادات › التطبيقات › Floating Teleprompter On Screen: فعّل «الظهور فوق التطبيقات الأخرى» و«السماح بالتشغيل التلقائي». في البطارية، اختر «السماح بالنشاط في الخلفية». اقفل التطبيق في التطبيقات الأخيرة.</string>
+    <string name="guide_vivo">i Manager › مدير التطبيقات › Floating Teleprompter On Screen: فعّل «النافذة العائمة» و«التشغيل التلقائي». البطارية › استهلاك عالٍ للطاقة في الخلفية: اسمح.</string>
+    <string name="guide_samsung">الإعدادات › التطبيقات › Floating Teleprompter On Screen › البطارية: اختر «غير مقيّد». العناية بالجهاز › البطارية › حدود الاستخدام في الخلفية: أزل التطبيق من «التطبيقات الخاملة».</string>
     <string name="action_copy">نسخ</string>
     <string name="action_share">مشاركة</string>
     <string name="web_error_sign_in">تعذّر تسجيل الدخول بشكل مجهول.</string>
@@ -518,6 +513,9 @@
     <string name="web_step3">اكتب أو الصق، وسيظهر النص هنا</string>
     <string name="web_connected">متصل</string>
     <string name="web_connected_to">متصل · %1$s</string>
+    <string name="web_browser_on_os">%1$s على %2$s</string>
+    <string name="web_browser_generic">متصفح</string>
+    <string name="web_lang" translatable="false">ar</string>
     <string name="web_start_typing">ابدأ الكتابة على الكمبيوتر، وسيظهر النص هنا خلال ثانية تقريبًا.</string>
     <string name="web_status_done">تم الضغط على «تم» في الكمبيوتر</string>
     <string name="web_status_receiving">جارٍ الاستلام</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Okno pływające</string>
     <string name="overlay_channel_desc">Sterowanie działającym oknem promptera</string>
     <string name="action_cancel">Anuluj</string>
@@ -213,7 +213,7 @@
     <string name="onb_consent">Kontynuując, akceptujesz dokumenty: %1$s i %2$s.</string>
     <string name="onb_terms">Warunki korzystania</string>
     <string name="onb_privacy">Polityka prywatności</string>
-    <string name="onb_hero_desc">Telefon podczas transmisji na żywo z oknem tekstu Floating Teleprompter na ekranie</string>
+    <string name="onb_hero_desc">Telefon podczas transmisji na żywo z oknem tekstu Floating Teleprompter On Screen na ekranie</string>
     <string name="survey_prev">Poprzednie pytanie</string>
     <string name="survey_skip">Pomiń</string>
     <string name="survey_q_purpose">Do czego będziesz używać aplikacji?</string>
@@ -262,12 +262,7 @@
     <string name="ai_demo_footer">Firebase nie jest skonfigurowany: używana jest symulacja AI offline.</string>
     <string name="ai_no_invent_footer">AI nigdy nie dodaje cen ani liczb, których nie wpisano.</string>
     <string name="ai_generate">Napisz skrypt</string>
-    <string name="ai_kind_label">Co nagrywasz?</string>
-    <string name="ai_kind_live">Transmisja na żywo</string>
-    <string name="ai_kind_live_sub">Podział na karty z punktami</string>
-    <string name="ai_kind_short">Krótki film</string>
-    <string name="ai_kind_short_sub">Ciągły przewijany tekst</string>
-    <string name="ai_idea_label">Opisz produkt w kilku punktach</string>
+    <string name="ai_idea_label">Opisz treść w kilku punktach</string>
     <string name="ai_idea_hint" formatted="false">Treść, cena, promocja, długość, styl… Przykład: krem z filtrem 50 ml, cena [CENA], dziś wieczorem 30% taniej dla pierwszych 50 zamówień.</string>
     <string name="ai_idea_desc">Pomysł na skrypt</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -435,9 +430,9 @@
     <string name="settings_brand_guide">Instrukcje według marki telefonu</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Udostępnij aplikację</string>
-    <string name="settings_share_text">Floating Teleprompter — czytaj skrypt prosto na ekranie transmisji: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen — czytaj skrypt prosto na ekranie transmisji: %1$s</string>
     <string name="settings_feedback">Opinie i pomoc</string>
-    <string name="settings_feedback_subject">Opinia o Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">Opinia o Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">Wersja %1$s</string>
     <string name="perm_later">Później</string>
     <string name="perm_title">Jeden krok, by tekst unosił się nad innymi aplikacjami</string>
@@ -449,10 +444,10 @@
     <string name="perm_brand_question">Masz Xiaomi, Oppo albo Vivo? %1$s</string>
     <string name="perm_brand_link">Zobacz instrukcję dla swojego telefonu</string>
     <string name="perm_illustration_path">Ustawienia › Wyświetlanie nad innymi aplikacjami</string>
-    <string name="guide_xiaomi">Ustawienia › Aplikacje › Floating Teleprompter › Inne uprawnienia: włącz „Wyświetlaj wyskakujące okna podczas działania w tle” i „Wyświetlanie nad innymi aplikacjami”. Włącz Autostart. W ostatnich aplikacjach przytrzymaj aplikację i dotknij kłódki.</string>
-    <string name="guide_oppo">Ustawienia › Aplikacje › Floating Teleprompter: włącz „Wyświetlanie nad innymi aplikacjami” i „Zezwalaj na autostart”. W sekcji Bateria wybierz „Zezwalaj na aktywność w tle”. Zablokuj aplikację w ostatnich aplikacjach.</string>
-    <string name="guide_vivo">i Manager › Menedżer aplikacji › Floating Teleprompter: włącz „Okno pływające” i „Autostart”. Bateria › Wysokie zużycie energii w tle: zezwól.</string>
-    <string name="guide_samsung">Ustawienia › Aplikacje › Floating Teleprompter › Bateria: wybierz „Bez ograniczeń”. Obsługa urządzenia › Bateria › Limity użycia w tle: usuń aplikację z „Uśpionych aplikacji”.</string>
+    <string name="guide_xiaomi">Ustawienia › Aplikacje › Floating Teleprompter On Screen › Inne uprawnienia: włącz „Wyświetlaj wyskakujące okna podczas działania w tle” i „Wyświetlanie nad innymi aplikacjami”. Włącz Autostart. W ostatnich aplikacjach przytrzymaj aplikację i dotknij kłódki.</string>
+    <string name="guide_oppo">Ustawienia › Aplikacje › Floating Teleprompter On Screen: włącz „Wyświetlanie nad innymi aplikacjami” i „Zezwalaj na autostart”. W sekcji Bateria wybierz „Zezwalaj na aktywność w tle”. Zablokuj aplikację w ostatnich aplikacjach.</string>
+    <string name="guide_vivo">i Manager › Menedżer aplikacji › Floating Teleprompter On Screen: włącz „Okno pływające” i „Autostart”. Bateria › Wysokie zużycie energii w tle: zezwól.</string>
+    <string name="guide_samsung">Ustawienia › Aplikacje › Floating Teleprompter On Screen › Bateria: wybierz „Bez ograniczeń”. Obsługa urządzenia › Bateria › Limity użycia w tle: usuń aplikację z „Uśpionych aplikacji”.</string>
     <string name="action_copy">Kopiuj</string>
     <string name="action_share">Udostępnij</string>
     <string name="web_error_sign_in">Nie udało się zalogować anonimowo.</string>
@@ -496,6 +491,9 @@
     <string name="web_step3">Pisz lub wklejaj, tekst pojawi się tutaj</string>
     <string name="web_connected">Połączono</string>
     <string name="web_connected_to">Połączono · %1$s</string>
+    <string name="web_browser_on_os">%1$s w systemie %2$s</string>
+    <string name="web_browser_generic">Przeglądarka</string>
+    <string name="web_lang" translatable="false">pl</string>
     <string name="web_start_typing">Zacznij pisać na komputerze; tekst pojawi się tutaj po około 1 sekundzie.</string>
     <string name="web_status_done">na komputerze dotknięto Gotowe</string>
     <string name="web_status_receiving">odbieranie</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">フローティングウィンドウ</string>
     <string name="overlay_channel_desc">実行中のプロンプターウィンドウの操作</string>
     <string name="action_cancel">キャンセル</string>
@@ -198,7 +198,7 @@
     <string name="onb_consent">続行すると、%1$sと%2$sに同意したことになります。</string>
     <string name="onb_terms">利用規約</string>
     <string name="onb_privacy">プライバシーポリシー</string>
-    <string name="onb_hero_desc">Floating Teleprompter の文字ウィンドウを表示しながらライブ配信中のスマホ</string>
+    <string name="onb_hero_desc">Floating Teleprompter On Screen の文字ウィンドウを表示しながらライブ配信中のスマホ</string>
     <string name="survey_prev">前の質問</string>
     <string name="survey_skip">スキップ</string>
     <string name="survey_q_purpose">アプリを何に使いますか？</string>
@@ -247,12 +247,7 @@
     <string name="ai_demo_footer">Firebase が未設定のため、オフラインの AI シミュレーションを使用中です。</string>
     <string name="ai_no_invent_footer">AI は入力していない価格や数字を勝手に追加しません。</string>
     <string name="ai_generate">台本を書く</string>
-    <string name="ai_kind_label">何を撮影しますか？</string>
-    <string name="ai_kind_live">ライブ配信</string>
-    <string name="ai_kind_live_sub">要点カードに分ける</string>
-    <string name="ai_kind_short">ショート動画</string>
-    <string name="ai_kind_short_sub">途切れずに流れるテキスト</string>
-    <string name="ai_idea_label">商品についていくつか教えてください</string>
+    <string name="ai_idea_label">内容についていくつか教えてください</string>
     <string name="ai_idea_hint" formatted="false">内容、価格、特典、長さ、雰囲気… 例：日焼け止め 50 ml、価格 [価格]、今夜先着 50 件 30% オフ。</string>
     <string name="ai_idea_desc">台本のアイデア</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -408,9 +403,9 @@
     <string name="settings_brand_guide">メーカー別ガイド</string>
     <string name="settings_brand_guide_sub">Xiaomi、Oppo、Vivo、Samsung</string>
     <string name="settings_share">アプリを共有</string>
-    <string name="settings_share_text">Floating Teleprompter – 配信画面の上でそのまま台本を読めます：%1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – 配信画面の上でそのまま台本を読めます：%1$s</string>
     <string name="settings_feedback">ご意見とサポート</string>
-    <string name="settings_feedback_subject">Floating Teleprompter へのご意見 %1$s</string>
+    <string name="settings_feedback_subject">Floating Teleprompter On Screen へのご意見 %1$s</string>
     <string name="settings_version">バージョン %1$s</string>
     <string name="perm_later">あとで</string>
     <string name="perm_title">他のアプリの上に文字を表示するための 1 ステップ</string>
@@ -422,10 +417,10 @@
     <string name="perm_brand_question">Xiaomi、Oppo、Vivo をお使いですか？%1$s</string>
     <string name="perm_brand_link">機種別のガイドを見る</string>
     <string name="perm_illustration_path">設定 › 他のアプリの上に重ねて表示</string>
-    <string name="guide_xiaomi">設定 › アプリ › Floating Teleprompter › その他の権限：「バックグラウンドで実行中にポップアップウィンドウを表示」と「他のアプリの上に重ねて表示」をオンにします。自動起動をオンにします。最近のアプリでアプリを長押しして鍵アイコンをタップします。</string>
-    <string name="guide_oppo">設定 › アプリ › Floating Teleprompter：「他のアプリの上に重ねて表示」と「自動起動を許可」をオンにします。バッテリーで「バックグラウンドでの動作を許可」を選びます。最近のアプリでアプリをロックします。</string>
-    <string name="guide_vivo">i Manager › アプリ管理 › Floating Teleprompter：「フローティングウィンドウ」と「自動起動」をオンにします。バッテリー › バックグラウンドでの高い電力消費：許可します。</string>
-    <string name="guide_samsung">設定 › アプリ › Floating Teleprompter › バッテリー：「制限なし」を選びます。デバイスケア › バッテリー › バックグラウンドでの使用制限：アプリを「スリープ中のアプリ」から外します。</string>
+    <string name="guide_xiaomi">設定 › アプリ › Floating Teleprompter On Screen › その他の権限：「バックグラウンドで実行中にポップアップウィンドウを表示」と「他のアプリの上に重ねて表示」をオンにします。自動起動をオンにします。最近のアプリでアプリを長押しして鍵アイコンをタップします。</string>
+    <string name="guide_oppo">設定 › アプリ › Floating Teleprompter On Screen：「他のアプリの上に重ねて表示」と「自動起動を許可」をオンにします。バッテリーで「バックグラウンドでの動作を許可」を選びます。最近のアプリでアプリをロックします。</string>
+    <string name="guide_vivo">i Manager › アプリ管理 › Floating Teleprompter On Screen：「フローティングウィンドウ」と「自動起動」をオンにします。バッテリー › バックグラウンドでの高い電力消費：許可します。</string>
+    <string name="guide_samsung">設定 › アプリ › Floating Teleprompter On Screen › バッテリー：「制限なし」を選びます。デバイスケア › バッテリー › バックグラウンドでの使用制限：アプリを「スリープ中のアプリ」から外します。</string>
     <string name="action_copy">コピー</string>
     <string name="action_share">共有</string>
     <string name="web_error_sign_in">匿名でログインできませんでした。</string>
@@ -463,6 +458,9 @@
     <string name="web_step3">入力または貼り付けると、ここに表示されます</string>
     <string name="web_connected">接続しました</string>
     <string name="web_connected_to">接続しました · %1$s</string>
+    <string name="web_browser_on_os">%2$s の %1$s</string>
+    <string name="web_browser_generic">ブラウザ</string>
+    <string name="web_lang" translatable="false">ja</string>
     <string name="web_start_typing">パソコンで入力を始めると、約 1 秒でここに表示されます。</string>
     <string name="web_status_done">パソコンで完了が押されました</string>
     <string name="web_status_receiving">受信中</string>

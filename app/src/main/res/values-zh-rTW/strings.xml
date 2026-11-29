@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">浮動視窗</string>
     <string name="overlay_channel_desc">執行中提詞視窗的控制項</string>
     <string name="action_cancel">取消</string>
@@ -198,7 +198,7 @@
     <string name="onb_consent">繼續即表示你同意%1$s和%2$s。</string>
     <string name="onb_terms">服務條款</string>
     <string name="onb_privacy">隱私權政策</string>
-    <string name="onb_hero_desc">正在直播的手機，畫面上顯示 Floating Teleprompter 文字視窗</string>
+    <string name="onb_hero_desc">正在直播的手機，畫面上顯示 Floating Teleprompter On Screen 文字視窗</string>
     <string name="survey_prev">上一題</string>
     <string name="survey_skip">略過</string>
     <string name="survey_q_purpose">你會用這個 App 做什麼？</string>
@@ -247,12 +247,7 @@
     <string name="ai_demo_footer">尚未設定 Firebase：正在使用離線 AI 模擬。</string>
     <string name="ai_no_invent_footer">AI 絕不會加入你沒輸入的價格或數字。</string>
     <string name="ai_generate">撰寫講稿</string>
-    <string name="ai_kind_label">你要拍什麼？</string>
-    <string name="ai_kind_live">直播</string>
-    <string name="ai_kind_live_sub">分成重點卡片</string>
-    <string name="ai_kind_short">短影音</string>
-    <string name="ai_kind_short_sub">連續捲動的文字</string>
-    <string name="ai_idea_label">用幾點描述你的商品</string>
+    <string name="ai_idea_label">用幾點描述你的內容</string>
     <string name="ai_idea_hint" formatted="false">內容、價格、優惠、長度、風格… 例如：防曬乳 50ml，價格 [價格]，今晚前 50 單打 7 折。</string>
     <string name="ai_idea_desc">講稿想法</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -408,9 +403,9 @@
     <string name="settings_brand_guide">各品牌手機設定說明</string>
     <string name="settings_brand_guide_sub">Xiaomi、Oppo、Vivo、Samsung</string>
     <string name="settings_share">分享 App</string>
-    <string name="settings_share_text">Floating Teleprompter：直接在直播畫面上讀講稿：%1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen：直接在直播畫面上讀講稿：%1$s</string>
     <string name="settings_feedback">意見回饋與支援</string>
-    <string name="settings_feedback_subject">Floating Teleprompter 意見回饋 %1$s</string>
+    <string name="settings_feedback_subject">Floating Teleprompter On Screen 意見回饋 %1$s</string>
     <string name="settings_version">版本 %1$s</string>
     <string name="perm_later">稍後</string>
     <string name="perm_title">只要一步，讓文字浮在其他 App 上方</string>
@@ -422,10 +417,10 @@
     <string name="perm_brand_question">使用 Xiaomi、Oppo 或 Vivo 嗎？%1$s</string>
     <string name="perm_brand_link">查看專屬說明</string>
     <string name="perm_illustration_path">設定 › 在其他應用程式上層顯示</string>
-    <string name="guide_xiaomi">設定 › 應用程式 › Floating Teleprompter › 其他權限：開啟「在背景執行時顯示彈出式視窗」和「在其他應用程式上層顯示」。開啟自動啟動。在最近使用的應用程式中長按 App，然後點選鎖頭圖示。</string>
-    <string name="guide_oppo">設定 › 應用程式 › Floating Teleprompter：開啟「在其他應用程式上層顯示」和「允許自動啟動」。在「電池」中選擇「允許背景活動」。在最近使用的應用程式中鎖定 App。</string>
-    <string name="guide_vivo">i Manager › 應用程式管理 › Floating Teleprompter：開啟「浮動視窗」和「自動啟動」。電池 › 背景高耗電：允許。</string>
-    <string name="guide_samsung">設定 › 應用程式 › Floating Teleprompter › 電池：選擇「不受限制」。裝置維護 › 電池 › 背景使用限制：將 App 從「休眠中的應用程式」移除。</string>
+    <string name="guide_xiaomi">設定 › 應用程式 › Floating Teleprompter On Screen › 其他權限：開啟「在背景執行時顯示彈出式視窗」和「在其他應用程式上層顯示」。開啟自動啟動。在最近使用的應用程式中長按 App，然後點選鎖頭圖示。</string>
+    <string name="guide_oppo">設定 › 應用程式 › Floating Teleprompter On Screen：開啟「在其他應用程式上層顯示」和「允許自動啟動」。在「電池」中選擇「允許背景活動」。在最近使用的應用程式中鎖定 App。</string>
+    <string name="guide_vivo">i Manager › 應用程式管理 › Floating Teleprompter On Screen：開啟「浮動視窗」和「自動啟動」。電池 › 背景高耗電：允許。</string>
+    <string name="guide_samsung">設定 › 應用程式 › Floating Teleprompter On Screen › 電池：選擇「不受限制」。裝置維護 › 電池 › 背景使用限制：將 App 從「休眠中的應用程式」移除。</string>
     <string name="action_copy">複製</string>
     <string name="action_share">分享</string>
     <string name="web_error_sign_in">無法以匿名方式登入。</string>
@@ -463,6 +458,9 @@
     <string name="web_step3">輸入或貼上，文字就會出現在這裡</string>
     <string name="web_connected">已連線</string>
     <string name="web_connected_to">已連線 · %1$s</string>
+    <string name="web_browser_on_os">%2$s 上的 %1$s</string>
+    <string name="web_browser_generic">瀏覽器</string>
+    <string name="web_lang" translatable="false">zh-TW</string>
     <string name="web_start_typing">開始在電腦上輸入，文字約 1 秒後就會顯示在這裡。</string>
     <string name="web_status_done">電腦上已按下完成</string>
     <string name="web_status_receiving">接收中</string>

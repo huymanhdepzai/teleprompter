@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Yüzen pencere</string>
     <string name="overlay_channel_desc">Çalışan teleprompter penceresinin kontrolleri</string>
     <string name="action_cancel">İptal</string>
@@ -203,7 +203,7 @@
     <string name="onb_consent">Devam ederek şunları kabul etmiş olursun: %1$s ve %2$s.</string>
     <string name="onb_terms">Kullanım Koşulları</string>
     <string name="onb_privacy">Gizlilik Politikası</string>
-    <string name="onb_hero_desc">Ekranında Floating Teleprompter metin penceresi olan, canlı yayın yapan telefon</string>
+    <string name="onb_hero_desc">Ekranında Floating Teleprompter On Screen metin penceresi olan, canlı yayın yapan telefon</string>
     <string name="survey_prev">Önceki soru</string>
     <string name="survey_skip">Atla</string>
     <string name="survey_q_purpose">Uygulamayı ne için kullanacaksın?</string>
@@ -252,12 +252,7 @@
     <string name="ai_demo_footer">Firebase ayarlanmamış: çevrimdışı yapay zekâ simülasyonu kullanılıyor.</string>
     <string name="ai_no_invent_footer">Yapay zekâ, girmediğin fiyat veya sayıları asla eklemez.</string>
     <string name="ai_generate">Metni yaz</string>
-    <string name="ai_kind_label">Ne çekiyorsun?</string>
-    <string name="ai_kind_live">Canlı yayın</string>
-    <string name="ai_kind_live_sub">Ana fikir kartlarına böl</string>
-    <string name="ai_kind_short">Kısa video</string>
-    <string name="ai_kind_short_sub">Kesintisiz kayan metin</string>
-    <string name="ai_idea_label">Ürününü birkaç maddeyle anlat</string>
+    <string name="ai_idea_label">İçeriğini birkaç maddeyle anlat</string>
     <string name="ai_idea_hint" formatted="false">İçerik, fiyat, kampanya, süre, üslup… Örnek: Güneş kremi 50 ml, fiyat [FİYAT], bu akşam ilk 50 siparişe %30 indirim.</string>
     <string name="ai_idea_desc">Metin fikri</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -417,9 +412,9 @@
     <string name="settings_brand_guide">Telefon markasına göre rehberler</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Uygulamayı paylaş</string>
-    <string name="settings_share_text">Floating Teleprompter – metnini doğrudan canlı yayın ekranında oku: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – metnini doğrudan canlı yayın ekranında oku: %1$s</string>
     <string name="settings_feedback">Geri bildirim ve destek</string>
-    <string name="settings_feedback_subject">Floating Teleprompter geri bildirimi %1$s</string>
+    <string name="settings_feedback_subject">Floating Teleprompter On Screen geri bildirimi %1$s</string>
     <string name="settings_version">Sürüm %1$s</string>
     <string name="perm_later">Sonra</string>
     <string name="perm_title">Metnin diğer uygulamaların üzerinde yüzmesi için tek adım</string>
@@ -431,10 +426,10 @@
     <string name="perm_brand_question">Xiaomi, Oppo veya Vivo mu kullanıyorsun? %1$s</string>
     <string name="perm_brand_link">Telefonuna özel rehberi gör</string>
     <string name="perm_illustration_path">Ayarlar › Diğer uygulamaların üzerinde göster</string>
-    <string name="guide_xiaomi">Ayarlar › Uygulamalar › Floating Teleprompter › Diğer izinler: \"Arka planda çalışırken açılır pencereleri göster\" ve \"Diğer uygulamaların üzerinde göster\" seçeneklerini aç. Otomatik başlatmayı aç. Son uygulamalarda uygulamaya basılı tutup kilit simgesine dokun.</string>
-    <string name="guide_oppo">Ayarlar › Uygulamalar › Floating Teleprompter: \"Diğer uygulamaların üzerinde göster\" ve \"Otomatik başlatmaya izin ver\" seçeneklerini aç. Pil bölümünde \"Arka plan etkinliğine izin ver\" seçeneğini seç. Uygulamayı son uygulamalarda kilitle.</string>
-    <string name="guide_vivo">i Manager › Uygulama yöneticisi › Floating Teleprompter: \"Yüzen pencere\" ve \"Otomatik başlatma\" seçeneklerini aç. Pil › Yüksek arka plan güç tüketimi: izin ver.</string>
-    <string name="guide_samsung">Ayarlar › Uygulamalar › Floating Teleprompter › Pil: \"Kısıtlanmamış\" seçeneğini seç. Cihaz bakımı › Pil › Arka plan kullanım sınırları: uygulamayı \"Uyuyan uygulamalar\" listesinden çıkar.</string>
+    <string name="guide_xiaomi">Ayarlar › Uygulamalar › Floating Teleprompter On Screen › Diğer izinler: \"Arka planda çalışırken açılır pencereleri göster\" ve \"Diğer uygulamaların üzerinde göster\" seçeneklerini aç. Otomatik başlatmayı aç. Son uygulamalarda uygulamaya basılı tutup kilit simgesine dokun.</string>
+    <string name="guide_oppo">Ayarlar › Uygulamalar › Floating Teleprompter On Screen: \"Diğer uygulamaların üzerinde göster\" ve \"Otomatik başlatmaya izin ver\" seçeneklerini aç. Pil bölümünde \"Arka plan etkinliğine izin ver\" seçeneğini seç. Uygulamayı son uygulamalarda kilitle.</string>
+    <string name="guide_vivo">i Manager › Uygulama yöneticisi › Floating Teleprompter On Screen: \"Yüzen pencere\" ve \"Otomatik başlatma\" seçeneklerini aç. Pil › Yüksek arka plan güç tüketimi: izin ver.</string>
+    <string name="guide_samsung">Ayarlar › Uygulamalar › Floating Teleprompter On Screen › Pil: \"Kısıtlanmamış\" seçeneğini seç. Cihaz bakımı › Pil › Arka plan kullanım sınırları: uygulamayı \"Uyuyan uygulamalar\" listesinden çıkar.</string>
     <string name="action_copy">Kopyala</string>
     <string name="action_share">Paylaş</string>
     <string name="web_error_sign_in">Anonim olarak oturum açılamadı.</string>
@@ -474,6 +469,9 @@
     <string name="web_step3">Yaz veya yapıştır, metin burada görünür</string>
     <string name="web_connected">Bağlandı</string>
     <string name="web_connected_to">Bağlandı · %1$s</string>
+    <string name="web_browser_on_os">%2$s üzerinde %1$s</string>
+    <string name="web_browser_generic">Tarayıcı</string>
+    <string name="web_lang" translatable="false">tr</string>
     <string name="web_start_typing">Bilgisayarda yazmaya başla; metin yaklaşık 1 saniye içinde burada görünür.</string>
     <string name="web_status_done">bilgisayarda Bitti\'ye basıldı</string>
     <string name="web_status_receiving">alınıyor</string>

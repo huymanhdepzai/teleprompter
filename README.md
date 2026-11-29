@@ -1,4 +1,4 @@
-# Floating Teleprompter
+# Floating Teleprompter On Screen
 
 Teleprompter nổi cho Android (Kotlin + Jetpack Compose) kèm trang web soạn kịch bản (W01).
 Thiết kế: `teleprompter-design/` · Đặc tả: `teleprompter-design/docs/dac-ta-ung-dung.md`.

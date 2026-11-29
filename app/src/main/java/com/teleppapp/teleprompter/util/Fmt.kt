@@ -58,6 +58,20 @@ object Fmt {
     fun joinList(res: Resources, items: List<String>): String =
         ListFormatter.getInstance(res.configuration.locales[0]).format(items)
 
+    /**
+     * Tên trình duyệt theo ngôn ngữ của máy, từ khóa [com.teleppapp.teleprompter.data.web.WireMsg.browserKey]:
+     * "Chrome\tWindows" → "Chrome trên Windows" / "Chrome on Windows" / "Windows 上的 Chrome"…
+     * Khóa không có \t là câu do trang web cũ ghép sẵn: giữ nguyên.
+     */
+    fun browserLabel(res: Resources, key: String): String {
+        val tab = key.indexOf('\t')
+        if (tab < 0) return key
+        val browser = key.substring(0, tab).trim()
+        val os = key.substring(tab + 1).trim()
+        val name = browser.ifEmpty { res.getString(R.string.web_browser_generic) }
+        return if (os.isEmpty()) name else res.getString(R.string.web_browser_on_os, name, os)
+    }
+
     fun words(res: Resources, n: Int) = res.getQuantityString(R.plurals.count_words, n, n)
     fun cards(res: Resources, n: Int) = res.getQuantityString(R.plurals.count_cards, n, n)
 }

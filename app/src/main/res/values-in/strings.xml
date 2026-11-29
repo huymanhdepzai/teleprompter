@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Jendela mengambang</string>
     <string name="overlay_channel_desc">Kontrol untuk jendela teleprompter yang sedang berjalan</string>
     <string name="action_cancel">Batal</string>
@@ -198,7 +198,7 @@
     <string name="onb_consent">Dengan melanjutkan, kamu menyetujui %1$s dan %2$s.</string>
     <string name="onb_terms">Ketentuan</string>
     <string name="onb_privacy">Kebijakan Privasi</string>
-    <string name="onb_hero_desc">Ponsel sedang live dengan jendela teks Floating Teleprompter di layar</string>
+    <string name="onb_hero_desc">Ponsel sedang live dengan jendela teks Floating Teleprompter On Screen di layar</string>
     <string name="survey_prev">Pertanyaan sebelumnya</string>
     <string name="survey_skip">Lewati</string>
     <string name="survey_q_purpose">Untuk apa kamu memakai aplikasi ini?</string>
@@ -247,12 +247,7 @@
     <string name="ai_demo_footer">Firebase belum disiapkan: memakai simulasi AI offline.</string>
     <string name="ai_no_invent_footer">AI tidak pernah menambahkan harga atau angka yang tidak kamu tulis.</string>
     <string name="ai_generate">Tulis naskah</string>
-    <string name="ai_kind_label">Apa yang mau kamu rekam?</string>
-    <string name="ai_kind_live">Live</string>
-    <string name="ai_kind_live_sub">Dibagi menjadi kartu poin utama</string>
-    <string name="ai_kind_short">Video pendek</string>
-    <string name="ai_kind_short_sub">Teks bergulir tanpa putus</string>
-    <string name="ai_idea_label">Ceritakan produkmu dalam beberapa poin</string>
+    <string name="ai_idea_label">Ceritakan isi kontenmu dalam beberapa poin</string>
     <string name="ai_idea_hint" formatted="false">Isi, harga, promo, durasi, gaya… Contoh: Sunscreen 50 ml, harga [HARGA], diskon 30% malam ini untuk 50 pesanan pertama.</string>
     <string name="ai_idea_desc">Ide naskah</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -408,9 +403,9 @@
     <string name="settings_brand_guide">Panduan per merek ponsel</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Bagikan aplikasi</string>
-    <string name="settings_share_text">Floating Teleprompter – baca naskahmu langsung di layar live: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – baca naskahmu langsung di layar live: %1$s</string>
     <string name="settings_feedback">Masukan dan dukungan</string>
-    <string name="settings_feedback_subject">Masukan Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">Masukan Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">Versi %1$s</string>
     <string name="perm_later">Nanti</string>
     <string name="perm_title">Satu langkah agar teks bisa mengambang di atas aplikasi lain</string>
@@ -422,10 +417,10 @@
     <string name="perm_brand_question">Pakai Xiaomi, Oppo, atau Vivo? %1$s</string>
     <string name="perm_brand_link">Lihat panduan khusus</string>
     <string name="perm_illustration_path">Setelan › Tampilkan di atas aplikasi lain</string>
-    <string name="guide_xiaomi">Setelan › Aplikasi › Floating Teleprompter › Izin lainnya: aktifkan \"Tampilkan jendela pop-up saat berjalan di latar belakang\" dan \"Tampilkan di atas aplikasi lain\". Aktifkan Mulai otomatis. Di Terbaru, tahan aplikasi lalu ketuk ikon gembok.</string>
-    <string name="guide_oppo">Setelan › Aplikasi › Floating Teleprompter: aktifkan \"Tampilkan di atas aplikasi lain\" dan \"Izinkan mulai otomatis\". Di Baterai, pilih \"Izinkan aktivitas latar belakang\". Kunci aplikasi di Terbaru.</string>
-    <string name="guide_vivo">i Manager › Pengelola aplikasi › Floating Teleprompter: aktifkan \"Jendela mengambang\" dan \"Mulai otomatis\". Baterai › Konsumsi daya latar belakang tinggi: izinkan.</string>
-    <string name="guide_samsung">Setelan › Aplikasi › Floating Teleprompter › Baterai: pilih \"Tidak dibatasi\". Pemeliharaan perangkat › Baterai › Batas penggunaan latar belakang: keluarkan aplikasi dari \"Aplikasi tidur\".</string>
+    <string name="guide_xiaomi">Setelan › Aplikasi › Floating Teleprompter On Screen › Izin lainnya: aktifkan \"Tampilkan jendela pop-up saat berjalan di latar belakang\" dan \"Tampilkan di atas aplikasi lain\". Aktifkan Mulai otomatis. Di Terbaru, tahan aplikasi lalu ketuk ikon gembok.</string>
+    <string name="guide_oppo">Setelan › Aplikasi › Floating Teleprompter On Screen: aktifkan \"Tampilkan di atas aplikasi lain\" dan \"Izinkan mulai otomatis\". Di Baterai, pilih \"Izinkan aktivitas latar belakang\". Kunci aplikasi di Terbaru.</string>
+    <string name="guide_vivo">i Manager › Pengelola aplikasi › Floating Teleprompter On Screen: aktifkan \"Jendela mengambang\" dan \"Mulai otomatis\". Baterai › Konsumsi daya latar belakang tinggi: izinkan.</string>
+    <string name="guide_samsung">Setelan › Aplikasi › Floating Teleprompter On Screen › Baterai: pilih \"Tidak dibatasi\". Pemeliharaan perangkat › Baterai › Batas penggunaan latar belakang: keluarkan aplikasi dari \"Aplikasi tidur\".</string>
     <string name="action_copy">Salin</string>
     <string name="action_share">Bagikan</string>
     <string name="web_error_sign_in">Tidak bisa masuk secara anonim.</string>
@@ -463,6 +458,9 @@
     <string name="web_step3">Ketik atau tempel, teks muncul di sini</string>
     <string name="web_connected">Tersambung</string>
     <string name="web_connected_to">Tersambung · %1$s</string>
+    <string name="web_browser_on_os">%1$s di %2$s</string>
+    <string name="web_browser_generic">Browser</string>
+    <string name="web_lang" translatable="false">id</string>
     <string name="web_start_typing">Mulai mengetik di komputer; teks akan muncul di sini dalam sekitar 1 detik.</string>
     <string name="web_status_done">komputer sudah menekan Selesai</string>
     <string name="web_status_receiving">menerima</string>

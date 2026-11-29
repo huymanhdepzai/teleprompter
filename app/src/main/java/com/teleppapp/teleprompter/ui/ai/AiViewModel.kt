@@ -25,6 +25,9 @@ import com.teleppapp.teleprompter.util.UiText
 import javax.inject.Inject
 
 data class AiUiState(
+    /** Định dạng đầu ra người dùng chọn ở bước 1. */
+    val format: ScriptMode = ScriptMode.CARDS,
+    /** Loại nội dung (giọng văn cho AI): lấy từ khảo sát lúc cài, không còn hỏi ở màn này. */
     val kind: ContentKind = ContentKind.LIVE,
     val idea: String = "",
     val lengthSec: Int = 60,
@@ -53,12 +56,13 @@ class AiViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            val mode = settings.current().preferredMode
-            _state.update { it.copy(kind = if (mode == ScriptMode.CARDS) ContentKind.LIVE else ContentKind.SHORT) }
+            val s = settings.current()
+            val kind = if (s.survey.purpose == "short") ContentKind.SHORT else ContentKind.LIVE
+            _state.update { it.copy(format = s.preferredMode, kind = kind) }
         }
     }
 
-    fun setKind(k: ContentKind) = _state.update { it.copy(kind = k) }
+    fun setFormat(f: ScriptMode) = _state.update { it.copy(format = f) }
     fun setIdea(text: String) = _state.update { it.copy(idea = text.take(MAX_IDEA)) }
     fun setLength(sec: Int) = _state.update { it.copy(lengthSec = sec) }
     fun clearError() = _state.update { it.copy(error = null) }
@@ -76,8 +80,7 @@ class AiViewModel @Inject constructor(
         _state.update { it.copy(loading = true, error = null) }
         job = viewModelScope.launch {
             try {
-                val format = if (s.kind == ContentKind.LIVE) ScriptMode.CARDS else ScriptMode.TEXT
-                val r = ai.run(AiRequest(AiAction.CREATE, format, s.idea, kind = s.kind, targetSeconds = s.lengthSec))
+                val r = ai.run(AiRequest(AiAction.CREATE, s.format, s.idea, kind = s.kind, targetSeconds = s.lengthSec))
                 savedId = null
                 _state.update { it.copy(result = r) }
                 val id = save()

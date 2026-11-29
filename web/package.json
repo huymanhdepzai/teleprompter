@@ -1,7 +1,7 @@
 {
   "name": "tele-web",
   "private": true,
-  "description": "W01 – trang web soạn kịch bản + Firestore Security Rules cho Floating Teleprompter",
+  "description": "W01 – trang web soạn kịch bản + Firestore Security Rules cho Floating Teleprompter On Screen",
   "type": "module",
   "scripts": {
     "serve": "firebase emulators:start --project demo-tele",

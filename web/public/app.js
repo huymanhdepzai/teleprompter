@@ -1,8 +1,13 @@
-// W01 – Trang web soạn kịch bản (Floating Teleprompter) – cách C.
+// W01 – Trang web soạn kịch bản (Floating Teleprompter On Screen) – cách C.
 // Máy tính và điện thoại nói chuyện qua server chuyển tiếp wss://<host>/ws; server không lưu gì.
 // Kịch bản chỉ nằm trên điện thoại (và bản nháp ở máy này). Nội dung được mã hóa đầu cuối bằng khóa
 // nằm sau dấu # của link, server không đọc được. Giao thức: server/PROTOCOL.md.
 import { randomKey, linkIdFor, importKey, seal, open, parseFragment, parseLink } from './link.js';
+import { initI18n, t, fmtNumber, fmtAgo, bindLangSelect } from './i18n.js';
+
+// Nạp bản dịch trước khi vẽ bất cứ gì (22 ngôn ngữ giống app; xem i18n.js).
+await initI18n();
+bindLangSelect(document.getElementById('lang-select'));
 
 const CFG = window.TELE_CONFIG || {};
 const RELAY_URL = CFG.relayUrl || `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`;
@@ -17,6 +22,8 @@ const LS_DRAFT = 'tele.draft';
 const MAMMOTH_URL = 'https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js';
 
 const $ = (id) => document.getElementById(id);
+/** Thoát ký tự đặc biệt khi chèn chữ (bản dịch, tên…) vào HTML. */
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ───────────────────────── Trạng thái ─────────────────────────
 let ws = null;
@@ -49,7 +56,11 @@ let finishing = false;
 const model = { title: '', body: '', cards: [], mode: 'TEXT' };
 
 // ───────────────────────── Tiện ích ─────────────────────────
-/** Ví dụ "Chrome trên Windows" – hiển thị trong app. */
+/**
+ * Trình duyệt và hệ điều hành dưới dạng tên riêng, không dịch (rỗng = không nhận ra).
+ * App ghép thành câu theo ngôn ngữ của điện thoại ("Chrome trên Windows", "Windows 上的 Chrome"…).
+ * `client` chỉ để app bản cũ vẫn hiện được: không chứa chữ của ngôn ngữ nào.
+ */
 function clientInfo() {
   const ua = navigator.userAgent;
   const browser =
@@ -59,7 +70,7 @@ function clientInfo() {
     /Firefox\//.test(ua) ? 'Firefox' :
     /SamsungBrowser/.test(ua) ? 'Samsung Internet' :
     /Chrome\/|CriOS/.test(ua) ? 'Chrome' :
-    /Safari\//.test(ua) ? 'Safari' : 'Trình duyệt';
+    /Safari\//.test(ua) ? 'Safari' : '';
   const os =
     /Windows/.test(ua) ? 'Windows' :
     /iPhone|iPad|iPod/.test(ua) ? 'iOS' :
@@ -67,7 +78,7 @@ function clientInfo() {
     /Android/.test(ua) ? 'Android' :
     /CrOS/.test(ua) ? 'ChromeOS' :
     /Linux/.test(ua) ? 'Linux' : '';
-  return (os ? `${browser} trên ${os}` : browser).slice(0, 80);
+  return { browser, os, client: [browser, os].filter(Boolean).join(' · ').slice(0, 80) };
 }
 
 /** Số từ = số cụm phân cách bởi khoảng trắng (tiếng Việt: mỗi âm tiết một từ). */
@@ -189,18 +200,14 @@ const ICON_CLOUD = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" 
 const ICON_PHONE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>';
 const ICON_CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
+// Chữ lấy theo khóa conn.<loại>.title / .text / .ok (i18n).
 const CONN_PROBLEMS = {
-  net: { tone: 'bad', icon: ICON_WIFI_OFF, delay: 0, title: 'Mất kết nối mạng', text: 'Bản nháp vẫn lưu trên máy này và tự gửi khi có mạng.' },
-  relay: { tone: 'warn', icon: ICON_CLOUD, delay: 2500, title: 'Đang kết nối lại…', text: 'Chưa liên lạc được máy chủ. Bản nháp vẫn được giữ.' },
-  phone: { tone: 'warn', icon: ICON_PHONE, delay: 3000, title: 'Điện thoại đã ngắt kết nối', text: 'Mở app trên điện thoại (cần có mạng). Thay đổi sẽ tự gửi khi điện thoại quay lại.' },
-  phoneNever: { tone: 'warn', icon: ICON_PHONE, delay: 3000, title: 'Điện thoại chưa kết nối', text: 'Mở app trên điện thoại (cần có mạng) để đồng bộ kịch bản.' },
+  net: { tone: 'bad', icon: ICON_WIFI_OFF, delay: 0 },
+  relay: { tone: 'warn', icon: ICON_CLOUD, delay: 2500 },
+  phone: { tone: 'warn', icon: ICON_PHONE, delay: 3000 },
+  phoneNever: { tone: 'warn', icon: ICON_PHONE, delay: 3000 },
 };
-const CONN_RECOVERED = {
-  net: 'Đã có mạng trở lại',
-  relay: 'Đã kết nối lại máy chủ',
-  phone: 'Đã kết nối lại điện thoại',
-  phoneNever: 'Đã kết nối điện thoại',
-};
+let connContent = null;      // nội dung khung đang hiện (để vẽ lại khi đổi ngôn ngữ)
 
 let connLevel = 'init';      // trạng thái lần trước: ok | net | relay | phone | phoneNever
 let connShown = null;        // sự cố đang hiện trên khung (để biết cần báo "đã khôi phục")
@@ -216,14 +223,22 @@ function currentConnLevel() {
   return 'ok';
 }
 
-function showConnNotice({ tone, icon, title, text }, autoHideMs = 0) {
+/** titleKey / textKey: khóa bản dịch (textKey rỗng = chỉ có tiêu đề). */
+function renderConnText() {
+  if (!connContent) return;
+  const box = $('conn-notice');
+  box.querySelector('.conn-title').textContent = t(connContent.titleKey);
+  box.querySelector('.conn-text').textContent = connContent.textKey ? t(connContent.textKey) : '';
+  box.querySelector('.conn-text').hidden = !connContent.textKey;
+}
+
+function showConnNotice({ tone, icon, titleKey, textKey }, autoHideMs = 0) {
   const box = $('conn-notice');
   clearTimeout(connHideTimer);
   box.className = `conn-notice conn-${tone}`;
   box.querySelector('.conn-icon').innerHTML = icon;
-  box.querySelector('.conn-title').textContent = title;
-  box.querySelector('.conn-text').textContent = text || '';
-  box.querySelector('.conn-text').hidden = !text;
+  connContent = { titleKey, textKey };
+  renderConnText();
   // Đặt ngay dưới thanh trên (trên điện thoại thanh trên có thể xuống 2 dòng).
   const bar = document.querySelector('.topbar');
   if (bar) box.style.top = `${Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) + 10}px`;
@@ -250,13 +265,13 @@ function updateConnNotice() {
   if (level === 'ok') {
     // Rời trình soạn (link bị thu hồi…) thì hết báo về điện thoại nhưng không phải là "đã kết nối lại".
     const recovered = connShown && (!connShown.startsWith('phone') || hostOnline);
-    if (recovered) showConnNotice({ tone: 'ok', icon: ICON_CHECK, title: CONN_RECOVERED[connShown], text: '' }, 3500);
+    if (recovered) showConnNotice({ tone: 'ok', icon: ICON_CHECK, titleKey: `conn.${connShown}.ok`, textKey: '' }, 3500);
     else if (connShown) hideConnNotice();
     connShown = null;
     return;
   }
   const p = CONN_PROBLEMS[level];
-  const show = () => { connShown = level; showConnNotice(p); };
+  const show = () => { connShown = level; showConnNotice({ ...p, titleKey: `conn.${level}.title`, textKey: `conn.${level}.text` }); };
   // Đang hiện một sự cố khác thì đổi ngay; chưa hiện gì thì chờ hết thời gian ân hạn.
   if (connShown || !p.delay) show(); else connTimer = setTimeout(show, p.delay);
 }
@@ -264,12 +279,12 @@ function updateConnNotice() {
 /** Trạng thái kết nối trên thanh trên. */
 function renderStatus() {
   updateConnNotice();
-  if (!$('view-pair').hidden) { setPill('wait', 'Đang chờ điện thoại'); return; }
+  if (!$('view-pair').hidden) { setPill('wait', t('pill.waiting')); return; }
   if (!$('view-editor').hidden || waitingPhone) {
-    if (!navigator.onLine) setPill('off', 'Mất kết nối');
-    else if (!wsOpen) setPill('off', 'Đang kết nối lại…');
-    else if (!hostOnline) setPill('off', 'Điện thoại chưa mở app');
-    else setPill('ok', linked ? 'Đã liên kết với điện thoại' : 'Đã kết nối điện thoại');
+    if (!navigator.onLine) setPill('off', t('pill.offline'));
+    else if (!wsOpen) setPill('off', t('pill.reconnecting'));
+    else if (!hostOnline) setPill('off', t('pill.noApp'));
+    else setPill('ok', linked ? t('pill.linked') : t('pill.connected'));
   }
   renderSync();
 }
@@ -279,9 +294,21 @@ const ICON_WARN = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" s
 
 let waitingPhone = false;
 
-function showMessage({ ok = false, title, text, action, onAction, action2, onAction2 }) {
+/**
+ * Hiện màn thông báo. [build] trả về { ok, title, text, action, onAction, action2, onAction2 }; được gọi lại khi
+ * đổi ngôn ngữ để vẽ lại chữ theo ngôn ngữ mới.
+ */
+let lastMessage = null;
+function showMessage(build) {
   stopQr();
   waitingPhone = false;
+  lastMessage = build;
+  renderMessage(build());
+  $('sync').textContent = '';
+  showView('view-message');
+}
+
+function renderMessage({ ok = false, title, text, action, onAction, action2, onAction2 }) {
   $('msg-icon').className = `msg-icon ${ok ? 'ok' : 'warn'}`;
   $('msg-icon').innerHTML = ok ? ICON_OK : ICON_WARN;
   $('msg-title').textContent = title;
@@ -290,16 +317,14 @@ function showMessage({ ok = false, title, text, action, onAction, action2, onAct
   const b2 = $('msg-action2');
   b1.hidden = !action; b1.textContent = action || ''; b1.onclick = onAction || null;
   b2.hidden = !action2; b2.textContent = action2 || ''; b2.onclick = onAction2 || null;
-  $('sync').textContent = '';
-  showView('view-message');
 }
 
 /** Mở link riêng khi điện thoại chưa kết nối và máy này không có bản nháp: chờ điện thoại. */
 function showWaitingPhone() {
-  showMessage({
-    title: 'Đang chờ điện thoại',
-    text: 'Kịch bản nằm trên điện thoại. Mở app Floating Teleprompter trên điện thoại (cần có mạng), kịch bản sẽ hiện ở đây ngay.',
-  });
+  showMessage(() => ({
+    title: t('msg.waiting.title'),
+    text: t('msg.waiting.text'),
+  }));
   waitingPhone = true;
   renderStatus();
 }
@@ -398,7 +423,7 @@ function setHost(on) {
   hostOnline = on;
   if (on) {
     // Điện thoại trả lời "hello" bằng toàn bộ kịch bản (state).
-    sendToPhone({ type: 'hello', client: clientInfo() });
+    sendToPhone({ type: 'hello', ...clientInfo() });
   } else if (pending.length) {
     pending.length = 0;
     clearTimeout(ackTimer);
@@ -418,11 +443,11 @@ function onRelayError(m) {
       renderStatus();
       break;
     case 'room-full':
-      showMessage({
-        title: 'Link đang mở ở quá nhiều nơi',
-        text: 'Đóng bớt các tab hoặc máy khác đang mở link này rồi thử lại.',
-        action: 'Thử lại', onAction: () => location.reload(),
-      });
+      showMessage(() => ({
+        title: t('msg.roomFull.title'),
+        text: t('msg.roomFull.text'),
+        action: t('action.retry'), onAction: () => location.reload(),
+      }));
       break;
     default:
       console.warn('relay', m.code);
@@ -487,14 +512,14 @@ function showPair() {
       clearInterval(qrTicker); qrTicker = null;
       $('qr').classList.add('expired');
       if (document.visibilityState !== 'visible') {
-        $('qr-expiry').textContent = 'Mã đã hết hạn.';
+        $('qr-expiry').textContent = t('qr.expired');
         $('qr-renew').hidden = false;
         return;
       }
       renewQr();
       return;
     }
-    $('qr-expiry').textContent = `Mã có hiệu lực trong ${formatDuration(Math.ceil(left / 1000))}`;
+    $('qr-expiry').textContent = t('qr.valid', { time: formatDuration(Math.ceil(left / 1000)) });
   };
   tick();
   qrTicker = setInterval(tick, 1000);
@@ -507,9 +532,9 @@ function stopQr() {
 
 function renewQr() {
   $('qr-renew').hidden = true;
-  $('qr-expiry').textContent = 'Đang tạo mã mới…';
+  $('qr-expiry').textContent = t('qr.creating');
   startQr().catch(() => {
-    $('qr-expiry').textContent = 'Không tạo được mã.';
+    $('qr-expiry').textContent = t('qr.failed');
     $('qr-renew').hidden = false;
   });
 }
@@ -528,7 +553,7 @@ function onState(s) {
   const server = cleanState(s);
   if (kind === 'qr' && !$('view-pair').hidden) {
     stopQr();
-    toast('Đã kết nối điện thoại. Kịch bản bạn gõ sẽ tự hiện trong app.');
+    toast(t('toast.paired'));
   }
   if (!editorLoaded) {
     loadEditor(server);
@@ -568,7 +593,7 @@ async function onMoved(msg) {
   pending.length = 0;
   clearTimeout(ackTimer);
   await enterRoom(next.room, next.k, 'link');
-  toast('Điện thoại đã lưu kịch bản. Bạn vẫn chỉnh tiếp được ở đây, thay đổi tự cập nhật trên điện thoại.', 6000);
+  toast(t('toast.moved'), 6000);
 }
 
 /** Điện thoại đóng phòng: hủy kết nối, xóa kịch bản, hoặc tạo link mới cho kịch bản. */
@@ -585,23 +610,23 @@ function onClosed() {
     showLinkRevoked(keep);
     return;
   }
-  showMessage({
-    title: 'Phiên đã kết thúc trên điện thoại',
+  showMessage(() => ({
+    title: t('msg.ended.title'),
     text: keep
-      ? 'Điện thoại đã đóng kết nối. Bản nháp vẫn được giữ ở máy tính này và sẽ tự gửi khi bạn ghép lại.'
-      : 'Điện thoại đã đóng kết nối. Ghép lại để soạn tiếp.',
-    action: 'Ghép lại', onAction: () => newSession(false),
-    action2: keep ? 'Bắt đầu kịch bản mới' : null, onAction2: () => newSession(true),
-  });
+      ? t('msg.ended.textKeep')
+      : t('msg.ended.text'),
+    action: t('action.repair'), onAction: () => newSession(false),
+    action2: keep ? t('action.newScript') : null, onAction2: () => newSession(true),
+  }));
 }
 
 function showLinkRevoked(keep) {
-  showMessage({
-    title: 'Link này không còn dùng được',
-    text: 'Kịch bản đã bị xóa trên điện thoại, hoặc điện thoại đã tạo link mới cho kịch bản.'
-      + (keep ? ' Bản nháp vẫn được giữ ở máy này.' : ''),
-    action: 'Soạn kịch bản mới', onAction: () => location.assign('/'),
-  });
+  showMessage(() => ({
+    title: t('msg.revoked.title'),
+    text: t('msg.revoked.text')
+      + (keep ? ' ' + t('msg.revoked.keep') : ''),
+    action: t('action.composeNew'), onAction: () => location.assign('/'),
+  }));
 }
 
 /** Áp bản điện thoại vừa sửa. Trang đang có thay đổi chưa gửi thì giữ bản trang (lần gửi sau ghi đè). */
@@ -622,7 +647,7 @@ function applyRemote(server) {
   if (!$('cards').contains(document.activeElement)) renderCards();
   renderStats();
   saveDraft(true);
-  toast('Đã cập nhật thay đổi từ điện thoại.');
+  toast(t('toast.updated'));
 }
 
 function renderLinked() {
@@ -636,7 +661,7 @@ function renderLinked() {
 function newSession(clear) {
   if (clear) { clearDraft(); Object.assign(model, { title: '', body: '', cards: [], mode: 'TEXT' }); }
   showView('view-loading');
-  startQr().catch(() => showMessage({ title: 'Không tạo được mã', text: 'Tải lại trang rồi thử lại.', action: 'Tải lại', onAction: () => location.reload() }));
+  startQr().catch(() => showMessage(() => ({ title: t('msg.qrFailed.title'), text: t('msg.qrFailed.text'), action: t('action.reload'), onAction: () => location.reload() })));
 }
 
 // ───────────────────────── Khởi động ─────────────────────────
@@ -646,11 +671,11 @@ async function boot() {
   if (m) {
     const { k, h } = parseFragment(location.hash);
     if (h) {
-      showMessage({
-        title: 'Mã này dành cho app',
-        text: 'Mở app Floating Teleprompter → Kịch bản mới → Soạn trên máy tính → Quét mã QR, rồi quét mã trên màn hình máy tính.',
-        action: 'Soạn trên máy tính này', onAction: () => newSession(false),
-      });
+      showMessage(() => ({
+        title: t('msg.forApp.title'),
+        text: t('msg.forApp.text'),
+        action: t('msg.forApp.action'), onAction: () => newSession(false),
+      }));
       return;
     }
     if (!k) { showBadLink(); return; }
@@ -672,11 +697,11 @@ async function boot() {
 }
 
 function showBadLink() {
-  showMessage({
-    title: 'Link không đầy đủ hoặc đã cũ',
-    text: 'Hãy sao chép lại toàn bộ link từ app (kể cả phần sau dấu #). Trong app: mở kịch bản → "Chỉnh sửa trên trình duyệt web".',
-    action: 'Soạn kịch bản mới', onAction: () => newSession(false),
-  });
+  showMessage(() => ({
+    title: t('msg.badLink.title'),
+    text: t('msg.badLink.text'),
+    action: t('action.composeNew'), onAction: () => newSession(false),
+  }));
 }
 
 // ───────────────────────── Trình soạn ─────────────────────────
@@ -702,7 +727,7 @@ function loadEditor(server) {
   renderLinked();
   showView('view-editor');
   if (restored) {
-    toast('Đã khôi phục bản nháp chưa gửi.');
+    toast(t('toast.restored'));
     onEdit();
   }
 }
@@ -731,15 +756,15 @@ function renderMode() {
 function renderStats() {
   const text = model.mode === 'CARDS' ? model.cards.join(' ') : model.body;
   const words = wordCount(text);
-  $('stat-words').textContent = words.toLocaleString('vi-VN');
+  $('stat-words').textContent = fmtNumber(words);
   $('stat-time').textContent = formatDuration(words / WPM * 60);
-  $('stat-time-label').textContent = `phút đọc ở ${WPM} từ/phút`;
+  $('stat-time-label').textContent = t('stats.time', { wpm: fmtNumber(WPM) });
   const total = totalChars();
   const over = total > MAX_CHARS;
   $('limit').hidden = !over && total < MAX_CHARS * 0.9;
   $('limit').textContent = over
-    ? `Kịch bản dài ${total.toLocaleString('vi-VN')} ký tự, vượt giới hạn 50.000. Hãy rút gọn để gửi sang điện thoại.`
-    : `${total.toLocaleString('vi-VN')} / 50.000 ký tự`;
+    ? t('limit.over', { n: fmtNumber(total), max: fmtNumber(MAX_CHARS) })
+    : t('limit.count', { n: fmtNumber(total), max: fmtNumber(MAX_CHARS) });
 }
 
 const ICON_UP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';
@@ -754,12 +779,12 @@ function renderCards(focusIndex = -1, caretEnd = true) {
     const li = document.createElement('li');
     li.className = 'card-item';
     li.innerHTML = `
-      <span class="card-no">Thẻ ${i + 1}</span>
-      <textarea class="card-input" rows="1" maxlength="300" placeholder="Nhập ý chính…" aria-label="Thẻ ${i + 1}"></textarea>
+      <span class="card-no">${esc(t('card.no', { n: fmtNumber(i + 1) }))}</span>
+      <textarea class="card-input" rows="1" maxlength="300" placeholder="${esc(t('card.placeholder'))}" aria-label="${esc(t('card.no', { n: fmtNumber(i + 1) }))}"></textarea>
       <span class="card-tools">
-        <button type="button" class="icon-btn" data-act="up" aria-label="Đưa thẻ ${i + 1} lên" ${i === 0 ? 'disabled' : ''}>${ICON_UP}</button>
-        <button type="button" class="icon-btn" data-act="down" aria-label="Đưa thẻ ${i + 1} xuống" ${i === model.cards.length - 1 ? 'disabled' : ''}>${ICON_DOWN}</button>
-        <button type="button" class="icon-btn" data-act="del" aria-label="Xóa thẻ ${i + 1}">${ICON_DEL}</button>
+        <button type="button" class="icon-btn" data-act="up" aria-label="${esc(t('card.up', { n: fmtNumber(i + 1) }))}" ${i === 0 ? 'disabled' : ''}>${ICON_UP}</button>
+        <button type="button" class="icon-btn" data-act="down" aria-label="${esc(t('card.down', { n: fmtNumber(i + 1) }))}" ${i === model.cards.length - 1 ? 'disabled' : ''}>${ICON_DOWN}</button>
+        <button type="button" class="icon-btn" data-act="del" aria-label="${esc(t('card.delete', { n: fmtNumber(i + 1) }))}">${ICON_DEL}</button>
       </span>`;
     const input = li.querySelector('.card-input');
     input.value = text;
@@ -789,7 +814,7 @@ function fitAllCards() { document.querySelectorAll('#cards .card-input').forEach
 
 function insertCards(at, texts) {
   const space = MAX_CARDS - model.cards.length;
-  if (space <= 0) { toast('Tối đa 500 thẻ.'); return; }
+  if (space <= 0) { toast(t('cards.max', { max: fmtNumber(MAX_CARDS) })); return; }
   model.cards.splice(at, 0, ...texts.slice(0, space));
 }
 
@@ -809,7 +834,7 @@ function armAckTimer() {
     pending.length = 0;
     markDraftUnsent();
     renderSync();
-    toast('Chưa gửi được sang điện thoại. Bản nháp đã lưu trên máy, sẽ gửi lại khi điện thoại kết nối.');
+    toast(t('toast.sendFailed'));
   }, ACK_TIMEOUT_MS);
 }
 
@@ -845,10 +870,10 @@ async function save() {
 async function finish() {
   if (locked || finishing || !room) return;
   // Link riêng tự lưu; Ctrl + Enter chỉ gửi ngay.
-  if (linked) { if (await save()) toast('Đã gửi sang điện thoại.'); return; }
-  if (!hasContent()) { toast('Kịch bản đang trống.'); return; }
-  if (totalChars() > MAX_CHARS) { toast('Kịch bản vượt 50.000 ký tự. Hãy rút gọn trước.'); return; }
-  if (!wsOpen || !hostOnline) { toast('Điện thoại chưa kết nối. Mở app trên điện thoại rồi thử lại.'); return; }
+  if (linked) { if (await save()) toast(t('toast.sent')); return; }
+  if (!hasContent()) { toast(t('toast.empty')); return; }
+  if (totalChars() > MAX_CHARS) { toast(t('toast.tooLong', { max: fmtNumber(MAX_CHARS) })); return; }
+  if (!wsOpen || !hostOnline) { toast(t('toast.noPhone')); return; }
   finishing = true;
   $('done').disabled = true;
   const ok = await save() && await sendToPhone({ type: 'done' });
@@ -862,31 +887,26 @@ function showDone() {
   clearTimeout(saveTimer);
   saveTimer = null;
   const words = wordCount(model.mode === 'CARDS' ? model.cards.join(' ') : model.body);
-  showMessage({
+  showMessage(() => ({
     ok: true,
-    title: 'Đã gửi xong sang điện thoại',
-    text: `"${model.title.trim() || 'Kịch bản không tên'}" · ${words.toLocaleString('vi-VN')} từ. Trên điện thoại, bấm "Dùng kịch bản này" để lưu và phát.`,
-  });
-  setPill('ok', 'Đã kết nối điện thoại');
+    title: t('msg.done.title'),
+    text: t('msg.done.text', { title: model.title.trim() || t('editor.untitled'), words: fmtNumber(words) }),
+  }));
+  setPill('ok', t('pill.connected'));
 }
 
-function relativeTime(ms) {
-  const s = Math.round((Date.now() - ms) / 1000);
-  if (s < 30) return 'vài giây trước';
-  if (s < 90) return '1 phút trước';
-  if (s < 3600) return `${Math.round(s / 60)} phút trước`;
-  return 'hơn 1 giờ trước';
-}
+/** "vài giây trước", "3 phút trước"… theo ngôn ngữ đang dùng. */
+const relativeTime = (ms) => fmtAgo(Date.now() - ms);
 
 function renderSync() {
   const el = $('sync');
   if ($('view-editor').hidden) { el.textContent = ''; return; }
-  if (totalChars() > MAX_CHARS) { el.textContent = 'Chưa gửi: vượt 50.000 ký tự'; return; }
-  if (!navigator.onLine) { el.textContent = 'Mất mạng – bản nháp đã lưu trên máy, sẽ gửi khi có mạng'; return; }
-  if (!wsOpen) { el.textContent = 'Đang kết nối lại – bản nháp đã lưu trên máy'; return; }
-  if (!hostOnline) { el.textContent = 'Chưa gửi – mở app trên điện thoại, bản nháp sẽ tự gửi'; return; }
-  if (pending.length > 0 || saveTimer !== null) { el.textContent = 'Đang gửi…'; return; }
-  el.textContent = lastSentAt ? `Đã sang điện thoại ✓ ${relativeTime(lastSentAt)}` : '';
+  if (totalChars() > MAX_CHARS) { el.textContent = t('sync.tooLong', { max: fmtNumber(MAX_CHARS) }); return; }
+  if (!navigator.onLine) { el.textContent = t('sync.offline'); return; }
+  if (!wsOpen) { el.textContent = t('sync.reconnecting'); return; }
+  if (!hostOnline) { el.textContent = t('sync.noPhone'); return; }
+  if (pending.length > 0 || saveTimer !== null) { el.textContent = t('sync.sending'); return; }
+  el.textContent = lastSentAt ? t('sync.sent', { time: relativeTime(lastSentAt) }) : '';
 }
 
 // ───────────────────────── Nhập tệp (.txt, .md, .docx) ─────────────────────────
@@ -900,22 +920,22 @@ function loadScript(src) {
 
 async function readFileText(file) {
   const name = file.name.toLowerCase();
-  if (file.size > MAX_FILE_BYTES) throw new Error('Tệp lớn hơn 5 MB.');
+  if (file.size > MAX_FILE_BYTES) throw new Error(t('file.tooBig'));
   if (name.endsWith('.docx')) {
     if (!window.mammoth) await loadScript(MAMMOTH_URL);
     const { value } = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
     return value;
   }
   if (name.endsWith('.txt') || name.endsWith('.md') || file.type.startsWith('text/')) return file.text();
-  if (name.endsWith('.doc')) throw new Error('Tệp .doc cũ chưa hỗ trợ. Hãy lưu lại thành .docx.');
-  throw new Error('Chỉ nhận tệp .txt, .md hoặc .docx.');
+  if (name.endsWith('.doc')) throw new Error(t('file.oldDoc'));
+  throw new Error(t('file.type'));
 }
 
 async function importFile(file) {
   if (!file || locked) return;
   try {
     const text = normalizeText(await readFileText(file)).trim();
-    if (!text) { toast('Tệp không có chữ để đọc.'); return; }
+    if (!text) { toast(t('file.empty')); return; }
     if (!model.title.trim()) {
       model.title = file.name.replace(/\.[^.]+$/, '').slice(0, 120);
       $('title').value = model.title;
@@ -931,9 +951,9 @@ async function importFile(file) {
     }
     renderMode();
     onEdit();
-    toast(`Đã đọc "${file.name}".`);
+    toast(t('file.read', { name: file.name }));
   } catch (e) {
-    toast(e?.message || 'Không đọc được tệp.');
+    toast(e?.message || t('file.failed'));
   }
 }
 
@@ -1077,16 +1097,25 @@ function bindEvents() {
       await navigator.clipboard.writeText($('linked-url').textContent);
       // Phản hồi ngay trên nút: xanh + "Đã chép" trong 2 giây.
       btn.classList.add('done');
-      btn.querySelector('.copy-label').textContent = 'Đã chép';
+      btn.querySelector('.copy-label').textContent = t('copied');
       clearTimeout(btn.timer);
-      btn.timer = setTimeout(() => { btn.classList.remove('done'); btn.querySelector('.copy-label').textContent = 'Sao chép'; }, 2000);
-    } catch { toast('Không sao chép được. Hãy chọn link rồi nhấn Ctrl + C.'); }
+      btn.timer = setTimeout(() => { btn.classList.remove('done'); btn.querySelector('.copy-label').textContent = t('copy'); }, 2000);
+    } catch { toast(t('copy.failed')); }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !$('view-editor').hidden) {
       e.preventDefault();
       finish();
     }
+  });
+
+  // Đổi ngôn ngữ ngay trên trang: chữ tĩnh đã được i18n.js gắn lại, ở đây vẽ lại phần do code tạo ra.
+  window.addEventListener('langchange', () => {
+    if (!$('view-message').hidden && lastMessage) renderMessage(lastMessage());
+    if (editorLoaded && !$('cards').contains(document.activeElement)) renderCards();
+    if (editorLoaded) renderStats();
+    renderConnText();
+    renderStatus();
   });
 
   // Mạng
@@ -1110,9 +1139,9 @@ function bindEvents() {
 bindEvents();
 boot().catch((e) => {
   console.warn('start', e);
-  showMessage({
-    title: 'Không mở được trang',
-    text: 'Trình duyệt này không hỗ trợ mã hóa cần thiết, hoặc link bị lỗi. Hãy dùng Chrome, Edge, Safari hoặc Firefox bản mới.',
-    action: 'Tải lại', onAction: () => location.reload(),
-  });
+  showMessage(() => ({
+    title: t('msg.crypto.title'),
+    text: t('msg.crypto.text'),
+    action: t('action.reload'), onAction: () => location.reload(),
+  }));
 });

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Zwevend venster</string>
     <string name="overlay_channel_desc">Bediening voor het actieve teleprompter-venster</string>
     <string name="action_cancel">Annuleren</string>
@@ -203,7 +203,7 @@
     <string name="onb_consent">Door verder te gaan, ga je akkoord met de %1$s en het %2$s.</string>
     <string name="onb_terms">Voorwaarden</string>
     <string name="onb_privacy">Privacybeleid</string>
-    <string name="onb_hero_desc">Telefoon die livestreamt met het tekstvenster van Floating Teleprompter op het scherm</string>
+    <string name="onb_hero_desc">Telefoon die livestreamt met het tekstvenster van Floating Teleprompter On Screen op het scherm</string>
     <string name="survey_prev">Vorige vraag</string>
     <string name="survey_skip">Overslaan</string>
     <string name="survey_q_purpose">Waarvoor ga je de app gebruiken?</string>
@@ -252,12 +252,7 @@
     <string name="ai_demo_footer">Firebase is niet ingesteld: de offline AI-simulatie wordt gebruikt.</string>
     <string name="ai_no_invent_footer">De AI voegt nooit prijzen of getallen toe die jij niet hebt ingevoerd.</string>
     <string name="ai_generate">Script schrijven</string>
-    <string name="ai_kind_label">Wat ga je filmen?</string>
-    <string name="ai_kind_live">Livestream</string>
-    <string name="ai_kind_live_sub">Opgedeeld in kernpuntkaarten</string>
-    <string name="ai_kind_short">Korte video</string>
-    <string name="ai_kind_short_sub">Doorlopend scrollende tekst</string>
-    <string name="ai_idea_label">Beschrijf je product in een paar punten</string>
+    <string name="ai_idea_label">Beschrijf je inhoud in een paar punten</string>
     <string name="ai_idea_hint" formatted="false">Inhoud, prijs, aanbieding, lengte, stijl… Voorbeeld: zonnebrand 50 ml, prijs [PRIJS], vanavond 30% korting voor de eerste 50 bestellingen.</string>
     <string name="ai_idea_desc">Idee voor script</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -417,9 +412,9 @@
     <string name="settings_brand_guide">Handleidingen per telefoonmerk</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">App delen</string>
-    <string name="settings_share_text">Floating Teleprompter – lees je script direct op je livescherm: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – lees je script direct op je livescherm: %1$s</string>
     <string name="settings_feedback">Feedback en ondersteuning</string>
-    <string name="settings_feedback_subject">Feedback over Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">Feedback over Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">Versie %1$s</string>
     <string name="perm_later">Later</string>
     <string name="perm_title">Eén stap om tekst boven andere apps te laten zweven</string>
@@ -431,10 +426,10 @@
     <string name="perm_brand_question">Gebruik je Xiaomi, Oppo of Vivo? %1$s</string>
     <string name="perm_brand_link">Bekijk de handleiding voor je telefoon</string>
     <string name="perm_illustration_path">Instellingen › Weergeven boven andere apps</string>
-    <string name="guide_xiaomi">Instellingen › Apps › Floating Teleprompter › Andere rechten: zet ‘Pop-upvensters tonen tijdens uitvoeren op de achtergrond’ en ‘Weergeven boven andere apps’ aan. Zet Autostart aan. Houd de app ingedrukt in Recente apps en tik op het slotje.</string>
-    <string name="guide_oppo">Instellingen › Apps › Floating Teleprompter: zet ‘Weergeven boven andere apps’ en ‘Automatisch starten toestaan’ aan. Kies bij Batterij ‘Achtergrondactiviteit toestaan’. Vergrendel de app in Recente apps.</string>
-    <string name="guide_vivo">i Manager › App-beheer › Floating Teleprompter: zet ‘Zwevend venster’ en ‘Autostart’ aan. Batterij › Hoog energieverbruik op de achtergrond: toestaan.</string>
-    <string name="guide_samsung">Instellingen › Apps › Floating Teleprompter › Batterij: kies ‘Onbeperkt’. Apparaatonderhoud › Batterij › Limieten voor achtergrondgebruik: haal de app uit ‘Apps in slaapstand’.</string>
+    <string name="guide_xiaomi">Instellingen › Apps › Floating Teleprompter On Screen › Andere rechten: zet ‘Pop-upvensters tonen tijdens uitvoeren op de achtergrond’ en ‘Weergeven boven andere apps’ aan. Zet Autostart aan. Houd de app ingedrukt in Recente apps en tik op het slotje.</string>
+    <string name="guide_oppo">Instellingen › Apps › Floating Teleprompter On Screen: zet ‘Weergeven boven andere apps’ en ‘Automatisch starten toestaan’ aan. Kies bij Batterij ‘Achtergrondactiviteit toestaan’. Vergrendel de app in Recente apps.</string>
+    <string name="guide_vivo">i Manager › App-beheer › Floating Teleprompter On Screen: zet ‘Zwevend venster’ en ‘Autostart’ aan. Batterij › Hoog energieverbruik op de achtergrond: toestaan.</string>
+    <string name="guide_samsung">Instellingen › Apps › Floating Teleprompter On Screen › Batterij: kies ‘Onbeperkt’. Apparaatonderhoud › Batterij › Limieten voor achtergrondgebruik: haal de app uit ‘Apps in slaapstand’.</string>
     <string name="action_copy">Kopiëren</string>
     <string name="action_share">Delen</string>
     <string name="web_error_sign_in">Anoniem inloggen is mislukt.</string>
@@ -474,6 +469,9 @@
     <string name="web_step3">Typ of plak, de tekst verschijnt hier</string>
     <string name="web_connected">Verbonden</string>
     <string name="web_connected_to">Verbonden · %1$s</string>
+    <string name="web_browser_on_os">%1$s op %2$s</string>
+    <string name="web_browser_generic">Browser</string>
+    <string name="web_lang" translatable="false">nl</string>
     <string name="web_start_typing">Begin met typen op je computer; de tekst verschijnt hier na ongeveer 1 seconde.</string>
     <string name="web_status_done">op de computer is op Klaar getikt</string>
     <string name="web_status_receiving">ontvangen</string>

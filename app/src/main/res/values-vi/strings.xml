@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Cửa sổ nổi</string>
     <string name="overlay_channel_desc">Điều khiển cửa sổ teleprompter đang chạy</string>
 
@@ -216,7 +216,7 @@
     <string name="onb_consent">Khi tiếp tục, bạn đồng ý với %1$s và %2$s.</string>
     <string name="onb_terms">Điều khoản</string>
     <string name="onb_privacy">Chính sách bảo mật</string>
-    <string name="onb_hero_desc">Điện thoại đang livestream với cửa sổ chữ nổi Floating Teleprompter trên màn hình</string>
+    <string name="onb_hero_desc">Điện thoại đang livestream với cửa sổ chữ nổi Floating Teleprompter On Screen</string>
     <string name="survey_prev">Câu trước</string>
     <string name="survey_skip">Bỏ qua</string>
     <string name="survey_q_purpose">Bạn dùng ứng dụng để làm gì?</string>
@@ -265,12 +265,7 @@
     <string name="ai_demo_footer">Chưa cấu hình Firebase: đang dùng bản AI mô phỏng ngoại tuyến.</string>
     <string name="ai_no_invent_footer">AI không tự thêm giá hay con số bạn chưa nhập.</string>
     <string name="ai_generate">Viết kịch bản</string>
-    <string name="ai_kind_label">Bạn quay gì?</string>
-    <string name="ai_kind_live">Livestream</string>
-    <string name="ai_kind_live_sub">Chia thành thẻ ý chính</string>
-    <string name="ai_kind_short">Video ngắn</string>
-    <string name="ai_kind_short_sub">Văn bản cuộn liền</string>
-    <string name="ai_idea_label">Kể vài ý về sản phẩm</string>
+    <string name="ai_idea_label">Kể vài ý về nội dung</string>
     <string name="ai_idea_hint" formatted="false">Nội dung, giá, ưu đãi, độ dài, phong cách… Ví dụ: Kem chống nắng 50ml, giá [GIÁ], tối nay giảm 30% cho 50 đơn đầu.</string>
     <string name="ai_idea_desc">Ý tưởng kịch bản</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -426,9 +421,9 @@
     <string name="settings_brand_guide">Hướng dẫn theo hãng máy</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Chia sẻ ứng dụng</string>
-    <string name="settings_share_text">Floating Teleprompter – đọc kịch bản ngay trên màn hình live: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – đọc kịch bản ngay trên màn hình live: %1$s</string>
     <string name="settings_feedback">Góp ý và hỗ trợ</string>
-    <string name="settings_feedback_subject">Góp ý Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">Góp ý Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">Phiên bản %1$s</string>
     <string name="perm_later">Để sau</string>
     <string name="perm_title">Một bước để chữ nổi được trên ứng dụng khác</string>
@@ -440,10 +435,10 @@
     <string name="perm_brand_question">Dùng Xiaomi, Oppo hoặc Vivo? %1$s</string>
     <string name="perm_brand_link">Xem hướng dẫn riêng</string>
     <string name="perm_illustration_path">Cài đặt › Hiển thị trên ứng dụng khác</string>
-    <string name="guide_xiaomi">Cài đặt › Ứng dụng › Floating Teleprompter › Quyền khác: bật \"Hiển thị cửa sổ bật lên khi chạy trong nền\" và \"Hiển thị trên ứng dụng khác\". Bật Tự khởi động. Trong đa nhiệm, giữ ứng dụng rồi chọn biểu tượng khóa.</string>
-    <string name="guide_oppo">Cài đặt › Ứng dụng › Floating Teleprompter: bật \"Hiển thị trên ứng dụng khác\", \"Cho phép tự khởi chạy\". Mục Pin: chọn \"Cho phép hoạt động nền\". Khóa ứng dụng trong đa nhiệm.</string>
-    <string name="guide_vivo">i Manager › Quản lý ứng dụng › Floating Teleprompter: bật \"Cửa sổ nổi\" và \"Tự khởi động\". Pin › Tiêu thụ điện nền cao: cho phép.</string>
-    <string name="guide_samsung">Cài đặt › Ứng dụng › Floating Teleprompter › Pin: chọn \"Không hạn chế\". Chăm sóc thiết bị › Pin › Giới hạn sử dụng nền: bỏ ứng dụng khỏi \"Ứng dụng ngủ\".</string>
+    <string name="guide_xiaomi">Cài đặt › Ứng dụng › Floating Teleprompter On Screen › Quyền khác: bật \"Hiển thị cửa sổ bật lên khi chạy trong nền\" và \"Hiển thị trên ứng dụng khác\". Bật Tự khởi động. Trong đa nhiệm, giữ ứng dụng rồi chọn biểu tượng khóa.</string>
+    <string name="guide_oppo">Cài đặt › Ứng dụng › Floating Teleprompter On Screen: bật \"Hiển thị trên ứng dụng khác\", \"Cho phép tự khởi chạy\". Mục Pin: chọn \"Cho phép hoạt động nền\". Khóa ứng dụng trong đa nhiệm.</string>
+    <string name="guide_vivo">i Manager › Quản lý ứng dụng › Floating Teleprompter On Screen: bật \"Cửa sổ nổi\" và \"Tự khởi động\". Pin › Tiêu thụ điện nền cao: cho phép.</string>
+    <string name="guide_samsung">Cài đặt › Ứng dụng › Floating Teleprompter On Screen › Pin: chọn \"Không hạn chế\". Chăm sóc thiết bị › Pin › Giới hạn sử dụng nền: bỏ ứng dụng khỏi \"Ứng dụng ngủ\".</string>
     <string name="action_copy">Sao chép</string>
     <string name="action_share">Chia sẻ</string>
     <string name="web_error_sign_in">Không đăng nhập ẩn danh được.</string>
@@ -481,6 +476,9 @@
     <string name="web_step3">Gõ hoặc dán, chữ tự hiện ở đây</string>
     <string name="web_connected">Đã kết nối</string>
     <string name="web_connected_to">Đã kết nối · %1$s</string>
+    <string name="web_browser_on_os">%1$s trên %2$s</string>
+    <string name="web_browser_generic">Trình duyệt</string>
+    <string name="web_lang" translatable="false">vi</string>
     <string name="web_start_typing">Bắt đầu gõ trên máy tính, nội dung sẽ hiện ở đây sau khoảng 1 giây.</string>
     <string name="web_status_done">máy tính đã bấm Xong</string>
     <string name="web_status_receiving">đang nhận</string>

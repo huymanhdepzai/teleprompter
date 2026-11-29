@@ -76,6 +76,7 @@ import com.teleppapp.teleprompter.ui.components.glass
 import com.teleppapp.teleprompter.ui.components.glassBackdrop
 import com.teleppapp.teleprompter.ui.components.glassButton
 import com.teleppapp.teleprompter.ui.theme.TeleColors
+import com.teleppapp.teleprompter.util.Fmt
 import com.teleppapp.teleprompter.util.res
 import kotlinx.coroutines.delay
 
@@ -258,7 +259,7 @@ private fun BrowserStatus(state: WebLinkState) {
     val editing = state.online && state.browsers.isNotEmpty()
     val text = when {
         !state.online -> stringResource(R.string.weblink_offline)
-        editing -> stringResource(R.string.weblink_editing, state.browsers.distinct().joinToString(", "))
+        editing -> stringResource(R.string.weblink_editing, Fmt.joinList(res(), state.browsers.map { Fmt.browserLabel(res(), it) }.distinct()))
         else -> stringResource(R.string.weblink_idle)
     }
     val dot = when {

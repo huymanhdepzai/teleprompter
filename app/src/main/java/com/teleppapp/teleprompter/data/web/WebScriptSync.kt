@@ -1,7 +1,10 @@
 package com.teleppapp.teleprompter.data.web
 
+import android.content.Context
 import android.util.Log
 import com.teleppapp.teleprompter.BuildConfig
+import com.teleppapp.teleprompter.R
+import dagger.hilt.android.qualifiers.ApplicationContext
 import com.teleppapp.teleprompter.data.ScriptRepository
 import com.teleppapp.teleprompter.data.WebLinkEvent
 import kotlinx.coroutines.CoroutineScope
@@ -39,6 +42,7 @@ import javax.inject.Singleton
  */
 @Singleton
 class WebScriptSync @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val relay: RelayClient,
     private val repo: ScriptRepository,
 ) {
@@ -89,7 +93,8 @@ class WebScriptSync @Inject constructor(
     /** Cửa sổ nổi đang chạy: giữ kết nối để trình duyệt vẫn sửa được kịch bản khi đang live. */
     fun setLive(on: Boolean) = if (on) relay.acquire(TAG_LIVE) else relay.release(TAG_LIVE)
 
-    fun urlFor(link: LinkKeys) = link.url(BuildConfig.WEB_HOST)
+    /** Link cho trình duyệt, kèm ngôn ngữ app đang hiển thị để trang web mở cùng ngôn ngữ. */
+    fun urlFor(link: LinkKeys) = link.url(BuildConfig.WEB_HOST, context.getString(R.string.web_lang))
 
     /** Link riêng của kịch bản; chưa có thì tạo. */
     suspend fun ensureLink(scriptId: String): LinkKeys = mutex.withLock {
@@ -129,7 +134,7 @@ class WebScriptSync @Inject constructor(
                 val msg = WireMsg.open(link.key, link.linkId, e.data) ?: return
                 when (msg.type) {
                     WireMsg.HELLO -> {
-                        setBrowser(e.room, e.from, msg.client.orEmpty().take(80))
+                        setBrowser(e.room, e.from, msg.browserKey())
                         sendState(scriptId, link, to = e.from)
                     }
                     WireMsg.EDIT -> onEdit(scriptId, link, e.from, msg)

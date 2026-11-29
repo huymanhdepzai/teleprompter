@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">تیرتی ونڈو</string>
     <string name="overlay_channel_desc">چلتی ہوئی ٹیلی پرامپٹر ونڈو کے کنٹرولز</string>
     <string name="action_cancel">منسوخ کریں</string>
@@ -203,7 +203,7 @@
     <string name="onb_consent">جاری رکھ کر آپ %1$s اور %2$s سے اتفاق کرتے ہیں۔</string>
     <string name="onb_terms">شرائط</string>
     <string name="onb_privacy">رازداری کی پالیسی</string>
-    <string name="onb_hero_desc">لائیو کرتا فون، اسکرین پر Floating Teleprompter کی متن ونڈو</string>
+    <string name="onb_hero_desc">لائیو کرتا فون، اسکرین پر Floating Teleprompter On Screen کی متن ونڈو</string>
     <string name="survey_prev">پچھلا سوال</string>
     <string name="survey_skip">چھوڑیں</string>
     <string name="survey_q_purpose">آپ ایپ کس لیے استعمال کریں گے؟</string>
@@ -252,12 +252,7 @@
     <string name="ai_demo_footer">‏Firebase سیٹ نہیں ہے: آف لائن AI نقل استعمال ہو رہی ہے۔</string>
     <string name="ai_no_invent_footer">AI کبھی ایسی قیمت یا نمبر شامل نہیں کرتا جو آپ نے نہیں لکھا۔</string>
     <string name="ai_generate">اسکرپٹ لکھیں</string>
-    <string name="ai_kind_label">آپ کیا شوٹ کر رہے ہیں؟</string>
-    <string name="ai_kind_live">لائیو</string>
-    <string name="ai_kind_live_sub">اہم نکات کے کارڈز میں تقسیم</string>
-    <string name="ai_kind_short">مختصر ویڈیو</string>
-    <string name="ai_kind_short_sub">مسلسل اسکرول ہوتا متن</string>
-    <string name="ai_idea_label">اپنی پروڈکٹ کے بارے میں چند باتیں بتائیں</string>
+    <string name="ai_idea_label">اپنے مواد کے بارے میں چند باتیں بتائیں</string>
     <string name="ai_idea_hint" formatted="false">مواد، قیمت، آفر، دورانیہ، انداز… مثال: سن اسکرین 50 ml، قیمت [قیمت]، آج رات پہلے 50 آرڈرز پر 30% رعایت۔</string>
     <string name="ai_idea_desc">اسکرپٹ کا خیال</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -417,9 +412,9 @@
     <string name="settings_brand_guide">فون برانڈ کے لحاظ سے رہنمائی</string>
     <string name="settings_brand_guide_sub">Xiaomi، Oppo، Vivo، Samsung</string>
     <string name="settings_share">ایپ شیئر کریں</string>
-    <string name="settings_share_text">Floating Teleprompter – اپنا اسکرپٹ لائیو اسکرین پر ہی پڑھیں: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – اپنا اسکرپٹ لائیو اسکرین پر ہی پڑھیں: %1$s</string>
     <string name="settings_feedback">رائے اور مدد</string>
-    <string name="settings_feedback_subject">Floating Teleprompter کے بارے میں رائے %1$s</string>
+    <string name="settings_feedback_subject">Floating Teleprompter On Screen کے بارے میں رائے %1$s</string>
     <string name="settings_version">ورژن %1$s</string>
     <string name="perm_later">بعد میں</string>
     <string name="perm_title">دوسری ایپس کے اوپر متن دکھانے کے لیے ایک قدم</string>
@@ -431,10 +426,10 @@
     <string name="perm_brand_question">Xiaomi، Oppo یا Vivo استعمال کرتے ہیں؟ %1$s</string>
     <string name="perm_brand_link">اپنے فون کی رہنمائی دیکھیں</string>
     <string name="perm_illustration_path">ترتیبات › دوسری ایپس کے اوپر دکھائیں</string>
-    <string name="guide_xiaomi">ترتیبات › ایپس › Floating Teleprompter › دیگر اجازتیں: \"پس منظر میں چلتے ہوئے پاپ اپ ونڈوز دکھائیں\" اور \"دوسری ایپس کے اوپر دکھائیں\" آن کریں۔ آٹو اسٹارٹ آن کریں۔ حالیہ ایپس میں ایپ کو دبا کر رکھیں اور تالے کے آئیکن پر ٹیپ کریں۔</string>
-    <string name="guide_oppo">ترتیبات › ایپس › Floating Teleprompter: \"دوسری ایپس کے اوپر دکھائیں\" اور \"آٹو لانچ کی اجازت دیں\" آن کریں۔ بیٹری میں \"پس منظر کی سرگرمی کی اجازت دیں\" منتخب کریں۔ حالیہ ایپس میں ایپ کو لاک کریں۔</string>
-    <string name="guide_vivo">i Manager › ایپ مینیجر › Floating Teleprompter: \"تیرتی ونڈو\" اور \"آٹو اسٹارٹ\" آن کریں۔ بیٹری › پس منظر میں زیادہ بجلی کا استعمال: اجازت دیں۔</string>
-    <string name="guide_samsung">ترتیبات › ایپس › Floating Teleprompter › بیٹری: \"غیر محدود\" منتخب کریں۔ ڈیوائس کی دیکھ بھال › بیٹری › پس منظر کے استعمال کی حدود: ایپ کو \"سوئی ہوئی ایپس\" سے ہٹا دیں۔</string>
+    <string name="guide_xiaomi">ترتیبات › ایپس › Floating Teleprompter On Screen › دیگر اجازتیں: \"پس منظر میں چلتے ہوئے پاپ اپ ونڈوز دکھائیں\" اور \"دوسری ایپس کے اوپر دکھائیں\" آن کریں۔ آٹو اسٹارٹ آن کریں۔ حالیہ ایپس میں ایپ کو دبا کر رکھیں اور تالے کے آئیکن پر ٹیپ کریں۔</string>
+    <string name="guide_oppo">ترتیبات › ایپس › Floating Teleprompter On Screen: \"دوسری ایپس کے اوپر دکھائیں\" اور \"آٹو لانچ کی اجازت دیں\" آن کریں۔ بیٹری میں \"پس منظر کی سرگرمی کی اجازت دیں\" منتخب کریں۔ حالیہ ایپس میں ایپ کو لاک کریں۔</string>
+    <string name="guide_vivo">i Manager › ایپ مینیجر › Floating Teleprompter On Screen: \"تیرتی ونڈو\" اور \"آٹو اسٹارٹ\" آن کریں۔ بیٹری › پس منظر میں زیادہ بجلی کا استعمال: اجازت دیں۔</string>
+    <string name="guide_samsung">ترتیبات › ایپس › Floating Teleprompter On Screen › بیٹری: \"غیر محدود\" منتخب کریں۔ ڈیوائس کی دیکھ بھال › بیٹری › پس منظر کے استعمال کی حدود: ایپ کو \"سوئی ہوئی ایپس\" سے ہٹا دیں۔</string>
     <string name="action_copy">کاپی کریں</string>
     <string name="action_share">شیئر کریں</string>
     <string name="web_error_sign_in">گمنام طور پر سائن ان نہیں ہو سکا۔</string>
@@ -474,6 +469,9 @@
     <string name="web_step3">لکھیں یا پیسٹ کریں، متن یہاں آ جائے گا</string>
     <string name="web_connected">جڑ گیا</string>
     <string name="web_connected_to">جڑ گیا · %1$s</string>
+    <string name="web_browser_on_os">%2$s پر %1$s</string>
+    <string name="web_browser_generic">براؤزر</string>
+    <string name="web_lang" translatable="false">ur</string>
     <string name="web_start_typing">کمپیوٹر پر لکھنا شروع کریں؛ متن تقریباً 1 سیکنڈ میں یہاں آ جائے گا۔</string>
     <string name="web_status_done">کمپیوٹر پر ہو گیا دبایا گیا</string>
     <string name="web_status_receiving">موصول ہو رہا ہے</string>

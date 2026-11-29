@@ -376,7 +376,7 @@ private fun ReceivingCard(state: WebPairState) {
             Text(
                 when {
                     state.reconnecting -> stringResource(R.string.web_reconnecting)
-                    s.clientInfo.isNotBlank() -> stringResource(R.string.web_connected_to, s.clientInfo)
+                    s.clientInfo.isNotBlank() -> stringResource(R.string.web_connected_to, Fmt.browserLabel(res(), s.clientInfo))
                     else -> stringResource(R.string.web_connected)
                 },
                 fontSize = 13.sp, fontWeight = FontWeight.SemiBold,

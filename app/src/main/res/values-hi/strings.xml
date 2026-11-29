@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">फ़्लोटिंग विंडो</string>
     <string name="overlay_channel_desc">चल रही टेलीप्रॉम्प्टर विंडो के कंट्रोल</string>
     <string name="action_cancel">रद्द करें</string>
@@ -203,7 +203,7 @@
     <string name="onb_consent">जारी रखकर, आप %1$s और %2$s से सहमत होते हैं।</string>
     <string name="onb_terms">शर्तें</string>
     <string name="onb_privacy">निजता नीति</string>
-    <string name="onb_hero_desc">लाइव करता फ़ोन, स्क्रीन पर Floating Teleprompter की टेक्स्ट विंडो</string>
+    <string name="onb_hero_desc">लाइव करता फ़ोन, स्क्रीन पर Floating Teleprompter On Screen की टेक्स्ट विंडो</string>
     <string name="survey_prev">पिछला सवाल</string>
     <string name="survey_skip">छोड़ें</string>
     <string name="survey_q_purpose">आप ऐप का इस्तेमाल किसलिए करेंगे?</string>
@@ -252,12 +252,7 @@
     <string name="ai_demo_footer">Firebase सेट नहीं है: ऑफ़लाइन AI सिमुलेशन चल रहा है।</string>
     <string name="ai_no_invent_footer">AI कभी ऐसी कीमत या संख्या नहीं जोड़ता जो आपने नहीं लिखी।</string>
     <string name="ai_generate">स्क्रिप्ट लिखें</string>
-    <string name="ai_kind_label">आप क्या शूट कर रहे हैं?</string>
-    <string name="ai_kind_live">लाइव</string>
-    <string name="ai_kind_live_sub">मुख्य बातों के कार्ड में बांटें</string>
-    <string name="ai_kind_short">छोटा वीडियो</string>
-    <string name="ai_kind_short_sub">लगातार स्क्रोल होता टेक्स्ट</string>
-    <string name="ai_idea_label">अपने प्रोडक्ट के बारे में कुछ बातें बताएं</string>
+    <string name="ai_idea_label">अपने कंटेंट के बारे में कुछ बातें बताएं</string>
     <string name="ai_idea_hint" formatted="false">सामग्री, कीमत, ऑफ़र, लंबाई, अंदाज़… उदाहरण: सनस्क्रीन 50 ml, कीमत [कीमत], आज रात पहले 50 ऑर्डर पर 30% छूट।</string>
     <string name="ai_idea_desc">स्क्रिप्ट का आइडिया</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -417,9 +412,9 @@
     <string name="settings_brand_guide">फ़ोन ब्रैंड के हिसाब से गाइड</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">ऐप शेयर करें</string>
-    <string name="settings_share_text">Floating Teleprompter – अपनी स्क्रिप्ट लाइव स्क्रीन पर ही पढ़ें: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – अपनी स्क्रिप्ट लाइव स्क्रीन पर ही पढ़ें: %1$s</string>
     <string name="settings_feedback">सुझाव और सहायता</string>
-    <string name="settings_feedback_subject">Floating Teleprompter सुझाव %1$s</string>
+    <string name="settings_feedback_subject">Floating Teleprompter On Screen सुझाव %1$s</string>
     <string name="settings_version">वर्शन %1$s</string>
     <string name="perm_later">बाद में</string>
     <string name="perm_title">दूसरे ऐप के ऊपर टेक्स्ट दिखाने के लिए एक कदम</string>
@@ -431,10 +426,10 @@
     <string name="perm_brand_question">Xiaomi, Oppo या Vivo इस्तेमाल करते हैं? %1$s</string>
     <string name="perm_brand_link">अपने फ़ोन की गाइड देखें</string>
     <string name="perm_illustration_path">सेटिंग › दूसरे ऐप के ऊपर दिखाएं</string>
-    <string name="guide_xiaomi">सेटिंग › ऐप › Floating Teleprompter › अन्य अनुमतियां: \"बैकग्राउंड में चलते समय पॉप-अप विंडो दिखाएं\" और \"दूसरे ऐप के ऊपर दिखाएं\" चालू करें। ऑटोस्टार्ट चालू करें। हाल के ऐप में, ऐप को दबाकर रखें और लॉक आइकन चुनें।</string>
-    <string name="guide_oppo">सेटिंग › ऐप › Floating Teleprompter: \"दूसरे ऐप के ऊपर दिखाएं\" और \"ऑटो लॉन्च की अनुमति दें\" चालू करें। बैटरी में \"बैकग्राउंड गतिविधि की अनुमति दें\" चुनें। हाल के ऐप में ऐप को लॉक करें।</string>
-    <string name="guide_vivo">i Manager › ऐप मैनेजर › Floating Teleprompter: \"फ़्लोटिंग विंडो\" और \"ऑटोस्टार्ट\" चालू करें। बैटरी › बैकग्राउंड में ज़्यादा बिजली खपत: अनुमति दें।</string>
-    <string name="guide_samsung">सेटिंग › ऐप › Floating Teleprompter › बैटरी: \"अप्रतिबंधित\" चुनें। डिवाइस केयर › बैटरी › बैकग्राउंड उपयोग सीमाएं: ऐप को \"स्लीपिंग ऐप\" से हटाएं।</string>
+    <string name="guide_xiaomi">सेटिंग › ऐप › Floating Teleprompter On Screen › अन्य अनुमतियां: \"बैकग्राउंड में चलते समय पॉप-अप विंडो दिखाएं\" और \"दूसरे ऐप के ऊपर दिखाएं\" चालू करें। ऑटोस्टार्ट चालू करें। हाल के ऐप में, ऐप को दबाकर रखें और लॉक आइकन चुनें।</string>
+    <string name="guide_oppo">सेटिंग › ऐप › Floating Teleprompter On Screen: \"दूसरे ऐप के ऊपर दिखाएं\" और \"ऑटो लॉन्च की अनुमति दें\" चालू करें। बैटरी में \"बैकग्राउंड गतिविधि की अनुमति दें\" चुनें। हाल के ऐप में ऐप को लॉक करें।</string>
+    <string name="guide_vivo">i Manager › ऐप मैनेजर › Floating Teleprompter On Screen: \"फ़्लोटिंग विंडो\" और \"ऑटोस्टार्ट\" चालू करें। बैटरी › बैकग्राउंड में ज़्यादा बिजली खपत: अनुमति दें।</string>
+    <string name="guide_samsung">सेटिंग › ऐप › Floating Teleprompter On Screen › बैटरी: \"अप्रतिबंधित\" चुनें। डिवाइस केयर › बैटरी › बैकग्राउंड उपयोग सीमाएं: ऐप को \"स्लीपिंग ऐप\" से हटाएं।</string>
     <string name="action_copy">कॉपी करें</string>
     <string name="action_share">शेयर करें</string>
     <string name="web_error_sign_in">गुमनाम रूप से साइन इन नहीं हो सका।</string>
@@ -474,6 +469,9 @@
     <string name="web_step3">लिखें या पेस्ट करें, टेक्स्ट यहां दिखेगा</string>
     <string name="web_connected">जुड़ गया</string>
     <string name="web_connected_to">जुड़ गया · %1$s</string>
+    <string name="web_browser_on_os">%2$s पर %1$s</string>
+    <string name="web_browser_generic">ब्राउज़र</string>
+    <string name="web_lang" translatable="false">hi</string>
     <string name="web_start_typing">कंप्यूटर पर लिखना शुरू करें; टेक्स्ट लगभग 1 सेकंड में यहां दिखेगा।</string>
     <string name="web_status_done">कंप्यूटर पर हो गया दबाया गया</string>
     <string name="web_status_receiving">मिल रहा है</string>

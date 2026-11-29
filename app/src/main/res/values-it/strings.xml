@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Finestra mobile</string>
     <string name="overlay_channel_desc">Controlli della finestra del gobbo in esecuzione</string>
     <string name="action_cancel">Annulla</string>
@@ -208,7 +208,7 @@
     <string name="onb_consent">Continuando, accetti i %1$s e l\'%2$s.</string>
     <string name="onb_terms">Termini di servizio</string>
     <string name="onb_privacy">Informativa sulla privacy</string>
-    <string name="onb_hero_desc">Telefono in diretta con la finestra di testo di Floating Teleprompter sullo schermo</string>
+    <string name="onb_hero_desc">Telefono in diretta con la finestra di testo di Floating Teleprompter On Screen sullo schermo</string>
     <string name="survey_prev">Domanda precedente</string>
     <string name="survey_skip">Salta</string>
     <string name="survey_q_purpose">Per cosa userai l\'app?</string>
@@ -257,12 +257,7 @@
     <string name="ai_demo_footer">Firebase non è configurato: si usa la simulazione IA offline.</string>
     <string name="ai_no_invent_footer">L\'IA non aggiunge mai prezzi o numeri che non hai inserito.</string>
     <string name="ai_generate">Scrivi copione</string>
-    <string name="ai_kind_label">Cosa stai filmando?</string>
-    <string name="ai_kind_live">Diretta</string>
-    <string name="ai_kind_live_sub">Diviso in schede con i punti chiave</string>
-    <string name="ai_kind_short">Video breve</string>
-    <string name="ai_kind_short_sub">Testo continuo che scorre</string>
-    <string name="ai_idea_label">Descrivi il tuo prodotto in qualche punto</string>
+    <string name="ai_idea_label">Descrivi il tuo contenuto in qualche punto</string>
     <string name="ai_idea_hint" formatted="false">Contenuto, prezzo, offerta, durata, stile… Esempio: crema solare 50 ml, prezzo [PREZZO], stasera 30% in meno per i primi 50 ordini.</string>
     <string name="ai_idea_desc">Idea per il copione</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -426,9 +421,9 @@
     <string name="settings_brand_guide">Guide per marca di telefono</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Condividi app</string>
-    <string name="settings_share_text">Floating Teleprompter: leggi il tuo copione direttamente sullo schermo della diretta: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen: leggi il tuo copione direttamente sullo schermo della diretta: %1$s</string>
     <string name="settings_feedback">Feedback e assistenza</string>
-    <string name="settings_feedback_subject">Feedback su Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">Feedback su Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">Versione %1$s</string>
     <string name="perm_later">Più tardi</string>
     <string name="perm_title">Un passaggio per far fluttuare il testo sopra altre app</string>
@@ -440,10 +435,10 @@
     <string name="perm_brand_question">Usi Xiaomi, Oppo o Vivo? %1$s</string>
     <string name="perm_brand_link">Vedi la guida per il tuo telefono</string>
     <string name="perm_illustration_path">Impostazioni › Mostra sopra altre app</string>
-    <string name="guide_xiaomi">Impostazioni › App › Floating Teleprompter › Altre autorizzazioni: attiva \"Mostra finestre pop-up in esecuzione in background\" e \"Mostra sopra altre app\". Attiva l\'Avvio automatico. Nelle app recenti tieni premuta l\'app e tocca il lucchetto.</string>
-    <string name="guide_oppo">Impostazioni › App › Floating Teleprompter: attiva \"Mostra sopra altre app\" e \"Consenti avvio automatico\". In Batteria scegli \"Consenti attività in background\". Blocca l\'app nelle app recenti.</string>
-    <string name="guide_vivo">i Manager › Gestione app › Floating Teleprompter: attiva \"Finestra mobile\" e \"Avvio automatico\". Batteria › Consumo elevato in background: consenti.</string>
-    <string name="guide_samsung">Impostazioni › Applicazioni › Floating Teleprompter › Batteria: scegli \"Senza restrizioni\". Assistenza dispositivo › Batteria › Limiti utilizzo in background: togli l\'app dalle \"App in sospensione\".</string>
+    <string name="guide_xiaomi">Impostazioni › App › Floating Teleprompter On Screen › Altre autorizzazioni: attiva \"Mostra finestre pop-up in esecuzione in background\" e \"Mostra sopra altre app\". Attiva l\'Avvio automatico. Nelle app recenti tieni premuta l\'app e tocca il lucchetto.</string>
+    <string name="guide_oppo">Impostazioni › App › Floating Teleprompter On Screen: attiva \"Mostra sopra altre app\" e \"Consenti avvio automatico\". In Batteria scegli \"Consenti attività in background\". Blocca l\'app nelle app recenti.</string>
+    <string name="guide_vivo">i Manager › Gestione app › Floating Teleprompter On Screen: attiva \"Finestra mobile\" e \"Avvio automatico\". Batteria › Consumo elevato in background: consenti.</string>
+    <string name="guide_samsung">Impostazioni › Applicazioni › Floating Teleprompter On Screen › Batteria: scegli \"Senza restrizioni\". Assistenza dispositivo › Batteria › Limiti utilizzo in background: togli l\'app dalle \"App in sospensione\".</string>
     <string name="action_copy">Copia</string>
     <string name="action_share">Condividi</string>
     <string name="web_error_sign_in">Impossibile accedere in modo anonimo.</string>
@@ -485,6 +480,9 @@
     <string name="web_step3">Scrivi o incolla, il testo appare qui</string>
     <string name="web_connected">Connesso</string>
     <string name="web_connected_to">Connesso · %1$s</string>
+    <string name="web_browser_on_os">%1$s su %2$s</string>
+    <string name="web_browser_generic">Browser</string>
+    <string name="web_lang" translatable="false">it</string>
     <string name="web_start_typing">Inizia a scrivere sul computer; il testo apparirà qui in circa 1 secondo.</string>
     <string name="web_status_done">sul computer è stato toccato Fine</string>
     <string name="web_status_receiving">ricezione in corso</string>

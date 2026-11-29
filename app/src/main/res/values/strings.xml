@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Floating window</string>
     <string name="overlay_channel_desc">Controls for the running teleprompter window</string>
 
@@ -287,7 +287,7 @@
     <string name="onb_terms">Terms</string>
     <!-- Link text inside onb_consent; also a Settings row -->
     <string name="onb_privacy">Privacy Policy</string>
-    <string name="onb_hero_desc">Phone livestreaming with the Floating Teleprompter text window on screen</string>
+    <string name="onb_hero_desc">Phone livestreaming with the Floating Teleprompter On Screen text window</string>
     <!-- Back button in the survey: go to the previous question -->
     <string name="survey_prev">Previous question</string>
     <string name="survey_skip">Skip</string>
@@ -345,13 +345,8 @@
     <string name="ai_no_invent_footer">The AI never adds prices or numbers you didn\'t enter.</string>
     <!-- Button: ask the AI to write the script -->
     <string name="ai_generate">Write script</string>
-    <string name="ai_kind_label">What are you filming?</string>
     <!-- Content type: live selling stream -->
-    <string name="ai_kind_live">Livestream</string>
-    <string name="ai_kind_live_sub">Split into key-point cards</string>
-    <string name="ai_kind_short">Short video</string>
-    <string name="ai_kind_short_sub">Continuous scrolling text</string>
-    <string name="ai_idea_label">Describe your product in a few points</string>
+    <string name="ai_idea_label">Describe your content in a few points</string>
     <!-- Input placeholder. Keep [PRICE] in square brackets and translate the word inside; it marks a blank for the user to fill in -->
     <string name="ai_idea_hint" formatted="false">Content, price, offer, length, style… Example: Sunscreen 50 ml, price [PRICE], 30% off tonight for the first 50 orders.</string>
     <string name="ai_idea_desc">Script idea</string>
@@ -545,10 +540,10 @@
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Share app</string>
     <!-- Share message. %1$s = Play Store link -->
-    <string name="settings_share_text">Floating Teleprompter – read your script right on your live screen: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – read your script right on your live screen: %1$s</string>
     <string name="settings_feedback">Feedback and support</string>
     <!-- Email subject. %1$s = app version -->
-    <string name="settings_feedback_subject">Floating Teleprompter feedback %1$s</string>
+    <string name="settings_feedback_subject">Floating Teleprompter On Screen feedback %1$s</string>
     <string name="settings_version">Version %1$s</string>
     <!-- Button: skip granting the permission for now -->
     <string name="perm_later">Later</string>
@@ -565,10 +560,10 @@
     <!-- Illustration of Android settings path. Use the Android system wording in your language -->
     <string name="perm_illustration_path">Settings › Display over other apps</string>
     <!-- Phone brand guides: settings paths and option names should match the phone's system wording in your language -->
-    <string name="guide_xiaomi">Settings › Apps › Floating Teleprompter › Other permissions: turn on \"Display pop-up windows while running in the background\" and \"Display over other apps\". Turn on Autostart. In Recents, hold the app and tap the lock icon.</string>
-    <string name="guide_oppo">Settings › Apps › Floating Teleprompter: turn on \"Display over other apps\" and \"Allow auto launch\". Under Battery, choose \"Allow background activity\". Lock the app in Recents.</string>
-    <string name="guide_vivo">i Manager › App manager › Floating Teleprompter: turn on \"Floating window\" and \"Autostart\". Battery › High background power consumption: allow.</string>
-    <string name="guide_samsung">Settings › Apps › Floating Teleprompter › Battery: choose \"Unrestricted\". Device care › Battery › Background usage limits: remove the app from \"Sleeping apps\".</string>
+    <string name="guide_xiaomi">Settings › Apps › Floating Teleprompter On Screen › Other permissions: turn on \"Display pop-up windows while running in the background\" and \"Display over other apps\". Turn on Autostart. In Recents, hold the app and tap the lock icon.</string>
+    <string name="guide_oppo">Settings › Apps › Floating Teleprompter On Screen: turn on \"Display over other apps\" and \"Allow auto launch\". Under Battery, choose \"Allow background activity\". Lock the app in Recents.</string>
+    <string name="guide_vivo">i Manager › App manager › Floating Teleprompter On Screen: turn on \"Floating window\" and \"Autostart\". Battery › High background power consumption: allow.</string>
+    <string name="guide_samsung">Settings › Apps › Floating Teleprompter On Screen › Battery: choose \"Unrestricted\". Device care › Battery › Background usage limits: remove the app from \"Sleeping apps\".</string>
 
     <!-- Write on a computer (web pairing) -->
     <string name="action_copy">Copy</string>
@@ -613,6 +608,10 @@
     <string name="web_connected">Connected</string>
     <!-- %1$s = the computer's browser and OS, e.g. "Chrome · Windows" -->
     <string name="web_connected_to">Connected · %1$s</string>
+    <string name="web_browser_on_os">%1$s on %2$s</string>
+    <string name="web_browser_generic">Browser</string>
+    <!-- Mã ngôn ngữ trang web soạn trên máy tính (link mở trang cùng ngôn ngữ với app). Không dịch. -->
+    <string name="web_lang" translatable="false">en</string>
     <string name="web_start_typing">Start typing on your computer; the text will appear here in about 1 second.</string>
     <!-- Status of the script being received from the computer -->
     <string name="web_status_done">computer tapped Done</string>

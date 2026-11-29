@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Floating Teleprompter</string>
+    <string name="app_name">Floating Teleprompter On Screen</string>
     <string name="overlay_channel_name">Tetingkap terapung</string>
     <string name="overlay_channel_desc">Kawalan untuk tetingkap teleprompter yang sedang berjalan</string>
     <string name="action_cancel">Batal</string>
@@ -198,7 +198,7 @@
     <string name="onb_consent">Dengan meneruskan, anda bersetuju dengan %1$s dan %2$s.</string>
     <string name="onb_terms">Terma</string>
     <string name="onb_privacy">Dasar Privasi</string>
-    <string name="onb_hero_desc">Telefon sedang live dengan tetingkap teks Floating Teleprompter di skrin</string>
+    <string name="onb_hero_desc">Telefon sedang live dengan tetingkap teks Floating Teleprompter On Screen di skrin</string>
     <string name="survey_prev">Soalan sebelumnya</string>
     <string name="survey_skip">Langkau</string>
     <string name="survey_q_purpose">Untuk apa anda akan menggunakan aplikasi ini?</string>
@@ -247,12 +247,7 @@
     <string name="ai_demo_footer">Firebase belum disediakan: menggunakan simulasi AI luar talian.</string>
     <string name="ai_no_invent_footer">AI tidak sekali-kali menambah harga atau nombor yang anda tidak masukkan.</string>
     <string name="ai_generate">Tulis skrip</string>
-    <string name="ai_kind_label">Apa yang anda rakam?</string>
-    <string name="ai_kind_live">Live</string>
-    <string name="ai_kind_live_sub">Dibahagikan kepada kad isi penting</string>
-    <string name="ai_kind_short">Video pendek</string>
-    <string name="ai_kind_short_sub">Teks menatal berterusan</string>
-    <string name="ai_idea_label">Ceritakan produk anda dalam beberapa poin</string>
+    <string name="ai_idea_label">Ceritakan kandungan anda dalam beberapa poin</string>
     <string name="ai_idea_hint" formatted="false">Kandungan, harga, tawaran, tempoh, gaya… Contoh: Pelindung matahari 50 ml, harga [HARGA], diskaun 30% malam ini untuk 50 pesanan pertama.</string>
     <string name="ai_idea_desc">Idea skrip</string>
     <string name="ai_char_count">%1$d/%2$d</string>
@@ -408,9 +403,9 @@
     <string name="settings_brand_guide">Panduan mengikut jenama telefon</string>
     <string name="settings_brand_guide_sub">Xiaomi, Oppo, Vivo, Samsung</string>
     <string name="settings_share">Kongsi aplikasi</string>
-    <string name="settings_share_text">Floating Teleprompter – baca skrip anda terus di skrin live: %1$s</string>
+    <string name="settings_share_text">Floating Teleprompter On Screen – baca skrip anda terus di skrin live: %1$s</string>
     <string name="settings_feedback">Maklum balas dan sokongan</string>
-    <string name="settings_feedback_subject">Maklum balas Floating Teleprompter %1$s</string>
+    <string name="settings_feedback_subject">Maklum balas Floating Teleprompter On Screen %1$s</string>
     <string name="settings_version">Versi %1$s</string>
     <string name="perm_later">Nanti</string>
     <string name="perm_title">Satu langkah supaya teks terapung di atas apl lain</string>
@@ -422,10 +417,10 @@
     <string name="perm_brand_question">Guna Xiaomi, Oppo atau Vivo? %1$s</string>
     <string name="perm_brand_link">Lihat panduan khusus</string>
     <string name="perm_illustration_path">Tetapan › Papar di atas apl lain</string>
-    <string name="guide_xiaomi">Tetapan › Apl › Floating Teleprompter › Kebenaran lain: hidupkan \"Papar tetingkap timbul semasa berjalan di latar belakang\" dan \"Papar di atas apl lain\". Hidupkan Automula. Dalam Terkini, tekan lama aplikasi dan ketik ikon kunci.</string>
-    <string name="guide_oppo">Tetapan › Apl › Floating Teleprompter: hidupkan \"Papar di atas apl lain\" dan \"Benarkan mula automatik\". Dalam Bateri, pilih \"Benarkan aktiviti latar belakang\". Kunci aplikasi dalam Terkini.</string>
-    <string name="guide_vivo">i Manager › Pengurus apl › Floating Teleprompter: hidupkan \"Tetingkap terapung\" dan \"Automula\". Bateri › Penggunaan kuasa latar belakang tinggi: benarkan.</string>
-    <string name="guide_samsung">Tetapan › Aplikasi › Floating Teleprompter › Bateri: pilih \"Tanpa had\". Penjagaan peranti › Bateri › Had penggunaan latar belakang: keluarkan aplikasi daripada \"Apl tidur\".</string>
+    <string name="guide_xiaomi">Tetapan › Apl › Floating Teleprompter On Screen › Kebenaran lain: hidupkan \"Papar tetingkap timbul semasa berjalan di latar belakang\" dan \"Papar di atas apl lain\". Hidupkan Automula. Dalam Terkini, tekan lama aplikasi dan ketik ikon kunci.</string>
+    <string name="guide_oppo">Tetapan › Apl › Floating Teleprompter On Screen: hidupkan \"Papar di atas apl lain\" dan \"Benarkan mula automatik\". Dalam Bateri, pilih \"Benarkan aktiviti latar belakang\". Kunci aplikasi dalam Terkini.</string>
+    <string name="guide_vivo">i Manager › Pengurus apl › Floating Teleprompter On Screen: hidupkan \"Tetingkap terapung\" dan \"Automula\". Bateri › Penggunaan kuasa latar belakang tinggi: benarkan.</string>
+    <string name="guide_samsung">Tetapan › Aplikasi › Floating Teleprompter On Screen › Bateri: pilih \"Tanpa had\". Penjagaan peranti › Bateri › Had penggunaan latar belakang: keluarkan aplikasi daripada \"Apl tidur\".</string>
     <string name="action_copy">Salin</string>
     <string name="action_share">Kongsi</string>
     <string name="web_error_sign_in">Tidak dapat log masuk secara tanpa nama.</string>
@@ -463,6 +458,9 @@
     <string name="web_step3">Taip atau tampal, teks muncul di sini</string>
     <string name="web_connected">Bersambung</string>
     <string name="web_connected_to">Bersambung · %1$s</string>
+    <string name="web_browser_on_os">%1$s pada %2$s</string>
+    <string name="web_browser_generic">Pelayar</string>
+    <string name="web_lang" translatable="false">ms</string>
     <string name="web_start_typing">Mula menaip di komputer; teks akan muncul di sini dalam kira-kira 1 saat.</string>
     <string name="web_status_done">komputer telah menekan Selesai</string>
     <string name="web_status_receiving">menerima</string>
