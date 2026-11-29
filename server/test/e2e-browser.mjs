@@ -171,13 +171,24 @@ try {
   await call('Page.navigate', { url: `${base}/p/${perm}#k=${permK}&lang=zh-TW` });
   check(await waitFor(`document.documentElement.lang === 'zh-TW' && document.getElementById('msg-title').textContent === '這個連結已無法使用'`, 'link từ app có lang'),
     'link từ app kèm &lang=zh-TW: báo lỗi bằng tiếng Trung phồn thể');
-  // Đổi ngôn ngữ bằng ô chọn: chữ đổi ngay, không tải lại trang.
-  await call('Page.navigate', { url: `${base}/?lang=vi` });
-  await waitFor(`document.getElementById('lang-select').options.length === 22 && document.getElementById('qr-title').textContent === 'Quét mã bằng app'`, 'tiếng Việt');
-  await evalJs(`window.__noReload = 1; const s = document.getElementById('lang-select'); s.value = 'ja'; s.dispatchEvent(new Event('change'))`);
-  check(await waitFor(`document.getElementById('qr-title').textContent === 'アプリで読み取る' && window.__noReload === 1`, 'đổi sang tiếng Nhật'),
-    'chọn 日本語 trong ô ngôn ngữ: chữ đổi ngay, không tải lại trang');
+  // Đường dẫn theo ngôn ngữ.
+  await call('Page.navigate', { url: `${base}/` });
+  check(await waitFor(`location.pathname === '/vi' && document.documentElement.lang === 'vi'`, 'tự chọn ngôn ngữ'), 'mở "/": tự chọn theo trình duyệt và đổi địa chỉ sang /vi');
+  await call('Page.navigate', { url: `${base}/ko` });
+  check(await waitFor(`location.pathname === '/ko' && document.documentElement.lang === 'ko'`, '/ko'), 'mở /ko: hiện tiếng Hàn');
+  await call('Page.navigate', { url: `${base}/zh-TW` });
+  check(await waitFor(`location.pathname === '/zh-tw' && document.documentElement.lang === 'zh-TW'`, '/zh-TW'), 'mở /zh-TW: đổi về /zh-tw, tiếng Trung phồn thể');
+  // Đổi ngôn ngữ bằng bảng chọn: chữ và địa chỉ đổi ngay, không tải lại trang.
+  await call('Page.navigate', { url: `${base}/vi` });
+  await waitFor(`document.querySelectorAll('#lang-list a').length === 22 && document.getElementById('qr-title').textContent === 'Quét mã bằng app'`, 'tiếng Việt');
+  await evalJs(`window.__noReload = 1; document.getElementById('lang-button').click()`);
+  check(await evalJs(`!document.getElementById('lang-panel').hidden && document.querySelector('#lang-list [aria-current]').dataset.lang === 'vi'`), 'bấm nút ngôn ngữ: mở bảng, đánh dấu ngôn ngữ đang dùng');
+  await evalJs(`document.querySelector('#lang-list a[data-lang="ja"]').click()`);
+  check(await waitFor(`document.getElementById('qr-title').textContent === 'アプリで読み取る' && location.pathname === '/ja' && window.__noReload === 1 && document.getElementById('lang-panel').hidden`, 'đổi sang tiếng Nhật'),
+    'chọn 日本語: chữ đổi ngay, địa chỉ thành /ja, không tải lại trang');
   check(await evalJs(`localStorage.getItem('tele.lang') === 'ja'`), 'lựa chọn ngôn ngữ được nhớ cho lần sau');
+  await call('Page.navigate', { url: `${base}/` });
+  check(await waitFor(`location.pathname === '/ja'`, 'nhớ lựa chọn'), 'mở lại "/": vào thẳng ngôn ngữ đã chọn');
 } catch (e) {
   console.log('LỖI', e);
   failures++;

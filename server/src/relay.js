@@ -60,10 +60,13 @@ const TYPES = {
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
 };
 
+/** Đường dẫn theo ngôn ngữ của trang web (cùng danh sách với web/public/i18n.js và cấu hình Nginx). */
+const LANG_PATH_RE = /^\/(vi|en|zh-tw|ja|ko|th|id|ms|hi|bn|ur|ar|tr|ru|uk|pl|de|nl|fr|es|it|pt-br)\/?$/i;
+
 /** Chỉ dùng khi chạy thử trên máy (STATIC_DIR): phục vụ web/public, /p/* → index.html. Trên server thật Nginx làm việc này. */
 function serveStatic(root, req, res) {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  let rel = urlPath.startsWith('/p/') ? '/index.html' : urlPath;
+  let rel = urlPath.startsWith('/p/') || LANG_PATH_RE.test(urlPath) ? '/index.html' : urlPath;
   if (rel.endsWith('/')) rel += 'index.html';
   const base = path.resolve(root);
   const file = path.resolve(base, '.' + rel);

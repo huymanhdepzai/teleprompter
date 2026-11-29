@@ -13,6 +13,7 @@
   "nav.privacy": "Datenschutz",
   "nav.faq": "FAQ",
   "lang.label": "Sprache",
+  "lang.close": "@{action_close}",
   "qr.jump": "QR-Code anzeigen",
   "loading.qr": "QR-Code wird vorbereitet…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Offline geht nichts verloren",
   "features.5.text": "Der Entwurf bleibt auf dem Computer und wird erneut gesendet, sobald du wieder online bist oder neu verbindest.",
   "features.6.title": "Lücken zum Ausfüllen markieren",
+  "sample.fill": "[PREIS]",
   "features.6.text": "Schreib in eckigen Klammern wie <span class=\"fill-in\">{fill}</span>, und die App hebt es gelb hervor, damit du vor der Sendung daran denkst.",
   "fill": "[PREIS]",
 

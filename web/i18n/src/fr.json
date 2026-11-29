@@ -13,6 +13,7 @@
   "nav.privacy": "Confidentialité",
   "nav.faq": "FAQ",
   "lang.label": "Langue",
+  "lang.close": "@{action_close}",
   "qr.jump": "Afficher le code QR",
   "loading.qr": "Préparation du code QR…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Hors ligne, rien ne se perd",
   "features.5.text": "Le brouillon reste sur l’ordinateur et est renvoyé dès que la connexion revient ou que vous associez à nouveau.",
   "features.6.title": "Repérez les infos à compléter",
+  "sample.fill": "[PRIX]",
   "features.6.text": "Écrivez entre crochets comme <span class=\"fill-in\">{fill}</span> et l’app le surligne en jaune pour vous le rappeler avant le direct.",
   "fill": "[PRIX]",
 

@@ -13,6 +13,7 @@
   "nav.privacy": "Riêng tư",
   "nav.faq": "Hỏi đáp",
   "lang.label": "Ngôn ngữ",
+  "lang.close": "@{action_close}",
   "qr.jump": "Hiện mã QR",
   "loading.qr": "Đang chuẩn bị mã QR…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Mất mạng không mất chữ",
   "features.5.text": "Bản nháp được giữ trên máy tính và tự gửi lại khi có mạng hoặc khi bạn ghép lại.",
   "features.6.title": "Đánh dấu chỗ cần điền",
+  "sample.fill": "[GIÁ]",
   "features.6.text": "Viết trong ngoặc vuông như <span class=\"fill-in\">{fill}</span> để app tô vàng, nhắc bạn trước khi lên sóng.",
   "fill": "[GIÁ]",
 

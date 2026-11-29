@@ -13,6 +13,7 @@
   "nav.privacy": "Privasi",
   "nav.faq": "Tanya jawab",
   "lang.label": "Bahasa",
+  "lang.close": "@{action_close}",
   "qr.jump": "Tampilkan kode QR",
   "loading.qr": "Menyiapkan kode QR…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Internet putus, tulisan tetap aman",
   "features.5.text": "Draf disimpan di komputer dan dikirim ulang saat kembali online atau saat kamu menghubungkan ulang.",
   "features.6.title": "Tandai bagian yang perlu diisi",
+  "sample.fill": "[HARGA]",
   "features.6.text": "Tulis dalam kurung siku seperti <span class=\"fill-in\">{fill}</span> agar aplikasi menyorotnya kuning dan mengingatkanmu sebelum siaran.",
   "fill": "[HARGA]",
 

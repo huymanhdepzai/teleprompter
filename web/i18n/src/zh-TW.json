@@ -13,6 +13,7 @@
   "nav.privacy": "隱私",
   "nav.faq": "常見問題",
   "lang.label": "語言",
+  "lang.close": "@{action_close}",
   "qr.jump": "顯示 QR 碼",
   "loading.qr": "正在準備 QR 碼…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "斷網也不會遺失文字",
   "features.5.text": "草稿保存在電腦上，恢復連線或重新配對時會自動再次傳送。",
   "features.6.title": "標記需要填寫的地方",
+  "sample.fill": "[價格]",
   "features.6.text": "用方括號寫成 <span class=\"fill-in\">{fill}</span>，App 會以黃色標示，提醒你開播前填好。",
   "fill": "[價格]",
 

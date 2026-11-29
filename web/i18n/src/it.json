@@ -13,6 +13,7 @@
   "nav.privacy": "Privacy",
   "nav.faq": "Domande",
   "lang.label": "Lingua",
+  "lang.close": "@{action_close}",
   "qr.jump": "Mostra il codice QR",
   "loading.qr": "Preparazione del codice QR…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Offline non si perde nulla",
   "features.5.text": "La bozza resta sul computer e viene reinviata quando torni online o ricolleghi il telefono.",
   "features.6.title": "Segna cosa compilare",
+  "sample.fill": "[PREZZO]",
   "features.6.text": "Scrivi tra parentesi quadre come <span class=\"fill-in\">{fill}</span> e l’app lo evidenzia in giallo per ricordartelo prima della diretta.",
   "fill": "[PREZZO]",
 

@@ -13,6 +13,7 @@
   "nav.privacy": "Privacidad",
   "nav.faq": "Preguntas",
   "lang.label": "Idioma",
+  "lang.close": "@{action_close}",
   "qr.jump": "Mostrar código QR",
   "loading.qr": "Preparando el código QR…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Sin conexión no se pierde nada",
   "features.5.text": "El borrador se queda en el ordenador y se reenvía cuando vuelve la conexión o vuelves a vincular.",
   "features.6.title": "Marca lo que falta rellenar",
+  "sample.fill": "[PRECIO]",
   "features.6.text": "Escribe entre corchetes, como <span class=\"fill-in\">{fill}</span>, y la app lo resalta en amarillo para recordártelo antes del directo.",
   "fill": "[PRECIO]",
 

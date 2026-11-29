@@ -13,6 +13,7 @@
   "nav.privacy": "プライバシー",
   "nav.faq": "よくある質問",
   "lang.label": "言語",
+  "lang.close": "@{action_close}",
   "qr.jump": "QR コードを表示",
   "loading.qr": "QR コードを準備しています…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "オフラインでも消えない",
   "features.5.text": "下書きはパソコンに保存され、オンラインに戻るか再接続したときに自動で送り直されます。",
   "features.6.title": "記入する箇所に印を付ける",
+  "sample.fill": "[価格]",
   "features.6.text": "<span class=\"fill-in\">{fill}</span> のように角かっこで書くと、アプリが黄色で強調し、配信前に気づけます。",
   "fill": "[価格]",
 

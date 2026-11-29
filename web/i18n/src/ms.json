@@ -13,6 +13,7 @@
   "nav.privacy": "Privasi",
   "nav.faq": "Soalan lazim",
   "lang.label": "Bahasa",
+  "lang.close": "@{action_close}",
   "qr.jump": "Tunjukkan kod QR",
   "loading.qr": "Menyediakan kod QR…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Talian terputus, tulisan tidak hilang",
   "features.5.text": "Draf disimpan di komputer dan dihantar semula apabila kembali dalam talian atau apabila anda menyambung semula.",
   "features.6.title": "Tandakan tempat yang perlu diisi",
+  "sample.fill": "[HARGA]",
   "features.6.text": "Tulis dalam kurungan segi empat seperti <span class=\"fill-in\">{fill}</span> supaya apl menyerlahkannya kuning dan mengingatkan anda sebelum bersiaran.",
   "fill": "[HARGA]",
 

@@ -13,6 +13,7 @@
   "nav.privacy": "Prywatność",
   "nav.faq": "Pytania",
   "lang.label": "Język",
+  "lang.close": "@{action_close}",
   "qr.jump": "Pokaż kod QR",
   "loading.qr": "Przygotowuję kod QR…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Brak sieci nie kasuje tekstu",
   "features.5.text": "Szkic zostaje na komputerze i jest wysyłany ponownie, gdy wróci sieć lub połączysz się ponownie.",
   "features.6.title": "Oznacz miejsca do uzupełnienia",
+  "sample.fill": "[CENA]",
   "features.6.text": "Pisz w nawiasach kwadratowych, np. <span class=\"fill-in\">{fill}</span>, a aplikacja wyróżni je na żółto i przypomni przed transmisją.",
   "fill": "[CENA]",
 

@@ -13,6 +13,7 @@
   "nav.privacy": "Privacidade",
   "nav.faq": "Dúvidas",
   "lang.label": "Idioma",
+  "lang.close": "@{action_close}",
   "qr.jump": "Mostrar QR code",
   "loading.qr": "Preparando o QR code…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Sem internet, nada se perde",
   "features.5.text": "O rascunho fica no computador e é reenviado quando a conexão volta ou você conecta de novo.",
   "features.6.title": "Marque o que falta preencher",
+  "sample.fill": "[PREÇO]",
   "features.6.text": "Escreva entre colchetes, como <span class=\"fill-in\">{fill}</span>, e o app destaca em amarelo para lembrar você antes da live.",
   "fill": "[PREÇO]",
 

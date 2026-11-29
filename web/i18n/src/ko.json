@@ -13,6 +13,7 @@
   "nav.privacy": "개인정보",
   "nav.faq": "자주 묻는 질문",
   "lang.label": "언어",
+  "lang.close": "@{action_close}",
   "qr.jump": "QR 코드 보기",
   "loading.qr": "QR 코드를 준비하는 중…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "인터넷이 끊겨도 글은 그대로",
   "features.5.text": "임시 저장본은 컴퓨터에 남아 있다가 다시 연결되거나 다시 연결할 때 자동으로 전송돼요.",
   "features.6.title": "채울 부분 표시",
+  "sample.fill": "[가격]",
   "features.6.text": "<span class=\"fill-in\">{fill}</span>처럼 대괄호로 쓰면 앱이 노란색으로 강조해 방송 전에 알려 줘요.",
   "fill": "[가격]",
 

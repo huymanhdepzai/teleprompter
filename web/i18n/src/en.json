@@ -13,6 +13,7 @@
   "nav.privacy": "Privacy",
   "nav.faq": "FAQ",
   "lang.label": "Language",
+  "lang.close": "@{action_close}",
   "qr.jump": "Show QR code",
   "loading.qr": "Preparing the QR code…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Offline doesn't mean lost",
   "features.5.text": "Your draft stays on this computer and is sent again when you're back online or pair again.",
   "features.6.title": "Mark the blanks to fill in",
+  "sample.fill": "[PRICE]",
   "features.6.text": "Write in square brackets like <span class=\"fill-in\">{fill}</span> and the app highlights it so you remember before going live.",
   "fill": "[PRICE]",
 

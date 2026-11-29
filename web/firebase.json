@@ -8,7 +8,8 @@
     "ignore": ["firebase.json", "**/node_modules/**"],
     "cleanUrls": true,
     "rewrites": [
-      { "source": "/p/**", "destination": "/index.html" }
+      { "source": "/p/**", "destination": "/index.html" },
+      { "source": "/@(vi|en|zh-tw|ja|ko|th|id|ms|hi|bn|ur|ar|tr|ru|uk|pl|de|nl|fr|es|it|pt-br)", "destination": "/index.html" }
     ],
     "headers": [
       {

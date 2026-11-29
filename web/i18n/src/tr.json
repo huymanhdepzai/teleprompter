@@ -13,6 +13,7 @@
   "nav.privacy": "Gizlilik",
   "nav.faq": "SSS",
   "lang.label": "Dil",
+  "lang.close": "@{action_close}",
   "qr.jump": "QR kodunu göster",
   "loading.qr": "QR kodu hazırlanıyor…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "İnternet gitse de yazı kaybolmaz",
   "features.5.text": "Taslak bilgisayarda kalır ve bağlantı dönünce ya da yeniden eşleştirince kendiliğinden tekrar gönderilir.",
   "features.6.title": "Doldurulacak yerleri işaretle",
+  "sample.fill": "[FİYAT]",
   "features.6.text": "<span class=\"fill-in\">{fill}</span> gibi köşeli parantez içinde yaz; uygulama onu sarıyla vurgular ve yayından önce hatırlatır.",
   "fill": "[FİYAT]",
 

@@ -13,6 +13,7 @@
   "nav.privacy": "Privacy",
   "nav.faq": "Vragen",
   "lang.label": "Taal",
+  "lang.close": "@{action_close}",
   "qr.jump": "QR-code tonen",
   "loading.qr": "QR-code wordt voorbereid…",
 
@@ -53,6 +54,7 @@
   "features.5.title": "Offline raak je niets kwijt",
   "features.5.text": "Je concept blijft op de computer en wordt opnieuw verstuurd zodra je weer online bent of opnieuw koppelt.",
   "features.6.title": "Markeer wat je nog moet invullen",
+  "sample.fill": "[PRIJS]",
   "features.6.text": "Schrijf tussen vierkante haken zoals <span class=\"fill-in\">{fill}</span> en de app markeert het geel, zodat je het niet vergeet voor je live gaat.",
   "fill": "[PRIJS]",
 

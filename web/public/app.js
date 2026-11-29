@@ -3,11 +3,11 @@
 // Kịch bản chỉ nằm trên điện thoại (và bản nháp ở máy này). Nội dung được mã hóa đầu cuối bằng khóa
 // nằm sau dấu # của link, server không đọc được. Giao thức: server/PROTOCOL.md.
 import { randomKey, linkIdFor, importKey, seal, open, parseFragment, parseLink } from './link.js';
-import { initI18n, t, fmtNumber, fmtAgo, bindLangSelect } from './i18n.js';
+import { initI18n, t, fmtNumber, fmtAgo, bindLangPicker, langPath, lang } from './i18n.js';
 
 // Nạp bản dịch trước khi vẽ bất cứ gì (22 ngôn ngữ giống app; xem i18n.js).
 await initI18n();
-bindLangSelect(document.getElementById('lang-select'));
+bindLangPicker();
 
 const CFG = window.TELE_CONFIG || {};
 const RELAY_URL = CFG.relayUrl || `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`;
@@ -472,7 +472,8 @@ async function startQr() {
   stopQr();
   linked = false;
   editorLoaded = false;
-  if (location.pathname !== '/' || location.hash) history.replaceState(null, '', '/');
+  // Trang chủ mang đuôi ngôn ngữ (/vi, /en…); rời link riêng hoặc bỏ phần #… chứa khóa.
+  if (location.pathname !== langPath(lang) || location.hash.includes('=')) history.replaceState(null, '', langPath(lang));
   const hostKey = randomKey();
   const k = randomKey();
   const id = await linkIdFor(hostKey);
