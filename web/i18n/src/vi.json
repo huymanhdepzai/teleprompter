@@ -98,6 +98,8 @@
   "cta.text": "Mã QR đang chờ ở đầu trang. Mở app và quét là bắt đầu.",
   "cta.button": "Tới mã QR",
   "footer.label": "Liên kết cuối trang",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Teleprompter nổi cho người bán hàng livestream.",
 
   "editor.titleLabel": "Tên kịch bản",

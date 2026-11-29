@@ -203,13 +203,13 @@
     <string name="survey_skip">ข้าม</string>
     <string name="survey_q_purpose">คุณจะใช้แอปนี้ทำอะไร</string>
     <string name="survey_live">ไลฟ์ขายของ</string>
-    <string name="survey_live_sub">TikTok Shop, Shopee Live, Lazada Live</string>
+    <string name="survey_live_sub">ขายของและพูดคุยกับผู้ชม</string>
     <string name="survey_short">วิดีโอสั้น</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">วิดีโอแนวตั้งสั้นๆ</string>
     <string name="survey_talk">นำเสนอ บรรยาย</string>
     <string name="survey_talk_sub">สอน รายงาน กล่าวสุนทรพจน์</string>
     <string name="survey_meet">ประชุม สัมมนาออนไลน์</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">วิดีโอคอล เรียนออนไลน์ เว็บบินาร์</string>
     <string name="survey_q_frequency">คุณสร้างคอนเทนต์บ่อยแค่ไหน</string>
     <string name="survey_daily">แทบทุกวัน</string>
     <string name="survey_daily_sub">จำการตั้งค่า เปิดแล้วเล่นได้เลย</string>
@@ -373,7 +373,7 @@
     <string name="badge_new">ใหม่</string>
     <string name="create_blank">เริ่มจากศูนย์</string>
     <string name="create_blank_sub">พิมพ์ข้อความหรือประเด็นสำคัญทีละข้อ</string>
-    <string name="create_paste_sub">จาก LINE, ChatGPT, โน้ต…</string>
+    <string name="create_paste_sub">จากข้อความ โน้ต เอกสาร…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">ตัวอักษรกลาง</string>
     <string name="summary_size_large">ตัวอักษรใหญ่</string>
@@ -425,6 +425,8 @@
     <string name="action_share">แชร์</string>
     <string name="web_error_sign_in">ลงชื่อเข้าใช้แบบไม่ระบุตัวตนไม่ได้</string>
     <string name="web_error_qr_expired">คิวอาร์โค้ดนี้หมดอายุแล้ว โหลดหน้าเว็บบนคอมพิวเตอร์ใหม่</string>
+    <string name="web_offline_title">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="web_offline_body">โทรศัพท์ต้องใช้อินเทอร์เน็ตเพื่อเชื่อมต่อกับคอมพิวเตอร์ เปิด Wi-Fi หรือข้อมูลมือถือ แล้วลองอีกครั้ง</string>
     <string name="web_error_session_expired">เซสชันหมดอายุแล้ว โหลดหน้าเว็บบนคอมพิวเตอร์ใหม่</string>
     <string name="web_error_taken">เซสชันนี้จับคู่กับอุปกรณ์อื่นแล้ว</string>
     <string name="web_error_expired_or_taken">เซสชันหมดอายุหรือจับคู่แล้ว</string>
@@ -448,10 +450,9 @@
         <item quantity="other">เซสชันหมดอายุหลังจากไม่มีการใช้งาน %d นาที</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="other">ลิงก์ใช้ได้ครั้งเดียวและหมดอายุใน %d นาที ส่งให้ตัวเองทางอีเมลหรือ LINE แล้วเปิดบนคอมพิวเตอร์</item>
+        <item quantity="other">ลิงก์ใช้ได้ครั้งเดียวและหมดอายุใน %d นาที ส่งให้ตัวเองแล้วเปิดบนคอมพิวเตอร์</item>
     </plurals>
     <string name="web_share_title">ส่งลิงก์สำหรับเขียนสคริปต์</string>
-    <string name="web_open_here">เปิดบนอุปกรณ์นี้</string>
     <string name="web_step1">บนคอมพิวเตอร์ ให้เปิดหน้า</string>
     <string name="web_copy_address">คัดลอกที่อยู่</string>
     <string name="web_step2">สแกนคิวอาร์โค้ดบนหน้าจอ</string>

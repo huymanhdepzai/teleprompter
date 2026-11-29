@@ -208,13 +208,13 @@
     <string name="survey_skip">Atla</string>
     <string name="survey_q_purpose">Uygulamayı ne için kullanacaksın?</string>
     <string name="survey_live">Canlı satış</string>
-    <string name="survey_live_sub">TikTok Shop, Instagram Canlı, Trendyol</string>
+    <string name="survey_live_sub">Satış yapma ve izleyicilerle sohbet</string>
     <string name="survey_short">Kısa videolar</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Kısa dikey videolar</string>
     <string name="survey_talk">Sunum, ders</string>
     <string name="survey_talk_sub">Öğretim, rapor, konuşma</string>
     <string name="survey_meet">Online toplantı, webinar</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Görüntülü görüşme, çevrim içi ders, webinar</string>
     <string name="survey_q_frequency">Ne sıklıkla içerik üretiyorsun?</string>
     <string name="survey_daily">Neredeyse her gün</string>
     <string name="survey_daily_sub">Ayarları hatırla, aç ve oynat</string>
@@ -382,7 +382,7 @@
     <string name="badge_new">YENİ</string>
     <string name="create_blank">Sıfırdan başla</string>
     <string name="create_blank_sub">Metni ya da ana fikirleri tek tek yaz</string>
-    <string name="create_paste_sub">WhatsApp, ChatGPT, notlardan…</string>
+    <string name="create_paste_sub">Mesaj, not ve belgelerden…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Orta yazı</string>
     <string name="summary_size_large">Büyük yazı</string>
@@ -434,6 +434,8 @@
     <string name="action_share">Paylaş</string>
     <string name="web_error_sign_in">Anonim olarak oturum açılamadı.</string>
     <string name="web_error_qr_expired">Bu QR kodunun süresi doldu. Bilgisayardaki sayfayı yenile.</string>
+    <string name="web_offline_title">İnternet bağlantısı yok</string>
+    <string name="web_offline_body">Telefonun bilgisayara bağlanması için internet gerekiyor. Wi-Fi veya mobil veriyi açıp tekrar dene.</string>
     <string name="web_error_session_expired">Oturumun süresi doldu. Bilgisayardaki sayfayı yenile.</string>
     <string name="web_error_taken">Bu oturum zaten başka bir cihazla eşleşti.</string>
     <string name="web_error_expired_or_taken">Oturumun süresi doldu veya zaten eşleşti.</string>
@@ -458,11 +460,10 @@
         <item quantity="other">Oturum, %d dakika işlem yapılmadığı için sona erdi.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="one">Bağlantı tek kullanımlıktır ve %d dakika sonra geçersiz olur. Kendine e-posta, WhatsApp veya Telegram ile gönder, sonra bilgisayarda aç.</item>
-        <item quantity="other">Bağlantı tek kullanımlıktır ve %d dakika sonra geçersiz olur. Kendine e-posta, WhatsApp veya Telegram ile gönder, sonra bilgisayarda aç.</item>
+        <item quantity="one">Bağlantı tek kullanımlıktır ve %d dakika sonra geçersiz olur. Kendine gönder, sonra bilgisayarda aç.</item>
+        <item quantity="other">Bağlantı tek kullanımlıktır ve %d dakika sonra geçersiz olur. Kendine gönder, sonra bilgisayarda aç.</item>
     </plurals>
     <string name="web_share_title">Metin yazma bağlantısını gönder</string>
-    <string name="web_open_here">Bu cihazda aç</string>
     <string name="web_step1">Bilgisayarda şu sayfayı aç</string>
     <string name="web_copy_address">Adresi kopyala</string>
     <string name="web_step2">Ekrandaki QR kodunu tara</string>

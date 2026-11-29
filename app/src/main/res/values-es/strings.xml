@@ -213,13 +213,13 @@
     <string name="survey_skip">Omitir</string>
     <string name="survey_q_purpose">¿Para qué usarás la app?</string>
     <string name="survey_live">Ventas en directo</string>
-    <string name="survey_live_sub">TikTok Shop, Instagram Live, Facebook</string>
+    <string name="survey_live_sub">Vender y charlar con la audiencia</string>
     <string name="survey_short">Videos cortos</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Videos verticales breves</string>
     <string name="survey_talk">Presentaciones, clases</string>
     <string name="survey_talk_sub">Docencia, informes, discursos</string>
     <string name="survey_meet">Reuniones en línea, webinars</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Videollamadas, clases en línea, seminarios</string>
     <string name="survey_q_frequency">¿Con qué frecuencia creas contenido?</string>
     <string name="survey_daily">Casi todos los días</string>
     <string name="survey_daily_sub">Recordar ajustes, abrir y reproducir</string>
@@ -391,7 +391,7 @@
     <string name="badge_new">NUEVO</string>
     <string name="create_blank">Empezar desde cero</string>
     <string name="create_blank_sub">Escribe texto o ideas clave una por una</string>
-    <string name="create_paste_sub">De WhatsApp, ChatGPT, notas…</string>
+    <string name="create_paste_sub">De mensajes, notas, documentos…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Texto mediano</string>
     <string name="summary_size_large">Texto grande</string>
@@ -443,6 +443,8 @@
     <string name="action_share">Compartir</string>
     <string name="web_error_sign_in">No se pudo iniciar sesión de forma anónima.</string>
     <string name="web_error_qr_expired">Este código QR caducó. Recarga la página en tu computadora.</string>
+    <string name="web_offline_title">Sin conexión a internet</string>
+    <string name="web_offline_body">Tu teléfono necesita internet para conectarse con el ordenador. Activa el Wi-Fi o los datos móviles y vuelve a intentarlo.</string>
     <string name="web_error_session_expired">La sesión caducó. Recarga la página en tu computadora.</string>
     <string name="web_error_taken">Esta sesión ya está vinculada a otro dispositivo.</string>
     <string name="web_error_expired_or_taken">La sesión caducó o ya está vinculada.</string>
@@ -468,12 +470,11 @@
         <item quantity="other">La sesión caducó tras %d minutos de inactividad.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="one">El enlace sirve una sola vez y caduca en %d minuto. Envíatelo por correo, WhatsApp o Messenger y ábrelo en tu computadora.</item>
-        <item quantity="many">El enlace sirve una sola vez y caduca en %d minutos. Envíatelo por correo, WhatsApp o Messenger y ábrelo en tu computadora.</item>
-        <item quantity="other">El enlace sirve una sola vez y caduca en %d minutos. Envíatelo por correo, WhatsApp o Messenger y ábrelo en tu computadora.</item>
+        <item quantity="one">El enlace sirve una sola vez y caduca en %d minuto. Envíatelo y ábrelo en tu computadora.</item>
+        <item quantity="many">El enlace sirve una sola vez y caduca en %d minutos. Envíatelo y ábrelo en tu computadora.</item>
+        <item quantity="other">El enlace sirve una sola vez y caduca en %d minutos. Envíatelo y ábrelo en tu computadora.</item>
     </plurals>
     <string name="web_share_title">Enviar enlace para escribir el guion</string>
-    <string name="web_open_here">Abrir en este dispositivo</string>
     <string name="web_step1">En tu computadora, abre</string>
     <string name="web_copy_address">Copiar dirección</string>
     <string name="web_step2">Escanea el código QR de la pantalla</string>

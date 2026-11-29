@@ -218,13 +218,13 @@
     <string name="survey_skip">Пропустити</string>
     <string name="survey_q_purpose">Для чого вам застосунок?</string>
     <string name="survey_live">Продажі в прямому ефірі</string>
-    <string name="survey_live_sub">TikTok Shop, Instagram Live, Facebook</string>
+    <string name="survey_live_sub">Продажі та спілкування з глядачами</string>
     <string name="survey_short">Короткі відео</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Короткі вертикальні відео</string>
     <string name="survey_talk">Презентації, лекції</string>
     <string name="survey_talk_sub">Викладання, доповіді, виступи</string>
     <string name="survey_meet">Онлайн-зустрічі, вебінари</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Відеодзвінки, онлайн-уроки, вебінари</string>
     <string name="survey_q_frequency">Як часто ви створюєте контент?</string>
     <string name="survey_daily">Майже щодня</string>
     <string name="survey_daily_sub">Запам’ятати налаштування, відкрити й запустити</string>
@@ -400,7 +400,7 @@
     <string name="badge_new">НОВЕ</string>
     <string name="create_blank">З чистого аркуша</string>
     <string name="create_blank_sub">Введіть текст або тези по одній</string>
-    <string name="create_paste_sub">З Telegram, Viber, ChatGPT, нотаток…</string>
+    <string name="create_paste_sub">З повідомлень, нотаток, документів…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Середній шрифт</string>
     <string name="summary_size_large">Великий шрифт</string>
@@ -452,6 +452,8 @@
     <string name="action_share">Поділитися</string>
     <string name="web_error_sign_in">Не вдалося увійти анонімно.</string>
     <string name="web_error_qr_expired">Термін дії QR-коду минув. Оновіть сторінку на комп’ютері.</string>
+    <string name="web_offline_title">Немає з’єднання з інтернетом</string>
+    <string name="web_offline_body">Щоб підключитися до комп’ютера, телефону потрібен інтернет. Увімкніть Wi-Fi або мобільні дані та спробуйте ще раз.</string>
     <string name="web_error_session_expired">Сеанс завершився. Оновіть сторінку на комп’ютері.</string>
     <string name="web_error_taken">Цей сеанс уже пов’язано з іншим пристроєм.</string>
     <string name="web_error_expired_or_taken">Сеанс завершився або вже пов’язаний.</string>
@@ -478,13 +480,12 @@
         <item quantity="other">Сеанс завершено після %d хвилини бездіяльності.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="one">Посилання одноразове й діє %d хвилину. Надішліть його собі поштою, у Telegram чи Viber і відкрийте на комп’ютері.</item>
-        <item quantity="few">Посилання одноразове й діє %d хвилини. Надішліть його собі поштою, у Telegram чи Viber і відкрийте на комп’ютері.</item>
-        <item quantity="many">Посилання одноразове й діє %d хвилин. Надішліть його собі поштою, у Telegram чи Viber і відкрийте на комп’ютері.</item>
-        <item quantity="other">Посилання одноразове й діє %d хвилини. Надішліть його собі поштою, у Telegram чи Viber і відкрийте на комп’ютері.</item>
+        <item quantity="one">Посилання одноразове й діє %d хвилину. Надішліть його собі й відкрийте на комп’ютері.</item>
+        <item quantity="few">Посилання одноразове й діє %d хвилини. Надішліть його собі й відкрийте на комп’ютері.</item>
+        <item quantity="many">Посилання одноразове й діє %d хвилин. Надішліть його собі й відкрийте на комп’ютері.</item>
+        <item quantity="other">Посилання одноразове й діє %d хвилини. Надішліть його собі й відкрийте на комп’ютері.</item>
     </plurals>
     <string name="web_share_title">Надіслати посилання для написання сценарію</string>
-    <string name="web_open_here">Відкрити на цьому пристрої</string>
     <string name="web_step1">На комп’ютері відкрийте</string>
     <string name="web_copy_address">Копіювати адресу</string>
     <string name="web_step2">Відскануйте QR-код на екрані</string>

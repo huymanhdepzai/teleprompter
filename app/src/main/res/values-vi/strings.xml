@@ -221,13 +221,13 @@
     <string name="survey_skip">Bỏ qua</string>
     <string name="survey_q_purpose">Bạn dùng ứng dụng để làm gì?</string>
     <string name="survey_live">Livestream bán hàng</string>
-    <string name="survey_live_sub">TikTok Shop, Shopee Live, Facebook</string>
+    <string name="survey_live_sub">Bán hàng, trò chuyện với người xem</string>
     <string name="survey_short">Quay video ngắn</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Video dọc vài phút</string>
     <string name="survey_talk">Thuyết trình, dạy học</string>
     <string name="survey_talk_sub">Bài giảng, báo cáo, phát biểu</string>
     <string name="survey_meet">Họp trực tuyến</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Gọi video, lớp học, hội thảo</string>
     <string name="survey_q_frequency">Bạn làm nội dung thường xuyên thế nào?</string>
     <string name="survey_daily">Hầu như mỗi ngày</string>
     <string name="survey_daily_sub">Mở app là phát được ngay</string>
@@ -391,7 +391,7 @@
     <string name="badge_new">MỚI</string>
     <string name="create_blank">Viết từ đầu</string>
     <string name="create_blank_sub">Gõ văn bản hoặc từng ý chính</string>
-    <string name="create_paste_sub">Từ Zalo, ChatGPT, ghi chú…</string>
+    <string name="create_paste_sub">Từ tin nhắn, ghi chú, tài liệu…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Chữ vừa</string>
     <string name="summary_size_large">Chữ lớn</string>
@@ -443,6 +443,8 @@
     <string name="action_share">Chia sẻ</string>
     <string name="web_error_sign_in">Không đăng nhập ẩn danh được.</string>
     <string name="web_error_qr_expired">Mã QR đã hết hạn. Tải lại trang trên máy tính.</string>
+    <string name="web_offline_title">Không có kết nối internet</string>
+    <string name="web_offline_body">Điện thoại cần có internet để kết nối với máy tính. Hãy bật Wi-Fi hoặc dữ liệu di động rồi thử lại.</string>
     <string name="web_error_session_expired">Phiên đã hết hạn. Tải lại trang trên máy tính.</string>
     <string name="web_error_taken">Phiên này đã được ghép với máy khác.</string>
     <string name="web_error_expired_or_taken">Phiên đã hết hạn hoặc đã được ghép.</string>
@@ -466,10 +468,9 @@
         <item quantity="other">Phiên đã hết hạn sau %d phút không hoạt động.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="other">Link dùng một lần, hết hạn sau %d phút. Gửi qua Zalo \"Cloud của tôi\", email hoặc Messenger rồi mở trên máy tính.</item>
+        <item quantity="other">Link dùng một lần, hết hạn sau %d phút. Gửi cho chính bạn rồi mở trên máy tính.</item>
     </plurals>
     <string name="web_share_title">Gửi link soạn kịch bản</string>
-    <string name="web_open_here">Mở trên máy này</string>
     <string name="web_step1">Trên máy tính, mở trang</string>
     <string name="web_copy_address">Sao chép địa chỉ</string>
     <string name="web_step2">Quét mã QR hiện trên màn hình</string>

@@ -98,6 +98,8 @@
   "cta.text": "คิวอาร์โค้ดรออยู่ด้านบนของหน้า เปิดแอปแล้วสแกนก็เริ่มได้เลย",
   "cta.button": "ไปที่คิวอาร์โค้ด",
   "footer.label": "ลิงก์ท้ายหน้า",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app} เทเลพรอมป์เตอร์ลอยสำหรับคนขายของผ่านไลฟ์",
 
   "editor.titleLabel": "ชื่อสคริปต์",

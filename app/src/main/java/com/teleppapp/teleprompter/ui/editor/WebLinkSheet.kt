@@ -4,7 +4,6 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -36,7 +35,6 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Laptop
 import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.OpenInBrowser
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AlertDialog
@@ -58,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -83,7 +82,7 @@ import kotlinx.coroutines.delay
 /**
  * Bảng "Chỉnh sửa trên trình duyệt web" (giao diện kính):
  * đầu bảng có biểu tượng máy tính + lời dặn ngắn, trạng thái trình duyệt dạng viên kính,
- * thẻ kính chứa link (chạm để sao chép), nút chính "Sao chép", hai nút phụ Chia sẻ / Mở trên máy này,
+ * thẻ kính chứa link (chạm để sao chép), nút chính "Sao chép", nút phụ Chia sẻ,
  * và "Tạo link mới" để nhẹ ở cuối vì là thao tác ít dùng, có xác nhận.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -128,7 +127,7 @@ fun WebLinkSheet(
                 .navigationBarsPadding()
                 .verticalScroll(rememberScrollState()),
         ) {
-            Header()
+            SheetHeader(Icons.Rounded.Laptop, stringResource(R.string.editor_web_edit), stringResource(R.string.weblink_body_relay))
 
             when (state.phase) {
                 WebLinkPhase.NOT_CONFIGURED -> NoticeCard(stringResource(R.string.web_relay_not_configured))
@@ -166,17 +165,11 @@ fun WebLinkSheet(
                             )
                         }
 
-                        // Thao tác ít dùng: để dạng chữ nhẹ ở cuối, mỗi nút một nửa hàng.
+                        // Thao tác ít dùng: để dạng chữ nhẹ ở cuối.
                         Spacer(Modifier.height(10.dp))
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            QuietButton(
-                                stringResource(R.string.web_open_here), Icons.Rounded.OpenInBrowser, Modifier.weight(1f),
-                            ) { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link))) }
-                            Box(Modifier.size(width = 1.dp, height = 20.dp).background(TeleColors.TextSecondary.copy(alpha = 0.25f)))
-                            QuietButton(
-                                stringResource(R.string.weblink_renew), Icons.Rounded.Refresh, Modifier.weight(1f), enabled = !state.busy,
-                            ) { confirmRenew = true }
-                        }
+                        QuietButton(
+                            stringResource(R.string.weblink_renew), Icons.Rounded.Refresh, Modifier.fillMaxWidth(), enabled = !state.busy,
+                        ) { confirmRenew = true }
                     }
                 }
             }
@@ -198,26 +191,26 @@ fun WebLinkSheet(
     }
 }
 
-/** Biểu tượng máy tính trong ô kính + tiêu đề + lời dặn một dòng. */
+/** Biểu tượng trong ô kính + tiêu đề + lời dặn ngắn. */
 @Composable
-private fun Header() {
+internal fun SheetHeader(icon: ImageVector, title: String, body: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Box(
             Modifier.size(52.dp).glassButton(RoundedCornerShape(16.dp)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Rounded.Laptop, null, tint = TeleColors.Primary, modifier = Modifier.size(28.dp))
+            Icon(icon, null, tint = TeleColors.Primary, modifier = Modifier.size(28.dp))
         }
-        Text(stringResource(R.string.editor_web_edit), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+        Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
     }
     Spacer(Modifier.height(12.dp))
-    Text(stringResource(R.string.weblink_body_relay), fontSize = 15.sp, lineHeight = 22.sp, color = TeleColors.TextSecondary)
+    Text(body, fontSize = 15.sp, lineHeight = 22.sp, color = TeleColors.TextSecondary)
     Spacer(Modifier.height(18.dp))
 }
 
 /** Thẻ kính chứa link. Chạm cả thẻ để sao chép; biểu tượng bên phải đổi thành dấu tích khi đã chép. */
 @Composable
-private fun LinkCard(link: String?, copied: Boolean, onCopy: () -> Unit) {
+internal fun LinkCard(link: String?, copied: Boolean, onCopy: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
     val copyLabel = stringResource(R.string.action_copy)
     Row(
@@ -267,7 +260,13 @@ private fun BrowserStatus(state: WebLinkState) {
         editing -> TeleColors.SuccessDot
         else -> TeleColors.TextSecondary
     }
-    val pulse = if (editing) {
+    StatusPill(text, dot, pulsing = editing, color = if (editing) TeleColors.Success else TeleColors.TextTertiary)
+}
+
+/** Viên kính: chấm màu (nhấp nháy khi [pulsing]) + một dòng trạng thái. */
+@Composable
+internal fun StatusPill(text: String, dot: Color, pulsing: Boolean, color: Color = TeleColors.TextTertiary) {
+    val pulse = if (pulsing) {
         val t = rememberInfiniteTransition(label = "pulse")
         t.animateFloat(1f, 0.35f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "dot").value
     } else 1f
@@ -280,16 +279,13 @@ private fun BrowserStatus(state: WebLinkState) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Box(Modifier.size(9.dp).alpha(pulse).clip(CircleShape).background(dot))
-        Text(
-            text, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold,
-            color = if (editing) TeleColors.Success else TeleColors.TextTertiary,
-        )
+        Text(text, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold, color = color)
     }
 }
 
 /** Thẻ kính cho thông báo (chưa cấu hình / lỗi). */
 @Composable
-private fun NoticeCard(text: String) {
+internal fun NoticeCard(text: String) {
     Text(
         text, fontSize = 15.sp, lineHeight = 22.sp, color = TeleColors.TextPrimary,
         modifier = Modifier.fillMaxWidth().glass(RoundedCornerShape(18.dp)).padding(16.dp),
@@ -298,7 +294,7 @@ private fun NoticeCard(text: String) {
 
 /** Nút kính rộng hết hàng, nội dung ở giữa (nút phụ dưới nút chính). */
 @Composable
-private fun GlassWideButton(text: String, icon: ImageVector, onClick: () -> Unit) {
+internal fun GlassWideButton(text: String, icon: ImageVector, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Row(
         Modifier
@@ -316,7 +312,7 @@ private fun GlassWideButton(text: String, icon: ImageVector, onClick: () -> Unit
     }
 }
 
-/** Nút chữ nhẹ cho thao tác ít dùng (Mở trên máy này, Tạo link mới). Chữ dài thì xuống dòng thay vì bị cắt. */
+/** Nút chữ nhẹ cho thao tác ít dùng (Tạo link mới). Chữ dài thì xuống dòng thay vì bị cắt. */
 @Composable
 private fun QuietButton(text: String, icon: ImageVector, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     val color = if (enabled) TeleColors.TextTertiary else TeleColors.TextSecondary.copy(alpha = 0.6f)

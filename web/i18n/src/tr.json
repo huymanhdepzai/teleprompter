@@ -98,6 +98,8 @@
   "cta.text": "QR kodu sayfanın üstünde bekliyor. Uygulamayı aç ve başlamak için tara.",
   "cta.button": "QR koduna git",
   "footer.label": "Alt bilgi bağlantıları",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Canlı yayında satış yapanlar için yüzen teleprompter.",
 
   "editor.titleLabel": "Metin adı",

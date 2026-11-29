@@ -98,6 +98,8 @@
   "cta.text": "Le code QR vous attend en haut de la page. Ouvrez l’app et scannez pour commencer.",
   "cta.button": "Aller au code QR",
   "footer.label": "Liens de bas de page",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Un prompteur flottant pour les vendeurs en live.",
 
   "editor.titleLabel": "Nom du script",

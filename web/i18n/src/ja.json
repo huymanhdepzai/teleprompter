@@ -98,6 +98,8 @@
   "cta.text": "QR コードはページ上部で待っています。アプリを開いて読み取れば始められます。",
   "cta.button": "QR コードへ",
   "footer.label": "フッターのリンク",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}。ライブコマースの販売者のためのフローティング・プロンプター。",
 
   "editor.titleLabel": "原稿の名前",

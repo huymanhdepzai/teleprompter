@@ -68,6 +68,7 @@ function serveStatic(root, req, res) {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   let rel = urlPath.startsWith('/p/') || LANG_PATH_RE.test(urlPath) ? '/index.html' : urlPath;
   if (rel.endsWith('/')) rel += 'index.html';
+  else if (!path.extname(rel)) rel += '.html';   // /privacy, /vi/terms (Nginx: try_files $uri.html)
   const base = path.resolve(root);
   const file = path.resolve(base, '.' + rel);
   if (!file.startsWith(base + path.sep)) { res.writeHead(403); res.end(); return; }

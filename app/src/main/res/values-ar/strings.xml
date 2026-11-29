@@ -228,13 +228,13 @@
     <string name="survey_skip">تخطٍّ</string>
     <string name="survey_q_purpose">لماذا ستستخدم التطبيق؟</string>
     <string name="survey_live">البيع عبر البث المباشر</string>
-    <string name="survey_live_sub">TikTok Shop، Instagram Live، Facebook</string>
+    <string name="survey_live_sub">البيع والدردشة مع المشاهدين</string>
     <string name="survey_short">فيديوهات قصيرة</string>
-    <string name="survey_short_sub">Reels، TikTok، Shorts</string>
+    <string name="survey_short_sub">مقاطع عمودية قصيرة</string>
     <string name="survey_talk">عروض تقديمية، محاضرات</string>
     <string name="survey_talk_sub">تدريس، تقارير، خطابات</string>
     <string name="survey_meet">اجتماعات وندوات عبر الإنترنت</string>
-    <string name="survey_meet_sub">Zoom، Google Meet، Teams</string>
+    <string name="survey_meet_sub">مكالمات ودروس وندوات عبر الإنترنت</string>
     <string name="survey_q_frequency">كم مرة تصنع محتوى؟</string>
     <string name="survey_daily">كل يوم تقريبًا</string>
     <string name="survey_daily_sub">تذكّر الإعدادات، افتح وشغّل</string>
@@ -418,7 +418,7 @@
     <string name="badge_new">جديد</string>
     <string name="create_blank">البدء من الصفر</string>
     <string name="create_blank_sub">اكتب النص أو الأفكار الرئيسية واحدة تلو الأخرى</string>
-    <string name="create_paste_sub">من WhatsApp أو ChatGPT أو الملاحظات…</string>
+    <string name="create_paste_sub">من الرسائل أو الملاحظات أو المستندات…</string>
     <string name="create_file_sub">Word، PDF، TXT، Markdown، CSV</string>
     <string name="summary_size_medium">نص متوسط</string>
     <string name="summary_size_large">نص كبير</string>
@@ -470,6 +470,8 @@
     <string name="action_share">مشاركة</string>
     <string name="web_error_sign_in">تعذّر تسجيل الدخول بشكل مجهول.</string>
     <string name="web_error_qr_expired">انتهت صلاحية رمز QR هذا. أعد تحميل الصفحة على الكمبيوتر.</string>
+    <string name="web_offline_title">لا يوجد اتصال بالإنترنت</string>
+    <string name="web_offline_body">يحتاج هاتفك إلى الإنترنت للاتصال بالكمبيوتر. شغّل Wi-Fi أو بيانات الجوّال ثم أعد المحاولة.</string>
     <string name="web_error_session_expired">انتهت الجلسة. أعد تحميل الصفحة على الكمبيوتر.</string>
     <string name="web_error_taken">هذه الجلسة مقترنة بجهاز آخر.</string>
     <string name="web_error_expired_or_taken">انتهت الجلسة أو تم اقترانها بالفعل.</string>
@@ -498,15 +500,14 @@
         <item quantity="other">انتهت الجلسة بعد %d دقيقة دون نشاط.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="zero">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد %d دقيقة. أرسله لنفسك عبر البريد أو WhatsApp أو Messenger ثم افتحه على الكمبيوتر.</item>
-        <item quantity="one">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد دقيقة واحدة. أرسله لنفسك عبر البريد أو WhatsApp أو Messenger ثم افتحه على الكمبيوتر.</item>
-        <item quantity="two">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد دقيقتين. أرسله لنفسك عبر البريد أو WhatsApp أو Messenger ثم افتحه على الكمبيوتر.</item>
-        <item quantity="few">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد %d دقائق. أرسله لنفسك عبر البريد أو WhatsApp أو Messenger ثم افتحه على الكمبيوتر.</item>
-        <item quantity="many">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد %d دقيقة. أرسله لنفسك عبر البريد أو WhatsApp أو Messenger ثم افتحه على الكمبيوتر.</item>
-        <item quantity="other">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد %d دقيقة. أرسله لنفسك عبر البريد أو WhatsApp أو Messenger ثم افتحه على الكمبيوتر.</item>
+        <item quantity="zero">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد %d دقيقة. أرسله إلى نفسك ثم افتحه على الكمبيوتر.</item>
+        <item quantity="one">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد دقيقة واحدة. أرسله إلى نفسك ثم افتحه على الكمبيوتر.</item>
+        <item quantity="two">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد دقيقتين. أرسله إلى نفسك ثم افتحه على الكمبيوتر.</item>
+        <item quantity="few">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد %d دقائق. أرسله إلى نفسك ثم افتحه على الكمبيوتر.</item>
+        <item quantity="many">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد %d دقيقة. أرسله إلى نفسك ثم افتحه على الكمبيوتر.</item>
+        <item quantity="other">يعمل الرابط مرة واحدة وتنتهي صلاحيته بعد %d دقيقة. أرسله إلى نفسك ثم افتحه على الكمبيوتر.</item>
     </plurals>
     <string name="web_share_title">إرسال رابط كتابة النص</string>
-    <string name="web_open_here">فتح على هذا الجهاز</string>
     <string name="web_step1">على الكمبيوتر، افتح</string>
     <string name="web_copy_address">نسخ العنوان</string>
     <string name="web_step2">امسح رمز QR الظاهر على الشاشة</string>

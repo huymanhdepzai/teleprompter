@@ -1,5 +1,6 @@
 package com.teleppapp.teleprompter.ui.webpair
 
+import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -18,7 +19,9 @@ import com.teleppapp.teleprompter.data.web.WebSession
 import com.teleppapp.teleprompter.data.web.WireMsg
 import com.teleppapp.teleprompter.util.TextUtils
 import com.teleppapp.teleprompter.util.UiText
+import com.teleppapp.teleprompter.util.hasInternet
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,6 +44,12 @@ data class WebPairState(
     val busy: Boolean = false,
     /** Mở từ link riêng của một kịch bản: điều hướng tới kịch bản đó. */
     val openScriptId: String? = null,
+    /** Mã QR vừa quét khi máy không có internet: đang hiện hộp thoại, giữ lại để "Thử lại" không phải quét lại. */
+    val offlineQr: String? = null,
+    /** Bấm "Gửi link cho chính mình" khi không có internet: đang hiện hộp thoại. */
+    val offlineLink: Boolean = false,
+    /** Bảng "Gửi link cho chính mình" đang mở. */
+    val linkSheet: Boolean = false,
 ) {
     val hasContent get() = session?.let { it.body.isNotBlank() || it.cards.any { c -> c.isNotBlank() } } == true
 }
@@ -59,6 +68,7 @@ class WebPairViewModel @Inject constructor(
     private val sync: WebScriptSync,
     private val scripts: ScriptRepository,
     savedState: SavedStateHandle,
+    @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
     val host: String = BuildConfig.WEB_HOST
@@ -80,8 +90,9 @@ class WebPairViewModel @Inject constructor(
             }
         }
         // Mở từ App Link https://<host>/p/<linkId>#k=…[&h=…] (quét QR bằng camera hoặc bấm link).
+        // Chuyển màn trong app cũng gắn intent loại này (android-app://androidx.navigation/…): chỉ nhận link https.
         val deepLink = savedState.get<Intent>(NavController.KEY_DEEP_LINK_INTENT)?.data
-        if (deepLink != null && relay.enabled) onScanned(deepLink.toString())
+        if (deepLink?.scheme == "https" && relay.enabled) onScanned(deepLink.toString())
     }
 
     fun clearError() = _state.update { it.copy(error = null) }
@@ -104,30 +115,58 @@ class WebPairViewModel @Inject constructor(
             }
             return
         }
+        // Ghép với máy tính đi qua server: không có internet thì báo ngay, khỏi chờ hết giờ.
+        if (!context.hasInternet()) {
+            _state.update { it.copy(offlineQr = raw, offlineLink = false, linkSheet = false, error = null) }
+            return
+        }
+        _state.update { it.copy(offlineQr = null) }
         start(LinkKeys(hostKey, link.key), PairPhase.CONNECTING)
         // Mã QR cũ (trang đã đổi mã) thì không có trình duyệt nào trong phòng.
         joinTimeout = viewModelScope.launch {
             delay(JOIN_TIMEOUT_MS)
             if (_state.value.phase == PairPhase.CONNECTING) {
-                val offline = !relay.connected.value
+                val unreachable = !relay.connected.value
+                val offline = !context.hasInternet()   // mất mạng trong lúc đang kết nối
                 stop(kick = false)
                 _state.update {
                     it.copy(
                         phase = PairPhase.IDLE,
-                        error = UiText.Res(if (offline) R.string.ai_error_network else R.string.web_error_qr_expired),
+                        offlineQr = if (offline) raw else null,
+                        error = when {
+                            offline -> null
+                            unreachable -> UiText.Res(R.string.ai_error_network)
+                            else -> UiText.Res(R.string.web_error_qr_expired)
+                        },
                     )
                 }
             }
         }
     }
 
-    /** "Gửi link cho chính mình": tạo phòng tạm, người dùng mở link trên máy khác. */
-    fun createLink() {
-        if (_state.value.link != null) return
-        val keys = LinkKeys.generate()
-        start(keys, PairPhase.WAITING_LINK)
-        _state.update { it.copy(link = sync.urlFor(keys)) }
+    /** "Thử lại" trên hộp thoại mất mạng: làm lại việc đang dở (vẫn chưa có mạng thì hộp thoại ở lại). */
+    fun retryOffline() {
+        val qr = _state.value.offlineQr
+        if (qr != null) onScanned(qr) else openLinkSheet()
     }
+
+    fun dismissOffline() = _state.update { it.copy(offlineQr = null, offlineLink = false) }
+
+    /** "Gửi link cho chính mình" / "Gửi lại link": tạo phòng tạm (nếu chưa có), người dùng mở link trên máy khác. */
+    fun openLinkSheet() {
+        if (!context.hasInternet()) {
+            _state.update { it.copy(offlineLink = true, error = null) }
+            return
+        }
+        if (_state.value.link == null) {
+            val keys = LinkKeys.generate()
+            start(keys, PairPhase.WAITING_LINK)
+            _state.update { it.copy(link = sync.urlFor(keys)) }
+        }
+        _state.update { it.copy(offlineLink = false, linkSheet = true) }
+    }
+
+    fun closeLinkSheet() = _state.update { it.copy(linkSheet = false) }
 
     private fun start(keys: LinkKeys, phase: PairPhase) {
         stop(kick = true)
@@ -166,7 +205,7 @@ class WebPairViewModel @Inject constructor(
             WireMsg.HELLO -> {
                 joinTimeout?.cancel()
                 val s = (_state.value.session ?: WebSession()).copy(clientInfo = msg.browserKey())
-                _state.update { it.copy(phase = PairPhase.PAIRED, session = s, reconnecting = false) }
+                _state.update { it.copy(phase = PairPhase.PAIRED, session = s, reconnecting = false, linkSheet = false) }
                 // Trình duyệt mới vào (hoặc tải lại trang) nhận lại nội dung đã gửi.
                 relay.send(keys.linkId, WireMsg.seal(keys, WireMsg.state(s.title, s.body, s.cards, s.mode, rev, linked = false)), to = from)
             }

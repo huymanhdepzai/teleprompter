@@ -132,6 +132,8 @@ export function applyI18n(root = document) {
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', t('meta.ogDescription'));
     markCurrentLang();
     document.querySelectorAll('[data-home-link]').forEach((a) => a.setAttribute('href', langPath(lang)));
+    // Trang pháp lý có bản tiếng Việt (/vi/…) và tiếng Anh cho mọi ngôn ngữ còn lại (web/legal/build.mjs).
+    document.querySelectorAll('[data-legal-link]').forEach((a) => a.setAttribute('href', `${lang === 'vi' ? '/vi' : ''}/${a.dataset.legalLink}`));
   }
   html.classList.remove('i18n-pending');
 }

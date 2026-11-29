@@ -98,6 +98,8 @@
   "cta.text": "Der QR-Code wartet oben auf der Seite. Öffne die App und scanne, um loszulegen.",
   "cta.button": "Zum QR-Code",
   "footer.label": "Links in der Fußzeile",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Schwebender Teleprompter für Livestream-Verkäufer.",
 
   "editor.titleLabel": "Name des Skripts",

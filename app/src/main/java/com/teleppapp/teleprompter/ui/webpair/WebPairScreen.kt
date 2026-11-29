@@ -5,11 +5,21 @@ import com.teleppapp.teleprompter.util.Fmt
 import com.teleppapp.teleprompter.R
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.rememberModalBottomSheetState
+import com.teleppapp.teleprompter.ui.components.GlassBackdropTop
+import com.teleppapp.teleprompter.ui.components.glassBackdrop
+import com.teleppapp.teleprompter.ui.editor.GlassWideButton
+import com.teleppapp.teleprompter.ui.editor.LinkCard
+import com.teleppapp.teleprompter.ui.editor.SheetHeader
+import com.teleppapp.teleprompter.ui.editor.StatusPill
+import kotlinx.coroutines.delay
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -36,20 +46,21 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.rounded.WifiOff
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.OpenInBrowser
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -107,7 +118,6 @@ fun WebPairScreen(
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    var showLinkSheet by remember { mutableStateOf(false) }
     val res = res()
 
     LaunchedEffect(state.openScriptId) {
@@ -188,9 +198,13 @@ fun WebPairScreen(
         }
     }
 
-    fun copy(text: String) {
+    fun copyToClipboard(text: String) {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("link", text))
+    }
+
+    fun copy(text: String) {
+        copyToClipboard(text)
         scope.launch { snackbar.showSnackbar(res.getString(R.string.web_copied)) }
     }
 
@@ -211,12 +225,12 @@ fun WebPairScreen(
                     }
                     PairPhase.EXPIRED -> PrimaryButton(stringResource(R.string.web_new_session), { vm.newSession() })
                     PairPhase.WAITING_LINK -> {
-                        PrimaryButton(stringResource(R.string.web_resend_link), { showLinkSheet = true }, icon = Icons.Rounded.Share)
+                        PrimaryButton(stringResource(R.string.web_resend_link), vm::openLinkSheet, icon = Icons.Rounded.Share)
                         SecondaryButton(stringResource(R.string.action_cancel), { vm.cancel() })
                     }
                     else -> {
                         PrimaryButton(stringResource(R.string.web_scan), ::scan, icon = Icons.Rounded.QrCodeScanner, enabled = !state.busy)
-                        SecondaryButton(stringResource(R.string.web_send_link), { vm.createLink(); showLinkSheet = true }, enabled = !state.busy)
+                        SecondaryButton(stringResource(R.string.web_send_link), vm::openLinkSheet, enabled = !state.busy)
                     }
                 }
             }
@@ -248,41 +262,80 @@ fun WebPairScreen(
         }
     }
 
-    if (showLinkSheet) {
-        ModalBottomSheet(
-            onDismissRequest = { showLinkSheet = false },
+    if (state.offlineQr != null || state.offlineLink) {
+        AlertDialog(
+            onDismissRequest = vm::dismissOffline,
             containerColor = TeleColors.Surface,
-            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+            icon = { Icon(Icons.Rounded.WifiOff, null, tint = TeleColors.Primary) },
+            title = { Text(stringResource(R.string.web_offline_title)) },
+            text = { Text(stringResource(R.string.web_offline_body), fontSize = 15.sp, lineHeight = 22.sp) },
+            confirmButton = { TextButton(onClick = vm::retryOffline) { Text(stringResource(R.string.action_retry)) } },
+            dismissButton = {
+                TextButton(onClick = vm::dismissOffline) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(onClick = { context.startActivity(Intent(Settings.ACTION_WIRELESS_SETTINGS)) }) {
+                    Text(stringResource(R.string.perm_open_settings))
+                }
+            },
+        )
+    }
+
+    if (state.linkSheet) {
+        SendLinkSheet(state.link, onCopy = ::copyToClipboard, onDismiss = vm::closeLinkSheet)
+    }
+}
+
+/**
+ * Bảng "Gửi link cho chính mình" (giao diện kính, cùng bộ với bảng soạn trên web):
+ * đầu bảng, viên trạng thái đang chờ, thẻ link (chạm để sao chép), nút chính "Chia sẻ",
+ * và nút kính "Sao chép".
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SendLinkSheet(link: String?, onCopy: (String) -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    var copied by remember { mutableStateOf(false) }
+    // "Đã sao chép" hiện trên nút trong 2 giây (snackbar của màn bị bảng che).
+    LaunchedEffect(copied) {
+        if (copied) { delay(2_000); copied = false }
+    }
+    fun copy(text: String) {
+        onCopy(text)
+        copied = true
+    }
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = GlassBackdropTop,
+        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+    ) {
+        Column(
+            Modifier
+                .glassBackdrop()
+                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp)
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState()),
         ) {
-            Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 28.dp).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.web_send_link), style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    pluralStringResource(R.plurals.web_link_body, 30, 30),
-                    fontSize = 15.sp, lineHeight = 22.sp, color = TeleColors.TextSecondary,
-                )
-                val link = state.link
-                Box(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(TeleColors.PrimarySofter)
-                        .border(1.dp, Color(0xFFFFD3C2), RoundedCornerShape(12.dp)).padding(14.dp),
-                ) {
-                    if (link == null) {
-                        CircularProgressIndicator(Modifier.size(20.dp), color = TeleColors.Primary, strokeWidth = 2.dp)
-                    } else {
-                        Text(link, fontSize = 14.sp, color = TeleColors.PrimaryPressed, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-                if (link != null) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        SecondaryButton(stringResource(R.string.action_copy), { copy(link) }, Modifier.weight(1f), icon = Icons.Rounded.ContentCopy)
-                        SecondaryButton(stringResource(R.string.action_share), {
-                            val share = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, link)
-                            context.startActivity(Intent.createChooser(share, context.getString(R.string.web_share_title)))
-                        }, Modifier.weight(1f), icon = Icons.Rounded.Share)
-                    }
-                    SecondaryButton(stringResource(R.string.web_open_here), {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)))
-                    }, icon = Icons.Rounded.OpenInBrowser)
-                }
+            SheetHeader(
+                Icons.AutoMirrored.Rounded.Send,
+                stringResource(R.string.web_send_link),
+                pluralStringResource(R.plurals.web_link_body, 30, 30),
+            )
+            StatusPill(stringResource(R.string.web_waiting), TeleColors.SuccessDot, pulsing = true)
+            Spacer(Modifier.height(12.dp))
+            LinkCard(link, copied, onCopy = { link?.let(::copy) })
+
+            if (link != null) {
+                Spacer(Modifier.height(16.dp))
+                PrimaryButton(stringResource(R.string.action_share), {
+                    val share = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, link)
+                    context.startActivity(Intent.createChooser(share, context.getString(R.string.web_share_title)))
+                }, icon = Icons.Rounded.Share)
+                Spacer(Modifier.height(10.dp))
+                GlassWideButton(
+                    stringResource(if (copied) R.string.web_copied else R.string.action_copy),
+                    if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
+                ) { copy(link) }
             }
         }
     }

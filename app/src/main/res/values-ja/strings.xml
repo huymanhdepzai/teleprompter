@@ -203,13 +203,13 @@
     <string name="survey_skip">スキップ</string>
     <string name="survey_q_purpose">アプリを何に使いますか？</string>
     <string name="survey_live">ライブコマース</string>
-    <string name="survey_live_sub">TikTok Shop、Instagram ライブ、楽天ライブ</string>
+    <string name="survey_live_sub">商品販売や視聴者との交流</string>
     <string name="survey_short">ショート動画</string>
-    <string name="survey_short_sub">Reels、TikTok、Shorts</string>
+    <string name="survey_short_sub">縦型の短い動画</string>
     <string name="survey_talk">プレゼン、講義</string>
     <string name="survey_talk_sub">授業、報告、スピーチ</string>
     <string name="survey_meet">オンライン会議、ウェビナー</string>
-    <string name="survey_meet_sub">Zoom、Google Meet、Teams</string>
+    <string name="survey_meet_sub">ビデオ通話、オンライン授業、ウェビナー</string>
     <string name="survey_q_frequency">どのくらいの頻度でコンテンツを作りますか？</string>
     <string name="survey_daily">ほぼ毎日</string>
     <string name="survey_daily_sub">設定を記憶、開いてすぐ再生</string>
@@ -373,7 +373,7 @@
     <string name="badge_new">NEW</string>
     <string name="create_blank">ゼロから書く</string>
     <string name="create_blank_sub">テキストか要点を 1 つずつ入力</string>
-    <string name="create_paste_sub">LINE、ChatGPT、メモなどから…</string>
+    <string name="create_paste_sub">メッセージ、メモ、文書などから…</string>
     <string name="create_file_sub">Word、PDF、TXT、Markdown、CSV</string>
     <string name="summary_size_medium">文字 中</string>
     <string name="summary_size_large">文字 大</string>
@@ -425,6 +425,8 @@
     <string name="action_share">共有</string>
     <string name="web_error_sign_in">匿名でログインできませんでした。</string>
     <string name="web_error_qr_expired">この QR コードは期限切れです。パソコンでページを再読み込みしてください。</string>
+    <string name="web_offline_title">インターネットに接続されていません</string>
+    <string name="web_offline_body">パソコンと接続するにはインターネットが必要です。Wi-Fiかモバイルデータをオンにして、もう一度お試しください。</string>
     <string name="web_error_session_expired">セッションの期限が切れました。パソコンでページを再読み込みしてください。</string>
     <string name="web_error_taken">このセッションはすでに別の端末と接続されています。</string>
     <string name="web_error_expired_or_taken">セッションの期限が切れたか、すでに接続済みです。</string>
@@ -448,10 +450,9 @@
         <item quantity="other">操作がないまま %d 分たったため、セッションが終了しました。</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="other">リンクは 1 回限りで、%d 分で期限切れになります。メールや LINE で自分に送り、パソコンで開いてください。</item>
+        <item quantity="other">リンクは 1 回限りで、%d 分で期限切れになります。自分に送り、パソコンで開いてください。</item>
     </plurals>
     <string name="web_share_title">台本作成用のリンクを送る</string>
-    <string name="web_open_here">この端末で開く</string>
     <string name="web_step1">パソコンで次のページを開く</string>
     <string name="web_copy_address">アドレスをコピー</string>
     <string name="web_step2">画面に表示された QR コードを読み取る</string>

@@ -98,6 +98,8 @@
   "cta.text": "QR-код ждёт вверху страницы. Откройте приложение и отсканируйте, чтобы начать.",
   "cta.button": "К QR-коду",
   "footer.label": "Ссылки внизу страницы",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Плавающий телесуфлёр для продавцов в прямых эфирах.",
 
   "editor.titleLabel": "Название сценария",

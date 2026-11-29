@@ -98,6 +98,8 @@
   "cta.text": "The QR code is waiting at the top of the page. Open the app and scan to start.",
   "cta.button": "Go to the QR code",
   "footer.label": "Footer links",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. A floating teleprompter for livestream sellers.",
 
   "editor.titleLabel": "Script name",

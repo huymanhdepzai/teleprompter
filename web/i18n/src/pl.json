@@ -98,6 +98,8 @@
   "cta.text": "Kod QR czeka na górze strony. Otwórz aplikację i zeskanuj, by zacząć.",
   "cta.button": "Do kodu QR",
   "footer.label": "Linki w stopce",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Pływający prompter dla sprzedawców na transmisjach na żywo.",
 
   "editor.titleLabel": "Nazwa skryptu",

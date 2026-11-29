@@ -98,6 +98,8 @@
   "cta.text": "O QR code está esperando no topo da página. Abra o app e escaneie para começar.",
   "cta.button": "Ir para o QR code",
   "footer.label": "Links do rodapé",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Um teleprompter flutuante para quem vende em lives.",
 
   "editor.titleLabel": "Nome do roteiro",

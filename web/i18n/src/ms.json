@@ -98,6 +98,8 @@
   "cta.text": "Kod QR menunggu di bahagian atas halaman. Buka apl dan imbas untuk bermula.",
   "cta.button": "Ke kod QR",
   "footer.label": "Pautan kaki halaman",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Teleprompter terapung untuk penjual siaran langsung.",
 
   "editor.titleLabel": "Nama skrip",

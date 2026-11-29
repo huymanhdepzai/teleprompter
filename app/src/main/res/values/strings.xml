@@ -294,13 +294,13 @@
     <string name="survey_q_purpose">What will you use the app for?</string>
     <string name="survey_live">Live selling</string>
     <!-- Example platforms; adapt to popular local platforms if appropriate -->
-    <string name="survey_live_sub">TikTok Shop, Shopee Live, Facebook</string>
+    <string name="survey_live_sub">Selling and chatting with viewers</string>
     <string name="survey_short">Short videos</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Vertical videos under a few minutes</string>
     <string name="survey_talk">Presentations, lectures</string>
     <string name="survey_talk_sub">Teaching, reports, speeches</string>
     <string name="survey_meet">Online meetings, webinars</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Calls, online classes, webinars</string>
     <string name="survey_q_frequency">How often do you create content?</string>
     <string name="survey_daily">Almost every day</string>
     <string name="survey_daily_sub">Remember settings, open and play</string>
@@ -503,7 +503,7 @@
     <string name="create_blank">Start from scratch</string>
     <string name="create_blank_sub">Type text or key points one by one</string>
     <!-- Example sources; adapt messaging apps to the local market -->
-    <string name="create_paste_sub">From WhatsApp, ChatGPT, notes…</string>
+    <string name="create_paste_sub">From messages, notes, documents…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
 
     <!-- Settings and permission -->
@@ -570,6 +570,8 @@
     <string name="action_share">Share</string>
     <string name="web_error_sign_in">Couldn\'t sign in anonymously.</string>
     <string name="web_error_qr_expired">This QR code has expired. Reload the page on your computer.</string>
+    <string name="web_offline_title">No internet connection</string>
+    <string name="web_offline_body">Your phone needs internet to connect to the computer. Turn on Wi-Fi or mobile data, then try again.</string>
     <string name="web_error_session_expired">The session has expired. Reload the page on your computer.</string>
     <string name="web_error_taken">This session is already paired with another device.</string>
     <string name="web_error_expired_or_taken">The session has expired or is already paired.</string>
@@ -596,11 +598,10 @@
     </plurals>
     <!-- Example apps to send yourself a link; adapt to apps popular in your market -->
     <plurals name="web_link_body">
-        <item quantity="one">The link works once and expires after %d minute. Send it to yourself by email, WhatsApp or Messenger, then open it on your computer.</item>
-        <item quantity="other">The link works once and expires after %d minutes. Send it to yourself by email, WhatsApp or Messenger, then open it on your computer.</item>
+        <item quantity="one">The link works once and expires after %d minute. Send it to yourself, then open it on your computer.</item>
+        <item quantity="other">The link works once and expires after %d minutes. Send it to yourself, then open it on your computer.</item>
     </plurals>
     <string name="web_share_title">Send script-writing link</string>
-    <string name="web_open_here">Open on this device</string>
     <string name="web_step1">On your computer, open</string>
     <string name="web_copy_address">Copy address</string>
     <string name="web_step2">Scan the QR code on the screen</string>

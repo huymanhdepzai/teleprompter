@@ -98,6 +98,8 @@
   "cta.text": "QR 코드가 페이지 맨 위에서 기다리고 있어요. 앱을 열고 스캔하면 시작돼요.",
   "cta.button": "QR 코드로 이동",
   "footer.label": "바닥글 링크",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. 라이브 커머스 판매자를 위한 플로팅 프롬프터.",
 
   "editor.titleLabel": "대본 이름",

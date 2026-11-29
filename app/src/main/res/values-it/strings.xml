@@ -213,13 +213,13 @@
     <string name="survey_skip">Salta</string>
     <string name="survey_q_purpose">Per cosa userai l\'app?</string>
     <string name="survey_live">Vendita in diretta</string>
-    <string name="survey_live_sub">TikTok Shop, Instagram Live, Facebook</string>
+    <string name="survey_live_sub">Vendere e parlare con il pubblico</string>
     <string name="survey_short">Video brevi</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Brevi video verticali</string>
     <string name="survey_talk">Presentazioni, lezioni</string>
     <string name="survey_talk_sub">Insegnamento, relazioni, discorsi</string>
     <string name="survey_meet">Riunioni online, webinar</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Videochiamate, lezioni online, webinar</string>
     <string name="survey_q_frequency">Quanto spesso crei contenuti?</string>
     <string name="survey_daily">Quasi ogni giorno</string>
     <string name="survey_daily_sub">Ricorda le impostazioni, apri e avvia</string>
@@ -391,7 +391,7 @@
     <string name="badge_new">NUOVO</string>
     <string name="create_blank">Parti da zero</string>
     <string name="create_blank_sub">Scrivi il testo o i punti chiave uno alla volta</string>
-    <string name="create_paste_sub">Da WhatsApp, ChatGPT, note…</string>
+    <string name="create_paste_sub">Da messaggi, note, documenti…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Testo medio</string>
     <string name="summary_size_large">Testo grande</string>
@@ -443,6 +443,8 @@
     <string name="action_share">Condividi</string>
     <string name="web_error_sign_in">Impossibile accedere in modo anonimo.</string>
     <string name="web_error_qr_expired">Questo codice QR è scaduto. Ricarica la pagina sul computer.</string>
+    <string name="web_offline_title">Nessuna connessione a Internet</string>
+    <string name="web_offline_body">Il telefono ha bisogno di Internet per collegarsi al computer. Attiva il Wi-Fi o i dati mobili e riprova.</string>
     <string name="web_error_session_expired">La sessione è scaduta. Ricarica la pagina sul computer.</string>
     <string name="web_error_taken">Questa sessione è già associata a un altro dispositivo.</string>
     <string name="web_error_expired_or_taken">La sessione è scaduta o è già associata.</string>
@@ -468,12 +470,11 @@
         <item quantity="other">La sessione è scaduta dopo %d minuti di inattività.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="one">Il link vale una sola volta e scade dopo %d minuto. Invialo a te stesso via email, WhatsApp o Messenger e aprilo sul computer.</item>
-        <item quantity="many">Il link vale una sola volta e scade dopo %d minuti. Invialo a te stesso via email, WhatsApp o Messenger e aprilo sul computer.</item>
-        <item quantity="other">Il link vale una sola volta e scade dopo %d minuti. Invialo a te stesso via email, WhatsApp o Messenger e aprilo sul computer.</item>
+        <item quantity="one">Il link vale una sola volta e scade dopo %d minuto. Invialo a te stesso e aprilo sul computer.</item>
+        <item quantity="many">Il link vale una sola volta e scade dopo %d minuti. Invialo a te stesso e aprilo sul computer.</item>
+        <item quantity="other">Il link vale una sola volta e scade dopo %d minuti. Invialo a te stesso e aprilo sul computer.</item>
     </plurals>
     <string name="web_share_title">Invia il link per scrivere il copione</string>
-    <string name="web_open_here">Apri su questo dispositivo</string>
     <string name="web_step1">Sul computer, apri</string>
     <string name="web_copy_address">Copia indirizzo</string>
     <string name="web_step2">Scansiona il codice QR sullo schermo</string>

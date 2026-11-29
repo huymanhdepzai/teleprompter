@@ -1,5 +1,7 @@
 package com.teleppapp.teleprompter.ui.onboarding
 
+import com.teleppapp.teleprompter.BuildConfig
+import java.util.Locale
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.res.stringResource
 import android.content.Intent
@@ -48,8 +50,12 @@ import androidx.compose.ui.unit.sp
 import com.teleppapp.teleprompter.ui.components.PrimaryButton
 import com.teleppapp.teleprompter.ui.theme.TeleColors
 
-const val TERMS_URL = "https://example.com/dieu-khoan"
-const val PRIVACY_URL = "https://example.com/bao-mat"
+/** Trang trên web (web/legal/build.mjs): bản tiếng Việt ở /vi/…, ngôn ngữ khác dùng bản tiếng Anh. */
+private fun legalUrl(page: String) =
+    "https://${BuildConfig.WEB_HOST}${if (Locale.getDefault().language == "vi") "/vi" else ""}/$page"
+
+val TERMS_URL: String get() = legalUrl("terms")
+val PRIVACY_URL: String get() = legalUrl("privacy")
 
 /** S01 – Chào mừng (chỉ lần đầu). */
 @Composable

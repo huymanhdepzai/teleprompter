@@ -98,6 +98,8 @@
   "cta.text": "Il codice QR ti aspetta in cima alla pagina. Apri l’app e scansiona per iniziare.",
   "cta.button": "Vai al codice QR",
   "footer.label": "Link a piè di pagina",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Un gobbo fluttuante per chi vende in diretta.",
 
   "editor.titleLabel": "Nome del copione",

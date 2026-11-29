@@ -203,13 +203,13 @@
     <string name="survey_skip">Lewati</string>
     <string name="survey_q_purpose">Untuk apa kamu memakai aplikasi ini?</string>
     <string name="survey_live">Jualan live</string>
-    <string name="survey_live_sub">TikTok Shop, Shopee Live, Tokopedia</string>
+    <string name="survey_live_sub">Berjualan dan mengobrol dengan penonton</string>
     <string name="survey_short">Video pendek</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Video vertikal singkat</string>
     <string name="survey_talk">Presentasi, kuliah</string>
     <string name="survey_talk_sub">Mengajar, laporan, pidato</string>
     <string name="survey_meet">Rapat online, webinar</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Panggilan video, kelas daring, webinar</string>
     <string name="survey_q_frequency">Seberapa sering kamu membuat konten?</string>
     <string name="survey_daily">Hampir setiap hari</string>
     <string name="survey_daily_sub">Ingat setelan, buka lalu putar</string>
@@ -373,7 +373,7 @@
     <string name="badge_new">BARU</string>
     <string name="create_blank">Mulai dari nol</string>
     <string name="create_blank_sub">Ketik teks atau poin utama satu per satu</string>
-    <string name="create_paste_sub">Dari WhatsApp, ChatGPT, catatan…</string>
+    <string name="create_paste_sub">Dari pesan, catatan, dokumen…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Teks sedang</string>
     <string name="summary_size_large">Teks besar</string>
@@ -425,6 +425,8 @@
     <string name="action_share">Bagikan</string>
     <string name="web_error_sign_in">Tidak bisa masuk secara anonim.</string>
     <string name="web_error_qr_expired">Kode QR ini sudah kedaluwarsa. Muat ulang halaman di komputer.</string>
+    <string name="web_offline_title">Tidak ada koneksi internet</string>
+    <string name="web_offline_body">Ponsel memerlukan internet untuk terhubung dengan komputer. Aktifkan Wi-Fi atau data seluler, lalu coba lagi.</string>
     <string name="web_error_session_expired">Sesi sudah berakhir. Muat ulang halaman di komputer.</string>
     <string name="web_error_taken">Sesi ini sudah tersambung dengan perangkat lain.</string>
     <string name="web_error_expired_or_taken">Sesi sudah berakhir atau sudah tersambung.</string>
@@ -448,10 +450,9 @@
         <item quantity="other">Sesi berakhir setelah %d menit tanpa aktivitas.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="other">Tautan hanya bisa dipakai sekali dan kedaluwarsa dalam %d menit. Kirim ke diri sendiri lewat email, WhatsApp, atau Telegram, lalu buka di komputer.</item>
+        <item quantity="other">Tautan hanya bisa dipakai sekali dan kedaluwarsa dalam %d menit. Kirim ke diri sendiri, lalu buka di komputer.</item>
     </plurals>
     <string name="web_share_title">Kirim tautan menulis naskah</string>
-    <string name="web_open_here">Buka di perangkat ini</string>
     <string name="web_step1">Di komputer, buka halaman</string>
     <string name="web_copy_address">Salin alamat</string>
     <string name="web_step2">Pindai kode QR di layar</string>

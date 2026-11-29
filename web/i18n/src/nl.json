@@ -98,6 +98,8 @@
   "cta.text": "De QR-code wacht bovenaan de pagina. Open de app en scan om te beginnen.",
   "cta.button": "Naar de QR-code",
   "footer.label": "Links in de voettekst",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Een zwevende teleprompter voor livestreamverkopers.",
 
   "editor.titleLabel": "Naam van het script",

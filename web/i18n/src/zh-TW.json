@@ -98,6 +98,8 @@
   "cta.text": "QR 碼就在頁面上方等你。開啟 App 掃描就能開始。",
   "cta.button": "前往 QR 碼",
   "footer.label": "頁尾連結",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}。為直播賣家打造的懸浮提詞器。",
 
   "editor.titleLabel": "講稿名稱",

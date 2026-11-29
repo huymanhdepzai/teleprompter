@@ -208,13 +208,13 @@
     <string name="survey_skip">এড়িয়ে যান</string>
     <string name="survey_q_purpose">আপনি অ্যাপটি কী কাজে ব্যবহার করবেন?</string>
     <string name="survey_live">লাইভে বিক্রি</string>
-    <string name="survey_live_sub">Facebook Live, Daraz, TikTok</string>
+    <string name="survey_live_sub">বিক্রি ও দর্শকদের সাথে কথা</string>
     <string name="survey_short">ছোট ভিডিও</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">ছোট লম্বালম্বি ভিডিও</string>
     <string name="survey_talk">প্রেজেন্টেশন, লেকচার</string>
     <string name="survey_talk_sub">পড়ানো, রিপোর্ট, বক্তৃতা</string>
     <string name="survey_meet">অনলাইন মিটিং, ওয়েবিনার</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">ভিডিও কল, অনলাইন ক্লাস, ওয়েবিনার</string>
     <string name="survey_q_frequency">আপনি কত ঘন ঘন কনটেন্ট তৈরি করেন?</string>
     <string name="survey_daily">প্রায় প্রতিদিন</string>
     <string name="survey_daily_sub">সেটিংস মনে থাকবে, খুলেই চালান</string>
@@ -382,7 +382,7 @@
     <string name="badge_new">নতুন</string>
     <string name="create_blank">শুরু থেকে লিখুন</string>
     <string name="create_blank_sub">লেখা বা মূল কথা একটি একটি করে লিখুন</string>
-    <string name="create_paste_sub">WhatsApp, Messenger, ChatGPT, নোট থেকে…</string>
+    <string name="create_paste_sub">মেসেজ, নোট, ডকুমেন্ট থেকে…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">মাঝারি লেখা</string>
     <string name="summary_size_large">বড় লেখা</string>
@@ -434,6 +434,8 @@
     <string name="action_share">শেয়ার করুন</string>
     <string name="web_error_sign_in">বেনামে সাইন ইন করা যায়নি।</string>
     <string name="web_error_qr_expired">এই QR কোডের মেয়াদ শেষ। কম্পিউটারে পেজটি রিলোড করুন।</string>
+    <string name="web_offline_title">ইন্টারনেট সংযোগ নেই</string>
+    <string name="web_offline_body">কম্পিউটারের সাথে সংযোগ করতে ফোনে ইন্টারনেট দরকার। Wi-Fi বা মোবাইল ডেটা চালু করে আবার চেষ্টা করুন।</string>
     <string name="web_error_session_expired">সেশনের মেয়াদ শেষ। কম্পিউটারে পেজটি রিলোড করুন।</string>
     <string name="web_error_taken">এই সেশন ইতিমধ্যে অন্য ডিভাইসের সঙ্গে যুক্ত।</string>
     <string name="web_error_expired_or_taken">সেশনের মেয়াদ শেষ বা ইতিমধ্যে যুক্ত।</string>
@@ -458,11 +460,10 @@
         <item quantity="other">%d মিনিট কোনো কার্যকলাপ না থাকায় সেশন শেষ হয়েছে।</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="one">লিংকটি একবারই কাজ করে এবং %d মিনিটে মেয়াদ শেষ হয়। ইমেইল, WhatsApp বা Messenger-এ নিজেকে পাঠিয়ে কম্পিউটারে খুলুন।</item>
-        <item quantity="other">লিংকটি একবারই কাজ করে এবং %d মিনিটে মেয়াদ শেষ হয়। ইমেইল, WhatsApp বা Messenger-এ নিজেকে পাঠিয়ে কম্পিউটারে খুলুন।</item>
+        <item quantity="one">লিংকটি একবারই কাজ করে এবং %d মিনিটে মেয়াদ শেষ হয়। নিজেকে পাঠিয়ে কম্পিউটারে খুলুন।</item>
+        <item quantity="other">লিংকটি একবারই কাজ করে এবং %d মিনিটে মেয়াদ শেষ হয়। নিজেকে পাঠিয়ে কম্পিউটারে খুলুন।</item>
     </plurals>
     <string name="web_share_title">স্ক্রিপ্ট লেখার লিংক পাঠান</string>
-    <string name="web_open_here">এই ডিভাইসে খুলুন</string>
     <string name="web_step1">কম্পিউটারে এই পেজটি খুলুন</string>
     <string name="web_copy_address">ঠিকানা কপি করুন</string>
     <string name="web_step2">স্ক্রিনে দেখানো QR কোড স্ক্যান করুন</string>

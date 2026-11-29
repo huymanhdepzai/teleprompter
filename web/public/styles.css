@@ -356,6 +356,27 @@ body:not([data-view="view-pair"]) .qr-jump { display: none; }
 .footer-nav a:hover { color: var(--ink); }
 .footer-note { width: 100%; font-size: 13px; color: var(--ink-2); }
 
+/* ───────── Trang pháp lý (quyền riêng tư, điều khoản) ───────── */
+.legal { flex: 1; width: 100%; max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+.legal-lang { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline), var(--e1); color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.legal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.legal-tabs a { padding: 9px 16px; border-radius: var(--r-pill); background: var(--sunken); color: var(--ink-2); font-size: 14px; font-weight: 600; }
+.legal-tabs a[aria-current] { background: var(--ember-soft); color: var(--ember-press); }
+.legal-doc { background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--e1); padding: 36px 40px 40px; line-height: 1.7; overflow-wrap: break-word; }
+.legal-doc h1 { font-size: 30px; line-height: 1.25; font-weight: 800; letter-spacing: -0.6px; }
+.legal-doc h2 { margin-top: 32px; font-size: 19px; line-height: 1.4; font-weight: 700; }
+.legal-doc p, .legal-doc ul { margin: 10px 0 0; color: #3D4452; }
+.legal-doc ul { padding-inline-start: 22px; }
+.legal-doc li + li { margin-top: 6px; }
+.legal-doc b { color: var(--ink); }
+.legal-doc a { text-decoration: underline; }
+.legal-doc .legal-date { margin: 6px 0 18px; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 600px) {
+  .legal { padding: 20px 14px 40px; }
+  .legal-doc { padding: 24px 20px 28px; border-radius: var(--r-lg); }
+  .legal-doc h1 { font-size: 24px; }
+}
+
 /* ───────── Trình soạn ───────── */
 .editor { flex: 1; width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 28px 32px 48px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; align-content: flex-start; animation: rise var(--d-long) var(--ease-enter); }
 .editor-main { flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-shadow: var(--e2); border-radius: var(--r-xl); }

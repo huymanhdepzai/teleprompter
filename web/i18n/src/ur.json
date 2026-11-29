@@ -98,6 +98,8 @@
   "cta.text": "QR کوڈ صفحے کے اوپر انتظار کر رہا ہے۔ ایپ کھولیں اور اسکین کر کے شروع کریں۔",
   "cta.button": "QR کوڈ پر جائیں",
   "footer.label": "فوٹر کے لنکس",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}۔ لائیو اسٹریم پر بیچنے والوں کے لیے تیرتا ٹیلی پرامپٹر۔",
 
   "editor.titleLabel": "اسکرپٹ کا نام",

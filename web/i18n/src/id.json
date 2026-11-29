@@ -98,6 +98,8 @@
   "cta.text": "Kode QR sudah menunggu di atas halaman. Buka aplikasi dan pindai untuk mulai.",
   "cta.button": "Ke kode QR",
   "footer.label": "Link di bagian bawah",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. Teleprompter melayang untuk penjual live.",
 
   "editor.titleLabel": "Nama naskah",

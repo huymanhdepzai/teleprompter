@@ -218,13 +218,13 @@
     <string name="survey_skip">Пропустить</string>
     <string name="survey_q_purpose">Для чего вам приложение?</string>
     <string name="survey_live">Продажи в прямом эфире</string>
-    <string name="survey_live_sub">Wildberries, Ozon, VK Live</string>
+    <string name="survey_live_sub">Продажи и общение со зрителями</string>
     <string name="survey_short">Короткие видео</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts, VK Клипы</string>
+    <string name="survey_short_sub">Короткие вертикальные ролики</string>
     <string name="survey_talk">Презентации, лекции</string>
     <string name="survey_talk_sub">Преподавание, доклады, выступления</string>
     <string name="survey_meet">Онлайн-встречи, вебинары</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Видеозвонки, онлайн-уроки, вебинары</string>
     <string name="survey_q_frequency">Как часто вы создаёте контент?</string>
     <string name="survey_daily">Почти каждый день</string>
     <string name="survey_daily_sub">Запомнить настройки, открыть и запустить</string>
@@ -400,7 +400,7 @@
     <string name="badge_new">НОВОЕ</string>
     <string name="create_blank">С чистого листа</string>
     <string name="create_blank_sub">Введите текст или тезисы по одному</string>
-    <string name="create_paste_sub">Из Telegram, ChatGPT, заметок…</string>
+    <string name="create_paste_sub">Из сообщений, заметок, документов…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Средний шрифт</string>
     <string name="summary_size_large">Крупный шрифт</string>
@@ -452,6 +452,8 @@
     <string name="action_share">Поделиться</string>
     <string name="web_error_sign_in">Не удалось выполнить анонимный вход.</string>
     <string name="web_error_qr_expired">Срок действия QR-кода истёк. Обновите страницу на компьютере.</string>
+    <string name="web_offline_title">Нет подключения к интернету</string>
+    <string name="web_offline_body">Чтобы подключиться к компьютеру, телефону нужен интернет. Включите Wi-Fi или мобильные данные и повторите попытку.</string>
     <string name="web_error_session_expired">Сеанс истёк. Обновите страницу на компьютере.</string>
     <string name="web_error_taken">Этот сеанс уже связан с другим устройством.</string>
     <string name="web_error_expired_or_taken">Сеанс истёк или уже связан.</string>
@@ -478,13 +480,12 @@
         <item quantity="other">Сеанс завершён после %d минуты бездействия.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="one">Ссылка одноразовая и действует %d минуту. Отправьте её себе по почте, в Telegram или WhatsApp и откройте на компьютере.</item>
-        <item quantity="few">Ссылка одноразовая и действует %d минуты. Отправьте её себе по почте, в Telegram или WhatsApp и откройте на компьютере.</item>
-        <item quantity="many">Ссылка одноразовая и действует %d минут. Отправьте её себе по почте, в Telegram или WhatsApp и откройте на компьютере.</item>
-        <item quantity="other">Ссылка одноразовая и действует %d минуты. Отправьте её себе по почте, в Telegram или WhatsApp и откройте на компьютере.</item>
+        <item quantity="one">Ссылка одноразовая и действует %d минуту. Отправьте её себе и откройте на компьютере.</item>
+        <item quantity="few">Ссылка одноразовая и действует %d минуты. Отправьте её себе и откройте на компьютере.</item>
+        <item quantity="many">Ссылка одноразовая и действует %d минут. Отправьте её себе и откройте на компьютере.</item>
+        <item quantity="other">Ссылка одноразовая и действует %d минуты. Отправьте её себе и откройте на компьютере.</item>
     </plurals>
     <string name="web_share_title">Отправить ссылку для написания сценария</string>
-    <string name="web_open_here">Открыть на этом устройстве</string>
     <string name="web_step1">На компьютере откройте</string>
     <string name="web_copy_address">Копировать адрес</string>
     <string name="web_step2">Отсканируйте QR-код на экране</string>

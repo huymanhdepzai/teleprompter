@@ -98,6 +98,8 @@
   "cta.text": "QR कोड पेज के ऊपर इंतज़ार कर रहा है। ऐप खोलें और स्कैन करके शुरू करें।",
   "cta.button": "QR कोड पर जाएँ",
   "footer.label": "फ़ुटर लिंक",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}। लाइव स्ट्रीम पर बेचने वालों के लिए फ़्लोटिंग टेलीप्रॉम्प्टर।",
 
   "editor.titleLabel": "स्क्रिप्ट का नाम",

@@ -208,13 +208,13 @@
     <string name="survey_skip">Overslaan</string>
     <string name="survey_q_purpose">Waarvoor ga je de app gebruiken?</string>
     <string name="survey_live">Live verkopen</string>
-    <string name="survey_live_sub">TikTok Shop, Instagram Live, Facebook</string>
+    <string name="survey_live_sub">Verkopen en praten met kijkers</string>
     <string name="survey_short">Korte video\'s</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Korte verticale video’s</string>
     <string name="survey_talk">Presentaties, colleges</string>
     <string name="survey_talk_sub">Lesgeven, rapportages, toespraken</string>
     <string name="survey_meet">Onlinevergaderingen, webinars</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Videogesprekken, online lessen, webinars</string>
     <string name="survey_q_frequency">Hoe vaak maak je content?</string>
     <string name="survey_daily">Bijna elke dag</string>
     <string name="survey_daily_sub">Instellingen onthouden, openen en afspelen</string>
@@ -382,7 +382,7 @@
     <string name="badge_new">NIEUW</string>
     <string name="create_blank">Vanaf nul beginnen</string>
     <string name="create_blank_sub">Typ tekst of kernpunten één voor één</string>
-    <string name="create_paste_sub">Uit WhatsApp, ChatGPT, notities…</string>
+    <string name="create_paste_sub">Uit berichten, notities, documenten…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Gemiddelde tekst</string>
     <string name="summary_size_large">Grote tekst</string>
@@ -434,6 +434,8 @@
     <string name="action_share">Delen</string>
     <string name="web_error_sign_in">Anoniem inloggen is mislukt.</string>
     <string name="web_error_qr_expired">Deze QR-code is verlopen. Vernieuw de pagina op je computer.</string>
+    <string name="web_offline_title">Geen internetverbinding</string>
+    <string name="web_offline_body">Je telefoon heeft internet nodig om verbinding te maken met de computer. Zet wifi of mobiele data aan en probeer het opnieuw.</string>
     <string name="web_error_session_expired">De sessie is verlopen. Vernieuw de pagina op je computer.</string>
     <string name="web_error_taken">Deze sessie is al gekoppeld aan een ander apparaat.</string>
     <string name="web_error_expired_or_taken">De sessie is verlopen of al gekoppeld.</string>
@@ -458,11 +460,10 @@
         <item quantity="other">De sessie is verlopen na %d minuten zonder activiteit.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="one">De link werkt één keer en verloopt na %d minuut. Stuur hem naar jezelf via e-mail, WhatsApp of Messenger en open hem op je computer.</item>
-        <item quantity="other">De link werkt één keer en verloopt na %d minuten. Stuur hem naar jezelf via e-mail, WhatsApp of Messenger en open hem op je computer.</item>
+        <item quantity="one">De link werkt één keer en verloopt na %d minuut. Stuur hem naar jezelf en open hem op je computer.</item>
+        <item quantity="other">De link werkt één keer en verloopt na %d minuten. Stuur hem naar jezelf en open hem op je computer.</item>
     </plurals>
     <string name="web_share_title">Link om het script te schrijven versturen</string>
-    <string name="web_open_here">Openen op dit apparaat</string>
     <string name="web_step1">Open op je computer</string>
     <string name="web_copy_address">Adres kopiëren</string>
     <string name="web_step2">Scan de QR-code op het scherm</string>

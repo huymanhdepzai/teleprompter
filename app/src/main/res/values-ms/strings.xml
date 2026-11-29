@@ -203,13 +203,13 @@
     <string name="survey_skip">Langkau</string>
     <string name="survey_q_purpose">Untuk apa anda akan menggunakan aplikasi ini?</string>
     <string name="survey_live">Jualan live</string>
-    <string name="survey_live_sub">TikTok Shop, Shopee Live, Lazada Live</string>
+    <string name="survey_live_sub">Menjual dan berbual dengan penonton</string>
     <string name="survey_short">Video pendek</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Video menegak pendek</string>
     <string name="survey_talk">Pembentangan, kuliah</string>
     <string name="survey_talk_sub">Mengajar, laporan, ucapan</string>
     <string name="survey_meet">Mesyuarat dalam talian, webinar</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Panggilan video, kelas dalam talian, webinar</string>
     <string name="survey_q_frequency">Berapa kerap anda menghasilkan kandungan?</string>
     <string name="survey_daily">Hampir setiap hari</string>
     <string name="survey_daily_sub">Ingat tetapan, buka dan terus main</string>
@@ -373,7 +373,7 @@
     <string name="badge_new">BAHARU</string>
     <string name="create_blank">Mula dari kosong</string>
     <string name="create_blank_sub">Taip teks atau isi penting satu demi satu</string>
-    <string name="create_paste_sub">Dari WhatsApp, ChatGPT, nota…</string>
+    <string name="create_paste_sub">Daripada mesej, nota, dokumen…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Teks sederhana</string>
     <string name="summary_size_large">Teks besar</string>
@@ -425,6 +425,8 @@
     <string name="action_share">Kongsi</string>
     <string name="web_error_sign_in">Tidak dapat log masuk secara tanpa nama.</string>
     <string name="web_error_qr_expired">Kod QR ini telah tamat tempoh. Muat semula halaman di komputer.</string>
+    <string name="web_offline_title">Tiada sambungan internet</string>
+    <string name="web_offline_body">Telefon anda memerlukan internet untuk berhubung dengan komputer. Hidupkan Wi-Fi atau data mudah alih, kemudian cuba lagi.</string>
     <string name="web_error_session_expired">Sesi telah tamat tempoh. Muat semula halaman di komputer.</string>
     <string name="web_error_taken">Sesi ini sudah dipasangkan dengan peranti lain.</string>
     <string name="web_error_expired_or_taken">Sesi telah tamat tempoh atau sudah dipasangkan.</string>
@@ -448,10 +450,9 @@
         <item quantity="other">Sesi tamat selepas %d minit tanpa aktiviti.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="other">Pautan hanya boleh digunakan sekali dan tamat tempoh dalam %d minit. Hantar kepada diri sendiri melalui e-mel, WhatsApp atau Telegram, kemudian buka di komputer.</item>
+        <item quantity="other">Pautan hanya boleh digunakan sekali dan tamat tempoh dalam %d minit. Hantar kepada diri sendiri, kemudian buka di komputer.</item>
     </plurals>
     <string name="web_share_title">Hantar pautan untuk menulis skrip</string>
-    <string name="web_open_here">Buka pada peranti ini</string>
     <string name="web_step1">Di komputer, buka halaman</string>
     <string name="web_copy_address">Salin alamat</string>
     <string name="web_step2">Imbas kod QR pada skrin</string>

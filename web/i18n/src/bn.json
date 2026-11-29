@@ -98,6 +98,8 @@
   "cta.text": "QR কোড পেজের ওপরে অপেক্ষা করছে। অ্যাপ খুলে স্ক্যান করলেই শুরু।",
   "cta.button": "QR কোডে যান",
   "footer.label": "ফুটারের লিংক",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}। লাইভে বিক্রেতাদের জন্য ভাসমান টেলিপ্রম্পটার।",
 
   "editor.titleLabel": "স্ক্রিপ্টের নাম",

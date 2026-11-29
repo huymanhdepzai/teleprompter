@@ -98,6 +98,8 @@
   "cta.text": "رمز QR بانتظارك أعلى الصفحة. افتح التطبيق وامسحه لتبدأ.",
   "cta.button": "اذهب إلى رمز QR",
   "footer.label": "روابط التذييل",
+  "footer.privacy": "@{onb_privacy}",
+  "footer.terms": "@{onb_terms}",
   "footer.note": "© 2026 {app}. ملقّن عائم لبائعي البث المباشر.",
 
   "editor.titleLabel": "اسم النص",

@@ -218,13 +218,13 @@
     <string name="survey_skip">Pomiń</string>
     <string name="survey_q_purpose">Do czego będziesz używać aplikacji?</string>
     <string name="survey_live">Sprzedaż na żywo</string>
-    <string name="survey_live_sub">TikTok Shop, Allegro Live, Instagram Live</string>
+    <string name="survey_live_sub">Sprzedaż i rozmowy z widzami</string>
     <string name="survey_short">Krótkie filmy</string>
-    <string name="survey_short_sub">Reels, TikTok, Shorts</string>
+    <string name="survey_short_sub">Krótkie pionowe filmy</string>
     <string name="survey_talk">Prezentacje, wykłady</string>
     <string name="survey_talk_sub">Nauczanie, raporty, przemówienia</string>
     <string name="survey_meet">Spotkania online, webinary</string>
-    <string name="survey_meet_sub">Zoom, Google Meet, Teams</string>
+    <string name="survey_meet_sub">Wideorozmowy, lekcje online, webinary</string>
     <string name="survey_q_frequency">Jak często tworzysz treści?</string>
     <string name="survey_daily">Prawie codziennie</string>
     <string name="survey_daily_sub">Zapamiętane ustawienia, otwierasz i odtwarzasz</string>
@@ -400,7 +400,7 @@
     <string name="badge_new">NOWOŚĆ</string>
     <string name="create_blank">Zacznij od zera</string>
     <string name="create_blank_sub">Wpisz tekst lub punkty po kolei</string>
-    <string name="create_paste_sub">Z Messengera, ChatGPT, notatek…</string>
+    <string name="create_paste_sub">Z wiadomości, notatek, dokumentów…</string>
     <string name="create_file_sub">Word, PDF, TXT, Markdown, CSV</string>
     <string name="summary_size_medium">Średni tekst</string>
     <string name="summary_size_large">Duży tekst</string>
@@ -452,6 +452,8 @@
     <string name="action_share">Udostępnij</string>
     <string name="web_error_sign_in">Nie udało się zalogować anonimowo.</string>
     <string name="web_error_qr_expired">Ten kod QR wygasł. Odśwież stronę na komputerze.</string>
+    <string name="web_offline_title">Brak połączenia z internetem</string>
+    <string name="web_offline_body">Telefon potrzebuje internetu, aby połączyć się z komputerem. Włącz Wi-Fi lub dane komórkowe i spróbuj ponownie.</string>
     <string name="web_error_session_expired">Sesja wygasła. Odśwież stronę na komputerze.</string>
     <string name="web_error_taken">Ta sesja jest już połączona z innym urządzeniem.</string>
     <string name="web_error_expired_or_taken">Sesja wygasła lub jest już połączona.</string>
@@ -478,13 +480,12 @@
         <item quantity="other">Sesja wygasła po %d minuty bezczynności.</item>
     </plurals>
     <plurals name="web_link_body">
-        <item quantity="one">Link działa jednorazowo i wygasa po %d minucie. Wyślij go sobie e-mailem, przez Messengera lub WhatsApp i otwórz na komputerze.</item>
-        <item quantity="few">Link działa jednorazowo i wygasa po %d minutach. Wyślij go sobie e-mailem, przez Messengera lub WhatsApp i otwórz na komputerze.</item>
-        <item quantity="many">Link działa jednorazowo i wygasa po %d minutach. Wyślij go sobie e-mailem, przez Messengera lub WhatsApp i otwórz na komputerze.</item>
-        <item quantity="other">Link działa jednorazowo i wygasa po %d minuty. Wyślij go sobie e-mailem, przez Messengera lub WhatsApp i otwórz na komputerze.</item>
+        <item quantity="one">Link działa jednorazowo i wygasa po %d minucie. Wyślij go do siebie i otwórz na komputerze.</item>
+        <item quantity="few">Link działa jednorazowo i wygasa po %d minutach. Wyślij go do siebie i otwórz na komputerze.</item>
+        <item quantity="many">Link działa jednorazowo i wygasa po %d minutach. Wyślij go do siebie i otwórz na komputerze.</item>
+        <item quantity="other">Link działa jednorazowo i wygasa po %d minuty. Wyślij go do siebie i otwórz na komputerze.</item>
     </plurals>
     <string name="web_share_title">Wyślij link do pisania skryptu</string>
-    <string name="web_open_here">Otwórz na tym urządzeniu</string>
     <string name="web_step1">Na komputerze otwórz</string>
     <string name="web_copy_address">Kopiuj adres</string>
     <string name="web_step2">Zeskanuj kod QR z ekranu</string>
