@@ -30,7 +30,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.OpenWith
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
@@ -171,6 +170,9 @@ fun OverlayContent(session: OverlaySession, host: OverlayWindowHost) {
                 }
             }
 
+            // Bảng "Đã hết" nằm dưới thanh trên để vẫn bấm được nút chỉnh (cỡ chữ / nền) khi đã chạy xong.
+            if (session.finished) EndPanel(session, haptic)
+
             // Thanh trên: nền chuyển sắc để nút và chữ không lẫn vào nhau.
             Column(
                 Modifier
@@ -193,7 +195,6 @@ fun OverlayContent(session: OverlaySession, host: OverlayWindowHost) {
             ProgressBar(session.progress, Modifier.align(Alignment.BottomCenter).alpha(chromeAlpha.coerceAtLeast(0.5f)))
 
             if (session.countdown > 0) CountdownOverlay(session.countdown)
-            if (session.finished) EndPanel(session, haptic)
             if (session.confirmClose) CloseConfirmPanel(session, host, haptic)
 
             // Góc kéo để đổi kích thước.
@@ -204,11 +205,17 @@ fun OverlayContent(session: OverlaySession, host: OverlayWindowHost) {
     }
 }
 
-/** Độ đậm của các dòng chưa chạy tới (dưới dòng đọc). */
+/** Độ đậm của các dòng ngoài dòng đọc (dòng trên đã đọc, dòng dưới chưa tới). */
 private const val UpcomingAlpha = 0.35f
 
-/** Chiều cao gần đúng của thanh trên / dưới, dùng để chừa chỗ cho chữ ở chế độ thẻ. */
-private val HeaderHeight = 52.dp
+/** Lớp đỏ đánh dấu dòng đang đọc. */
+private val ReadingRed = Color(0xFFFF3B30)
+private const val ReadingBandAlpha = 0.42f
+
+/** Chiều cao gần đúng của thanh trên; OverlayService dùng để tính chiều cao mặc định vừa 3 dòng. */
+val HeaderHeight = 58.dp
+/** Cỡ nút trên thanh trên. */
+private val HeaderButton = 46.dp
 /** Dải nút dưới khung chữ; OverlayService cộng thêm phần này vào chiều cao cửa sổ. */
 val ControlsHeight = 76.dp
 
@@ -252,52 +259,36 @@ private fun CountBadge(session: OverlaySession, modifier: Modifier) {
 
 @Composable
 private fun Header(session: OverlaySession, host: OverlayWindowHost, haptic: () -> Unit, modifier: Modifier) {
-    val state = stringResource(
-        when {
-            session.finished -> R.string.overlay_state_finished
-            session.countdown > 0 -> R.string.overlay_state_countdown
-            session.playing -> R.string.overlay_state_playing
-            else -> R.string.overlay_state_paused
-        },
-    )
-    val label = progressCountLabel(session) + " · " + state
-    val moveDesc = stringResource(R.string.overlay_drag_move)
-    Row(
-        modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Box(
-            Modifier
-                .size(40.dp)
-                .semantics { contentDescription = moveDesc }
-                .rawDrag(host::beginMove, host::moveTo, host::endGesture),
-            contentAlignment = Alignment.Center,
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val button = if (maxWidth < 280.dp) 40.dp else HeaderButton
+        Row(
+            Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Icon(Icons.Rounded.OpenWith, null, tint = Color.White.copy(alpha = 0.85f), modifier = Modifier.size(22.dp))
+            Text(
+                progressCountLabel(session), color = Color.White.copy(alpha = 0.8f), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                fontFamily = BeVietnamPro, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+            )
+            RoundButton("−", stringResource(R.string.overlay_slower), button) {
+                haptic(); session.touch()
+                session.config = session.config.copy(wpm = (session.config.wpm - 10).coerceAtLeast(OverlayConfig.MIN_WPM))
+                host.onConfigChanged(session.config)
+            }
+            Text(
+                "%d".format(session.config.wpm), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
+                fontFamily = BeVietnamPro, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 38.dp),
+            )
+            RoundButton("+", stringResource(R.string.overlay_faster), button) {
+                haptic(); session.touch()
+                session.config = session.config.copy(wpm = (session.config.wpm + 10).coerceAtMost(OverlayConfig.MAX_WPM))
+                host.onConfigChanged(session.config)
+            }
+            IconTap(Icons.Rounded.Tune, stringResource(R.string.overlay_quick_settings), button) {
+                haptic(); session.toggleQuickSettings()
+            }
+            IconTap(Icons.Rounded.Close, stringResource(R.string.overlay_close), button) { haptic(); session.askClose() }
         }
-        Text(
-            label, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp, fontFamily = BeVietnamPro,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-        )
-        RoundButton("−", stringResource(R.string.overlay_slower), 36.dp) {
-            haptic(); session.touch()
-            session.config = session.config.copy(wpm = (session.config.wpm - 10).coerceAtLeast(OverlayConfig.MIN_WPM))
-            host.onConfigChanged(session.config)
-        }
-        Text(
-            "%d".format(session.config.wpm), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-            fontFamily = BeVietnamPro, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 34.dp),
-        )
-        RoundButton("+", stringResource(R.string.overlay_faster), 36.dp) {
-            haptic(); session.touch()
-            session.config = session.config.copy(wpm = (session.config.wpm + 10).coerceAtMost(OverlayConfig.MAX_WPM))
-            host.onConfigChanged(session.config)
-        }
-        IconTap(Icons.Rounded.Tune, stringResource(R.string.overlay_quick_settings)) {
-            haptic(); session.touch(); session.showQuickSettings = !session.showQuickSettings
-        }
-        IconTap(Icons.Rounded.Close, stringResource(R.string.overlay_close)) { haptic(); session.askClose() }
     }
 }
 
@@ -378,12 +369,15 @@ private fun CardsArea(session: OverlaySession, topInset: Dp, bottomInset: Dp) {
     val loop = session.config.loopDelaySec
     val mirror = if (session.config.mirror) Modifier.graphicsLayer { scaleX = -1f } else Modifier
     // Nội dung thẻ nằm giữa khung theo chiều dọc; thẻ dài quá khung thì vẫn cuộn được.
+    val cardScroll = rememberScrollState()
+    LaunchedEffect(cardScroll.maxValue) { session.cardOverflows = cardScroll.maxValue > 0 }
+    LaunchedEffect(session.cardIndex) { cardScroll.scrollTo(0) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
     val minH = maxHeight
     Column(
         Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(cardScroll)
             .heightIn(min = minH)
             .padding(start = 18.dp, end = 18.dp, top = 8.dp + topInset, bottom = 4.dp + bottomInset)
             .then(mirror),
@@ -418,9 +412,10 @@ private fun CardsArea(session: OverlaySession, topInset: Dp, bottomInset: Dp) {
 }
 
 /**
- * Chế độ văn bản cuộn. Dòng đang đọc nằm ở 1/3 chiều cao, đánh dấu bằng hai vạch ở hai mép.
+ * Chế độ văn bản cuộn. Dòng đang đọc nằm giữa vùng chữ (dưới thanh trên), rõ nhất và có lớp đỏ chuyển sắc
+ * theo căn lề; các dòng phía trên và dưới để mờ.
  * Tốc độ (px/giây) = chiều cao chữ đã dàn trang ÷ thời lượng (số từ ÷ wpm × 60).
- * Vuốt dọc để cuộn tay; chạm đúp để dừng/phát.
+ * Kéo một ngón là di chuyển cửa sổ (OverlayTouchFrame); lùi/tới bằng nút tua; chạm đúp để dừng/phát.
  */
 @Composable
 private fun TextScroller(session: OverlaySession) {
@@ -487,31 +482,73 @@ private fun TextScroller(session: OverlaySession) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val boxHeight: Dp = maxHeight
         val markerH = with(LocalDensity.current) { (session.config.fontSizeSp * 1.35f).sp.toDp() }
-        // Dòng đọc ở 1/3 chiều cao nhưng luôn nằm dưới thanh trên, kể cả khi cửa sổ thấp.
-        val readingLine: Dp = maxOf(boxHeight / 3, HeaderHeight + 4.dp).coerceAtMost((boxHeight - markerH).coerceAtLeast(0.dp))
+        // Dòng đọc nằm giữa phần khung dưới thanh trên: cửa sổ vừa 3 dòng thì có 1 dòng trên, 1 dòng dưới.
+        val readingLine: Dp = (HeaderHeight + (boxHeight - HeaderHeight - markerH) / 2)
+            .coerceAtMost((boxHeight - markerH).coerceAtLeast(0.dp))
+            .coerceAtLeast(0.dp)
         val mirror = if (session.config.mirror) Modifier.graphicsLayer { scaleX = -1f } else Modifier
         val density = LocalDensity.current
+
+        // Lớp đỏ ở dòng đọc, đậm phía lề chữ rồi nhạt dần (căn giữa thì đậm ở giữa, nhạt ra hai bên).
+        val bandPad = 3.dp
+        val red = ReadingRed.copy(alpha = ReadingBandAlpha)
+        val clear = ReadingRed.copy(alpha = 0f)
+        val align = when {
+            !session.config.mirror -> session.config.align
+            session.config.align == OverlayAlign.START -> OverlayAlign.END
+            session.config.align == OverlayAlign.END -> OverlayAlign.START
+            else -> OverlayAlign.CENTER
+        }
+        val bandBrush = when (align) {
+            OverlayAlign.START -> Brush.horizontalGradient(0f to red, 0.75f to red.copy(alpha = ReadingBandAlpha * 0.25f), 1f to clear)
+            OverlayAlign.CENTER -> Brush.horizontalGradient(0f to clear, 0.5f to red, 1f to clear)
+            OverlayAlign.END -> Brush.horizontalGradient(0f to clear, 0.25f to red.copy(alpha = ReadingBandAlpha * 0.25f), 1f to red)
+        }
+        Box(
+            Modifier
+                .padding(top = (readingLine - bandPad).coerceAtLeast(0.dp), start = 6.dp, end = 6.dp)
+                .fillMaxWidth()
+                .height(markerH + bandPad * 2)
+                .clip(RoundedCornerShape(10.dp))
+                .background(bandBrush),
+        )
+        // Vạch đỏ đậm ở mép lề chữ (căn giữa thì không cần).
+        if (align != OverlayAlign.CENTER) {
+            Box(
+                Modifier
+                    .align(if (align == OverlayAlign.START) Alignment.TopStart else Alignment.TopEnd)
+                    .padding(top = readingLine, start = 6.dp, end = 6.dp)
+                    .width(4.dp)
+                    .height(markerH)
+                    .background(ReadingRed, RoundedCornerShape(2.dp)),
+            )
+        }
+
         Column(
             Modifier
                 .fillMaxSize()
-                // Dòng đã chạy tới (từ dòng đọc trở lên) hiện rõ; các dòng chưa tới bên dưới để mờ.
+                // Chỉ dòng đọc hiện rõ; dòng trên (đã đọc) và dòng dưới (chưa tới) để mờ.
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 .drawWithContent {
                     drawContent()
                     val h = size.height.coerceAtLeast(1f)
-                    val clearEnd = with(density) { (readingLine + markerH).toPx() } / h
-                    val fadeEnd = clearEnd + with(density) { 14.dp.toPx() } / h
+                    val fade = with(density) { 8.dp.toPx() } / h
+                    val clearStart = with(density) { (readingLine - bandPad).toPx() } / h
+                    val clearEnd = with(density) { (readingLine + markerH + bandPad).toPx() } / h
+                    val dim = Color.Black.copy(alpha = UpcomingAlpha)
                     drawRect(
                         Brush.verticalGradient(
-                            0f to Color.Black,
+                            0f to dim,
+                            (clearStart - fade).coerceIn(0f, 1f) to dim,
+                            clearStart.coerceIn(0f, 1f) to Color.Black,
                             clearEnd.coerceIn(0f, 1f) to Color.Black,
-                            fadeEnd.coerceIn(0f, 1f) to Color.Black.copy(alpha = UpcomingAlpha),
-                            1f to Color.Black.copy(alpha = UpcomingAlpha),
+                            (clearEnd + fade).coerceIn(0f, 1f) to dim,
+                            1f to dim,
                         ),
                         blendMode = BlendMode.DstIn,
                     )
                 }
-                .verticalScroll(scroll)
+                .verticalScroll(scroll, enabled = false)
                 .padding(horizontal = 18.dp)
                 .then(mirror),
         ) {
@@ -524,15 +561,6 @@ private fun TextScroller(session: OverlaySession) {
             )
             Spacer(Modifier.height(boxHeight - readingLine))
         }
-        // Hai vạch đánh dấu dòng đang đọc.
-        Box(
-            Modifier.padding(top = readingLine).width(4.dp).height(markerH)
-                .background(OverlayAccent, RoundedCornerShape(topEnd = 2.dp, bottomEnd = 2.dp)),
-        )
-        Box(
-            Modifier.align(Alignment.TopEnd).padding(top = readingLine).width(4.dp).height(markerH)
-                .background(OverlayAccent, RoundedCornerShape(topStart = 2.dp, bottomStart = 2.dp)),
-        )
     }
 }
 
@@ -587,8 +615,12 @@ private fun CountdownOverlay(n: Int) {
 /** S16 – Hết kịch bản: tự chạy lại sau N giây; "Bắt đầu lại" / "Kết thúc". */
 @Composable
 private fun EndPanel(session: OverlaySession, haptic: () -> Unit) {
-    Box(Modifier.fillMaxSize().background(Color(0xE6101216)), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(20.dp)) {
+    // Chừa chỗ cho thanh trên (vẫn hiện và bấm được phía trên bảng này).
+    Box(
+        Modifier.fillMaxSize().background(Color(0xE6101216)).padding(top = HeaderHeight),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp)) {
             Text(stringResource(R.string.overlay_finished_title), color = Color.White, textAlign = TextAlign.Center, fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = BeVietnamPro)
             if (session.loopRemaining > 0) {
                 Spacer(Modifier.height(6.dp))
@@ -657,21 +689,21 @@ private fun RoundButton(symbol: String, description: String, size: Dp, onClick: 
             .pointerInput(onClick) { detectTapGestures { onClick() } },
         contentAlignment = Alignment.Center,
     ) {
-        Text(symbol, color = Color.White, fontSize = 18.sp, fontFamily = BeVietnamPro)
+        Text(symbol, color = Color.White, fontSize = if (size >= 40.dp) 24.sp else 18.sp, fontFamily = BeVietnamPro)
     }
 }
 
 @Composable
-private fun IconTap(icon: ImageVector, description: String, onClick: () -> Unit) {
+private fun IconTap(icon: ImageVector, description: String, size: Dp, onClick: () -> Unit) {
     Box(
         Modifier
-            .size(40.dp)
+            .size(size)
             .clip(CircleShape)
             .semantics { contentDescription = description }
             .pointerInput(onClick) { detectTapGestures { onClick() } },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, null, tint = Color.White, modifier = Modifier.size(22.dp))
+        Icon(icon, null, tint = Color.White, modifier = Modifier.size(size * 0.6f))
     }
 }
 

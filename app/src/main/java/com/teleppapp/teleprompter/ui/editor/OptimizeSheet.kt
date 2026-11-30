@@ -1,5 +1,11 @@
 package com.teleppapp.teleprompter.ui.editor
 
+import com.teleppapp.teleprompter.ui.components.NoticeTone
+import com.teleppapp.teleprompter.ui.components.TeleSnackbarHost
+import com.teleppapp.teleprompter.ui.components.notify
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalConfiguration
 import com.teleppapp.teleprompter.util.res
 import com.teleppapp.teleprompter.util.Fmt
@@ -14,7 +20,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.speech.RecognizerIntent
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -116,6 +121,9 @@ fun OptimizeSheet(
     var instruction by remember { mutableStateOf("") }
     var showAttach by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val notify: (Int) -> Unit = { id -> scope.launch { snackbar.notify(context.getString(id)) } }
     val appendInstruction: (String) -> Unit = { add ->
         val t = add.trim()
         if (t.isNotEmpty()) instruction = (if (instruction.isBlank()) t else instruction.trimEnd() + " " + t).take(MAX_INSTRUCTION)
@@ -134,13 +142,13 @@ fun OptimizeSheet(
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE, speechLocale)
             .putExtra(RecognizerIntent.EXTRA_PROMPT, context.getString(R.string.optimize_speak_prompt))
         runCatching { speech.launch(intent) }.onFailure {
-            Toast.makeText(context, context.getString(R.string.ai_no_speech), Toast.LENGTH_SHORT).show()
+            notify(R.string.ai_no_speech)
         }
     }
     val paste: () -> Unit = {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         val text = cm.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()
-        if (text.isNullOrBlank()) Toast.makeText(context, context.getString(R.string.main_clipboard_empty), Toast.LENGTH_SHORT).show()
+        if (text.isNullOrBlank()) notify(R.string.main_clipboard_empty)
         else appendInstruction(text)
     }
     ModalBottomSheet(
@@ -151,6 +159,7 @@ fun OptimizeSheet(
     ) {
         Column(
             Modifier
+                .weight(1f, fill = false)   // chừa chỗ cho thông báo bên dưới khi bảng cao kín màn
                 .glassBackdrop()
                 .padding(start = 20.dp, end = 20.dp, bottom = 28.dp)
                 .navigationBarsPadding()
@@ -269,6 +278,7 @@ fun OptimizeSheet(
                 }
             }
         }
+        TeleSnackbarHost(snackbar, Modifier.align(Alignment.CenterHorizontally))
     }
 
     if (showAttach) {
@@ -345,6 +355,9 @@ private fun AttachmentChip(item: AttachmentItem, onRemove: () -> Unit) {
 private fun AttachSourceSheet(onPicked: (List<Uri>) -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current
     var cameraUri by rememberSaveable { mutableStateOf<String?>(null) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val notify: (Int) -> Unit = { id -> scope.launch { snackbar.notify(context.getString(id), NoticeTone.ERROR) } }
 
     val takePicture = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         val uri = cameraUri?.let(Uri::parse)
@@ -356,13 +369,13 @@ private fun AttachSourceSheet(onPicked: (List<Uri>) -> Unit, onDismiss: () -> Un
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         cameraUri = uri.toString()
         runCatching { takePicture.launch(uri) }.onFailure {
-            Toast.makeText(context, context.getString(R.string.attach_camera_failed), Toast.LENGTH_SHORT).show()
+            notify(R.string.attach_camera_failed)
         }
     }
     // App có khai báo quyền CAMERA (trình quét QR) nên phải xin quyền trước khi gọi máy ảnh hệ thống.
     val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) launchCamera()
-        else Toast.makeText(context, context.getString(R.string.attach_camera_denied), Toast.LENGTH_SHORT).show()
+        else notify(R.string.attach_camera_denied)
     }
     val pickImages = rememberLauncherForActivityResult(
         ActivityResultContracts.PickMultipleVisualMedia(AttachmentReader.MAX_ATTACHMENTS),
@@ -398,6 +411,7 @@ private fun AttachSourceSheet(onPicked: (List<Uri>) -> Unit, onDismiss: () -> Un
                 pickFiles.launch(ATTACH_MIME_TYPES)
             }
         }
+        TeleSnackbarHost(snackbar, Modifier.align(Alignment.CenterHorizontally))
     }
 }
 

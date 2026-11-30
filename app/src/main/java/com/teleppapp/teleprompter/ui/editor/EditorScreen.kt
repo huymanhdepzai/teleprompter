@@ -1,5 +1,8 @@
 package com.teleppapp.teleprompter.ui.editor
 
+import com.teleppapp.teleprompter.ui.components.NoticeTone
+import com.teleppapp.teleprompter.ui.components.TeleSnackbarHost
+import com.teleppapp.teleprompter.ui.components.notify
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.WindowInsets
@@ -9,6 +12,8 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.material.icons.rounded.KeyboardHide
 import androidx.compose.ui.focus.onFocusChanged
 import com.teleppapp.teleprompter.util.res
@@ -57,7 +62,6 @@ import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -80,6 +84,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextRange
@@ -95,6 +100,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.teleppapp.teleprompter.data.model.ScriptMode
 import com.teleppapp.teleprompter.ui.components.GlassBackground
@@ -144,13 +150,25 @@ fun EditorScreen(
     val leave: () -> Unit = { scope.launch { vm.flush(); onBack() } }
     BackHandler(onBack = leave)
 
+    // Thông báo từ trình duyệt tự ẩn; có bản mới thì tính giờ lại. Người dùng trợ năng được giữ lâu hơn.
+    val accessibility = LocalAccessibilityManager.current
+    LaunchedEffect(state.webNotice) {
+        if (state.webNotice == 0) return@LaunchedEffect
+        delay(accessibility?.calculateRecommendedTimeoutMillis(4_000, containsIcons = true, containsText = true, containsControls = true) ?: 4_000)
+        vm.dismissWebNotice()
+    }
+
     val res = res()
     LaunchedEffect(Unit) {
         vm.events.collect { e ->
             when (e) {
                 EditorEvent.Deleted -> onBack()
                 is EditorEvent.Message -> {
-                    val r = snackbar.showSnackbar(e.text.resolve(res), actionLabel = if (e.undoable) res.getString(R.string.action_undo) else null)
+                    val r = snackbar.notify(
+                        e.text.resolve(res),
+                        tone = if (e.tone == null && e.undoable) NoticeTone.SUCCESS else e.tone ?: NoticeTone.INFO,
+                        actionLabel = if (e.undoable) res.getString(R.string.action_undo) else null,
+                    )
                     if (r == SnackbarResult.ActionPerformed) vm.undo()
                 }
             }
@@ -160,7 +178,7 @@ fun EditorScreen(
     GlassBackground {
     Scaffold(
         containerColor = Color.Transparent,
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { TeleSnackbarHost(snackbar) },
         topBar = {
             Row(
                 Modifier.statusBarsPadding().fillMaxWidth().padding(start = 12.dp, end = 8.dp, top = 16.dp, bottom = 4.dp),
@@ -279,6 +297,15 @@ fun EditorScreen(
                     TextTab(state.body, vm::setBody)
                 } else {
                     CardsTab(state.cards, vm)
+                }
+                // Gọi tên đầy đủ để không chọn nhầm bản ColumnScope.AnimatedVisibility của cột bên ngoài.
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = state.webNotice > 0,
+                    enter = slideInVertically { it / 2 } + fadeIn(),
+                    exit = slideOutVertically { it / 2 } + fadeOut(),
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                ) {
+                    WebUpdatePill(state.webNotice, onUndo = { vm.undo() }, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp))
                 }
             }
         }

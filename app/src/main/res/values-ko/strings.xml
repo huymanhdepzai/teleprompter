@@ -143,15 +143,10 @@
     <string name="color_custom_current">사용자 지정 색상 사용 중, 탭하여 변경</string>
     <string name="color_custom_pick">다른 색 고르기</string>
     <string name="step_n_desc">%1$d단계</string>
-    <string name="overlay_state_finished">대본 끝</string>
-    <string name="overlay_state_countdown">준비</string>
-    <string name="overlay_state_playing">재생 중</string>
-    <string name="overlay_state_paused">일시중지</string>
     <string name="overlay_header_cards">카드 %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d 단어</string>
     <string name="overlay_count_cards">%1$d/%2$d 카드</string>
-    <string name="overlay_drag_move">드래그하여 이동</string>
     <string name="overlay_slower">느리게</string>
     <string name="overlay_faster">빠르게</string>
     <string name="overlay_quick_settings">빠른 설정</string>

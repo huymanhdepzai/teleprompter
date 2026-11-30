@@ -1,9 +1,10 @@
 package com.teleppapp.teleprompter.ui.main
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.material3.ButtonDefaults
+import com.teleppapp.teleprompter.ui.components.TeleConfirmDialog
+import com.teleppapp.teleprompter.ui.components.NoticeTone
+import com.teleppapp.teleprompter.ui.components.TeleSnackbarHost
+import com.teleppapp.teleprompter.ui.components.notify
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.ui.text.style.TextAlign
 import android.content.ClipboardManager
 import android.content.Context
@@ -54,8 +55,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.SwipeToDismissBox
@@ -146,9 +145,9 @@ fun MainScreen(
         vm.events.collect { e ->
             when (e) {
                 is MainEvent.OpenEditor -> onOpenScript(e.id)
-                is MainEvent.Message -> snackbar.showSnackbar(e.text.resolve(res))
+                is MainEvent.Message -> snackbar.notify(e.text.resolve(res), e.tone)
                 is MainEvent.Deleted -> {
-                    val r = snackbar.showSnackbar(res.getString(R.string.main_deleted, e.title), actionLabel = res.getString(R.string.action_undo), duration = SnackbarDuration.Long)
+                    val r = snackbar.notify(res.getString(R.string.main_deleted, e.title), NoticeTone.SUCCESS, res.getString(R.string.action_undo))
                     if (r == SnackbarResult.ActionPerformed) vm.undoDelete()
                 }
             }
@@ -158,7 +157,7 @@ fun MainScreen(
     GlassBackground {
     Scaffold(
         containerColor = Color.Transparent,
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { TeleSnackbarHost(snackbar) },
         bottomBar = {
             Box(
                 Modifier
@@ -767,35 +766,14 @@ private fun LargeList(
 /** Hỏi lại trước khi xóa kịch bản (nút xóa trên thẻ, menu, vuốt sang trái). Hai nút rộng bằng nhau. */
 @Composable
 fun DeleteScriptDialog(title: String, onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Rounded.DeleteOutline, null, tint = TeleColors.Live) },
-        title = { Text(stringResource(R.string.delete_dialog_title), textAlign = TextAlign.Center) },
-        text = {
-            Text(
-                stringResource(R.string.delete_dialog_body, title.ifBlank { stringResource(R.string.script_untitled) }),
-                fontSize = 15.sp, lineHeight = 22.sp, color = TeleColors.TextSecondary,
-                textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
-            )
-        },
-        // Cả hai nút đặt chung một hàng, chia đôi chiều ngang để đối xứng.
-        confirmButton = {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.weight(1f).height(48.dp),
-                    shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, TeleColors.ControlBorder),
-                ) { Text(stringResource(R.string.action_cancel), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = TeleColors.TextPrimary) }
-                Button(
-                    onClick = onConfirm,
-                    modifier = Modifier.weight(1f).height(48.dp),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = TeleColors.Live, contentColor = Color.White),
-                ) { Text(stringResource(R.string.action_delete), fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
-            }
-        },
-        containerColor = TeleColors.Surface,
+    TeleConfirmDialog(
+        icon = Icons.Rounded.DeleteOutline,
+        title = stringResource(R.string.delete_dialog_title),
+        body = stringResource(R.string.delete_dialog_body, title.ifBlank { stringResource(R.string.script_untitled) }),
+        confirmLabel = stringResource(R.string.action_delete),
+        onConfirm = onConfirm,
+        onDismiss = onDismiss,
+        accent = TeleColors.Live,
     )
 }
 

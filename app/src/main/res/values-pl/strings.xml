@@ -155,15 +155,10 @@
     <string name="color_custom_current">Używany jest własny kolor, dotknij, aby zmienić</string>
     <string name="color_custom_pick">Wybierz inny kolor</string>
     <string name="step_n_desc">Krok %1$d</string>
-    <string name="overlay_state_finished">koniec skryptu</string>
-    <string name="overlay_state_countdown">przygotuj się</string>
-    <string name="overlay_state_playing">odtwarzanie</string>
-    <string name="overlay_state_paused">wstrzymano</string>
     <string name="overlay_header_cards">Karta %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d słów</string>
     <string name="overlay_count_cards">%1$d/%2$d kart</string>
-    <string name="overlay_drag_move">Przeciągnij, aby przesunąć</string>
     <string name="overlay_slower">Wolniej</string>
     <string name="overlay_faster">Szybciej</string>
     <string name="overlay_quick_settings">Szybkie ustawienia</string>

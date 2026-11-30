@@ -1,5 +1,8 @@
 package com.teleppapp.teleprompter.ui.webpair
 
+import com.teleppapp.teleprompter.ui.components.NoticeTone
+import com.teleppapp.teleprompter.ui.components.TeleSnackbarHost
+import com.teleppapp.teleprompter.ui.components.notify
 import com.teleppapp.teleprompter.util.res
 import com.teleppapp.teleprompter.util.Fmt
 import com.teleppapp.teleprompter.R
@@ -57,7 +60,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -125,7 +127,7 @@ fun WebPairScreen(
     }
 
     LaunchedEffect(state.error) {
-        state.error?.let { snackbar.showSnackbar(it.resolve(res)); vm.clearError() }
+        state.error?.let { snackbar.notify(it.resolve(res), NoticeTone.ERROR); vm.clearError() }
     }
 
     // Trình quét dự phòng (ZXing, dùng camera trực tiếp) cho máy không có Google Play Services
@@ -166,7 +168,7 @@ fun WebPairScreen(
         installer.areModulesAvailable(scanner)
             .addOnSuccessListener { res ->
                 if (res.areModulesAvailable()) { start(); return@addOnSuccessListener }
-                scope.launch { snackbar.showSnackbar(context.getString(R.string.web_scanner_loading)) }
+                scope.launch { snackbar.notify(context.getString(R.string.web_scanner_loading)) }
                 lateinit var listener: InstallStatusListener
                 listener = InstallStatusListener { update ->
                     when (update.installState) {
@@ -205,12 +207,12 @@ fun WebPairScreen(
 
     fun copy(text: String) {
         copyToClipboard(text)
-        scope.launch { snackbar.showSnackbar(res.getString(R.string.web_copied)) }
+        scope.launch { snackbar.notify(res.getString(R.string.web_copied), NoticeTone.SUCCESS) }
     }
 
     Scaffold(
         containerColor = TeleColors.Background,
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { TeleSnackbarHost(snackbar) },
         topBar = { Box(Modifier.statusBarsPadding()) { TeleTopBar(stringResource(R.string.create_web), onBack) } },
         bottomBar = {
             Column(

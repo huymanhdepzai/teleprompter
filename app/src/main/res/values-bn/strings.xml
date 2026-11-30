@@ -147,15 +147,10 @@
     <string name="color_custom_current">নিজের রং ব্যবহার হচ্ছে, বদলাতে ট্যাপ করুন</string>
     <string name="color_custom_pick">অন্য রং বেছে নিন</string>
     <string name="step_n_desc">ধাপ %1$d</string>
-    <string name="overlay_state_finished">স্ক্রিপ্ট শেষ</string>
-    <string name="overlay_state_countdown">প্রস্তুত হোন</string>
-    <string name="overlay_state_playing">চলছে</string>
-    <string name="overlay_state_paused">থেমে আছে</string>
     <string name="overlay_header_cards">কার্ড %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d শব্দ</string>
     <string name="overlay_count_cards">%1$d/%2$d কার্ড</string>
-    <string name="overlay_drag_move">সরাতে টেনে আনুন</string>
     <string name="overlay_slower">ধীরে</string>
     <string name="overlay_faster">দ্রুত</string>
     <string name="overlay_quick_settings">দ্রুত সেটিংস</string>

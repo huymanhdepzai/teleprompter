@@ -1,5 +1,7 @@
 package com.teleppapp.teleprompter.ui.editor
 
+import androidx.compose.material.icons.rounded.LinkOff
+import com.teleppapp.teleprompter.ui.components.TeleConfirmDialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -37,14 +39,12 @@ import androidx.compose.material.icons.rounded.Laptop
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -177,16 +177,13 @@ fun WebLinkSheet(
     }
 
     if (confirmRenew) {
-        AlertDialog(
-            onDismissRequest = { confirmRenew = false },
-            title = { Text(stringResource(R.string.weblink_renew_confirm_title)) },
-            text = { Text(stringResource(R.string.weblink_renew_confirm_body)) },
-            confirmButton = {
-                TextButton(onClick = { confirmRenew = false; onRenew() }) { Text(stringResource(R.string.weblink_renew)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirmRenew = false }) { Text(stringResource(R.string.action_cancel)) }
-            },
+        TeleConfirmDialog(
+            icon = Icons.Rounded.LinkOff,
+            title = stringResource(R.string.weblink_renew_confirm_title),
+            body = stringResource(R.string.weblink_renew_confirm_body),
+            confirmLabel = stringResource(R.string.weblink_renew),
+            onConfirm = { confirmRenew = false; onRenew() },
+            onDismiss = { confirmRenew = false },
         )
     }
 }

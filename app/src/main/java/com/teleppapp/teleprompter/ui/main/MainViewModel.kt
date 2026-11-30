@@ -1,5 +1,6 @@
 package com.teleppapp.teleprompter.ui.main
 
+import com.teleppapp.teleprompter.ui.components.NoticeTone
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -28,7 +29,7 @@ import com.teleppapp.teleprompter.util.toUiText
 
 sealed interface MainEvent {
     data class OpenEditor(val id: String) : MainEvent
-    data class Message(val text: UiText) : MainEvent
+    data class Message(val text: UiText, val tone: NoticeTone = NoticeTone.INFO) : MainEvent
     data class Deleted(val title: String) : MainEvent
 }
 
@@ -88,7 +89,7 @@ class MainViewModel @Inject constructor(
                 val mode = if (f.cards.isNotEmpty()) ScriptMode.CARDS else ScriptMode.TEXT
                 _events.send(MainEvent.OpenEditor(repo.create(f.title, f.body, f.cards, mode, ScriptSource.FILE)))
             }
-            .onFailure { _events.send(MainEvent.Message(it.toUiText(R.string.import_error_generic))) }
+            .onFailure { _events.send(MainEvent.Message(it.toUiText(R.string.import_error_generic), NoticeTone.ERROR)) }
     }
 
     fun delete(id: String) = viewModelScope.launch {
@@ -105,7 +106,7 @@ class MainViewModel @Inject constructor(
 
     fun duplicate(id: String) = viewModelScope.launch {
         repo.duplicate(id)
-        _events.send(MainEvent.Message(UiText.Res(R.string.main_duplicated)))
+        _events.send(MainEvent.Message(UiText.Res(R.string.main_duplicated), NoticeTone.SUCCESS))
     }
 
     fun rename(id: String, title: String) = viewModelScope.launch { repo.rename(id, title) }

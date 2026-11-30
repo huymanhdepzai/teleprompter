@@ -159,15 +159,10 @@
     <string name="step_n_desc">Bước %1$d</string>
 
     <!-- Floating window (overlay) -->
-    <string name="overlay_state_finished">hết kịch bản</string>
-    <string name="overlay_state_countdown">chuẩn bị</string>
-    <string name="overlay_state_playing">đang chạy</string>
-    <string name="overlay_state_paused">tạm dừng</string>
     <string name="overlay_header_cards">Thẻ %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d từ</string>
     <string name="overlay_count_cards">%1$d/%2$d thẻ</string>
-    <string name="overlay_drag_move">Kéo để di chuyển</string>
     <string name="overlay_slower">Chậm hơn</string>
     <string name="overlay_faster">Nhanh hơn</string>
     <string name="overlay_quick_settings">Chỉnh nhanh</string>

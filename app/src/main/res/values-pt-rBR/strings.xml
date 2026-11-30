@@ -151,15 +151,10 @@
     <string name="color_custom_current">Cor personalizada em uso, toque para alterar</string>
     <string name="color_custom_pick">Escolher outra cor</string>
     <string name="step_n_desc">Etapa %1$d</string>
-    <string name="overlay_state_finished">fim do roteiro</string>
-    <string name="overlay_state_countdown">prepare-se</string>
-    <string name="overlay_state_playing">reproduzindo</string>
-    <string name="overlay_state_paused">pausado</string>
     <string name="overlay_header_cards">Cartão %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d palavras</string>
     <string name="overlay_count_cards">%1$d/%2$d cartões</string>
-    <string name="overlay_drag_move">Arraste para mover</string>
     <string name="overlay_slower">Mais devagar</string>
     <string name="overlay_faster">Mais rápido</string>
     <string name="overlay_quick_settings">Configurações rápidas</string>

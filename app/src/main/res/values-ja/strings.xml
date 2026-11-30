@@ -143,15 +143,10 @@
     <string name="color_custom_current">カスタムカラーを使用中、タップして変更</string>
     <string name="color_custom_pick">別の色を選ぶ</string>
     <string name="step_n_desc">ステップ %1$d</string>
-    <string name="overlay_state_finished">台本終了</string>
-    <string name="overlay_state_countdown">準備</string>
-    <string name="overlay_state_playing">再生中</string>
-    <string name="overlay_state_paused">一時停止中</string>
     <string name="overlay_header_cards">カード %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d 語</string>
     <string name="overlay_count_cards">%1$d/%2$d 枚</string>
-    <string name="overlay_drag_move">ドラッグして移動</string>
     <string name="overlay_slower">遅く</string>
     <string name="overlay_faster">速く</string>
     <string name="overlay_quick_settings">クイック設定</string>

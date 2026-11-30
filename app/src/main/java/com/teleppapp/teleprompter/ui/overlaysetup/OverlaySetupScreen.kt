@@ -3,6 +3,7 @@ package com.teleppapp.teleprompter.ui.overlaysetup
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
@@ -81,6 +82,7 @@ import com.teleppapp.teleprompter.ui.nav.rememberPlayAction
 import com.teleppapp.teleprompter.ui.theme.TeleColors
 import kotlin.math.roundToInt
 import com.teleppapp.teleprompter.R
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import com.teleppapp.teleprompter.util.res
 
@@ -98,7 +100,11 @@ fun OverlaySetupScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    val play = rememberPlayAction(onNeedPermission, onStarted = { onPlayed() }, fromStart = true)
+    val play = rememberPlayAction(
+        onNeedPermission, onStarted = { onPlayed() }, fromStart = true,
+        // Phát đúng thiết lập đang thấy trên màn này (độ đục nền, cỡ chữ, tốc độ…).
+        config = { vm.state.value.config },
+    )
     var picking by rememberSaveable { mutableStateOf(false) }
     val c = state.config
 
@@ -245,6 +251,7 @@ private fun summary(res: android.content.res.Resources, c: OverlayConfig, mode: 
 /**
  * Xem trước cửa sổ nổi: chữ chạy demo với đúng thiết lập hiện tại (tốc độ, cỡ chữ, độ đậm,
  * màu, căn lề, gương, độ đục nền). Tốc độ cuộn tính theo từ/phút như khi phát thật.
+ * Giống cửa sổ thật: dòng đọc ở giữa rõ nhất, có lớp đỏ chuyển sắc theo căn lề; dòng trên/dưới mờ.
  */
 @Composable
 private fun Preview(c: OverlayConfig, text: String) {
@@ -254,11 +261,15 @@ private fun Preview(c: OverlayConfig, text: String) {
     val words = remember(text) { text.split(Regex("\\s+")).count { it.isNotBlank() }.coerceAtLeast(1) }
     val previewSize = (c.fontSizeSp * 0.8f).coerceIn(12f, 40f)
     val previewDesc = stringResource(R.string.setup_preview_desc, c.wpm)
+    val density = LocalDensity.current
+    val lineH = with(density) { (previewSize * 1.35f).sp.toDp() }
+    val lineHPx = with(density) { lineH.toPx() }
 
-    LaunchedEffect(text, c.wpm, boxH, textH) {
+    LaunchedEffect(text, c.wpm, boxH, textH, lineHPx) {
         if (boxH == 0 || textH == 0) return@LaunchedEffect
         val pxPerMs = textH / (words * 60_000f / c.wpm.coerceAtLeast(1))
-        val startY = boxH * 0.45f
+        // Dòng đầu tiên bắt đầu ngay ở dòng đọc (giữa khung).
+        val startY = (boxH - lineHPx) / 2f
         var from = offset.value.takeIf { it < startY && it > -textH } ?: startY
         while (true) {
             offset.snapTo(from)
@@ -283,16 +294,65 @@ private fun Preview(c: OverlayConfig, text: String) {
                 .padding(horizontal = 16.dp, vertical = 14.dp)
                 .fillMaxSize()
                 .clip(RoundedCornerShape(14.dp))
-                .background(Color(0xFF14161A).copy(alpha = c.bgAlpha))
+                .background(Color(0xFF14161A).copy(alpha = c.bgAlpha)),
+            contentAlignment = Alignment.Center,
+        ) {
+            // Lớp đỏ ở dòng đọc, giống cửa sổ thật.
+            val red = PreviewRed.copy(alpha = 0.42f)
+            val clear = PreviewRed.copy(alpha = 0f)
+            val align = when {
+                !c.mirror -> c.align
+                c.align == OverlayAlign.START -> OverlayAlign.END
+                c.align == OverlayAlign.END -> OverlayAlign.START
+                else -> OverlayAlign.CENTER
+            }
+            Box(
+                Modifier
+                    .padding(horizontal = 6.dp)
+                    .fillMaxWidth()
+                    .height(lineH + 6.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(
+                        when (align) {
+                            OverlayAlign.START -> Brush.horizontalGradient(0f to red, 0.75f to red.copy(alpha = 0.1f), 1f to clear)
+                            OverlayAlign.CENTER -> Brush.horizontalGradient(0f to clear, 0.5f to red, 1f to clear)
+                            OverlayAlign.END -> Brush.horizontalGradient(0f to clear, 0.25f to red.copy(alpha = 0.1f), 1f to red)
+                        },
+                    ),
+            )
+            if (align != OverlayAlign.CENTER) {
+                Box(
+                    Modifier
+                        .align(if (align == OverlayAlign.START) Alignment.CenterStart else Alignment.CenterEnd)
+                        .padding(horizontal = 6.dp)
+                        .width(3.dp)
+                        .height(lineH)
+                        .background(PreviewRed, RoundedCornerShape(2.dp)),
+                )
+            }
+        Box(
+            Modifier
+                .fillMaxSize()
                 .padding(horizontal = 14.dp)
                 .onSizeChanged { boxH = it.height }
-                // Mờ dần ở mép trên/dưới như cửa sổ nổi thật.
+                // Chỉ dòng đọc ở giữa hiện rõ; dòng trên/dưới mờ như cửa sổ nổi thật.
                 .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                 .drawWithContent {
                     drawContent()
+                    val h = size.height.coerceAtLeast(1f)
+                    val half = (lineHPx / 2f + with(density) { 3.dp.toPx() }) / h
+                    val fade = with(density) { 6.dp.toPx() } / h
+                    val dim = Color.Black.copy(alpha = 0.35f)
                     drawRect(
                         Brush.verticalGradient(
-                            0f to Color.Transparent, 0.18f to Color.Black, 0.82f to Color.Black, 1f to Color.Transparent,
+                            0f to Color.Transparent,
+                            0.08f to dim,
+                            (0.5f - half - fade).coerceIn(0f, 1f) to dim,
+                            (0.5f - half).coerceIn(0f, 1f) to Color.Black,
+                            (0.5f + half).coerceIn(0f, 1f) to Color.Black,
+                            (0.5f + half + fade).coerceIn(0f, 1f) to dim,
+                            0.92f to dim,
+                            1f to Color.Transparent,
                         ),
                         blendMode = BlendMode.DstIn,
                     )
@@ -322,6 +382,7 @@ private fun Preview(c: OverlayConfig, text: String) {
                     OverlayAlign.END -> TextAlign.End
                 },
             )
+        }
         }
     }
 }
@@ -382,6 +443,9 @@ private fun Advanced(c: OverlayConfig, forScript: Boolean, rememberForScript: Bo
         }
     }
 }
+
+/** Màu lớp đánh dấu dòng đọc trong khung xem trước (giống ReadingRed của cửa sổ nổi). */
+private val PreviewRed = Color(0xFFFF3B30)
 
 /** Nhãn nhóm trên màn Tùy chỉnh hiển thị dùng màu đỏ nhấn của ứng dụng. */
 @Composable

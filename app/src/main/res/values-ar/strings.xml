@@ -163,15 +163,10 @@
     <string name="color_custom_current">لون مخصّص مستخدم، اضغط للتغيير</string>
     <string name="color_custom_pick">اختر لونًا آخر</string>
     <string name="step_n_desc">الخطوة %1$d</string>
-    <string name="overlay_state_finished">انتهى النص</string>
-    <string name="overlay_state_countdown">استعد</string>
-    <string name="overlay_state_playing">قيد التشغيل</string>
-    <string name="overlay_state_paused">متوقف مؤقتًا</string>
     <string name="overlay_header_cards">بطاقة %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d كلمة</string>
     <string name="overlay_count_cards">%1$d/%2$d بطاقة</string>
-    <string name="overlay_drag_move">اسحب للتحريك</string>
     <string name="overlay_slower">أبطأ</string>
     <string name="overlay_faster">أسرع</string>
     <string name="overlay_quick_settings">إعدادات سريعة</string>

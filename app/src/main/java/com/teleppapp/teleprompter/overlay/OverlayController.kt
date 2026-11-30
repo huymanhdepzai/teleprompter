@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import com.teleppapp.teleprompter.data.model.OverlayConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,12 +32,17 @@ class OverlayController @Inject constructor() {
 
     fun canDrawOverlays(context: Context): Boolean = Settings.canDrawOverlays(context)
 
-    /** Bật cửa sổ nổi cho kịch bản. Gọi sau khi đã có quyền hiển thị trên ứng dụng khác. */
-    fun start(context: Context, scriptId: String, fromStart: Boolean = false) {
+    /**
+     * Bật cửa sổ nổi cho kịch bản. Gọi sau khi đã có quyền hiển thị trên ứng dụng khác.
+     * [config]: dùng đúng thiết lập này (màn Tùy chỉnh hiển thị → "Phát với thiết lập này");
+     * null thì cửa sổ tự lấy thiết lập của kịch bản / gần nhất / mặc định.
+     */
+    fun start(context: Context, scriptId: String, fromStart: Boolean = false, config: OverlayConfig? = null) {
         val intent = Intent(context, OverlayService::class.java)
             .setAction(OverlayService.ACTION_START)
             .putExtra(OverlayService.EXTRA_SCRIPT_ID, scriptId)
             .putExtra(OverlayService.EXTRA_FROM_START, fromStart)
+        if (config != null) intent.putExtra(OverlayService.EXTRA_CONFIG, config.toJson())
         ContextCompat.startForegroundService(context, intent)
     }
 

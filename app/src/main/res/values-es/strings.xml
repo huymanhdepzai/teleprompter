@@ -151,15 +151,10 @@
     <string name="color_custom_current">Color personalizado en uso, toca para cambiar</string>
     <string name="color_custom_pick">Elegir otro color</string>
     <string name="step_n_desc">Paso %1$d</string>
-    <string name="overlay_state_finished">fin del guion</string>
-    <string name="overlay_state_countdown">prepárate</string>
-    <string name="overlay_state_playing">reproduciendo</string>
-    <string name="overlay_state_paused">en pausa</string>
     <string name="overlay_header_cards">Tarjeta %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d palabras</string>
     <string name="overlay_count_cards">%1$d/%2$d tarjetas</string>
-    <string name="overlay_drag_move">Arrastra para mover</string>
     <string name="overlay_slower">Más lento</string>
     <string name="overlay_faster">Más rápido</string>
     <string name="overlay_quick_settings">Ajustes rápidos</string>

@@ -147,15 +147,10 @@
     <string name="color_custom_current">اپنا رنگ استعمال ہو رہا ہے، بدلنے کے لیے ٹیپ کریں</string>
     <string name="color_custom_pick">دوسرا رنگ منتخب کریں</string>
     <string name="step_n_desc">مرحلہ %1$d</string>
-    <string name="overlay_state_finished">اسکرپٹ ختم</string>
-    <string name="overlay_state_countdown">تیار ہو جائیں</string>
-    <string name="overlay_state_playing">چل رہا ہے</string>
-    <string name="overlay_state_paused">رکا ہوا</string>
     <string name="overlay_header_cards">کارڈ %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d الفاظ</string>
     <string name="overlay_count_cards">%1$d/%2$d کارڈ</string>
-    <string name="overlay_drag_move">منتقل کرنے کے لیے گھسیٹیں</string>
     <string name="overlay_slower">آہستہ</string>
     <string name="overlay_faster">تیز</string>
     <string name="overlay_quick_settings">فوری ترتیبات</string>

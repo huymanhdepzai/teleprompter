@@ -143,15 +143,10 @@
     <string name="color_custom_current">Warna tersuai sedang digunakan, ketik untuk menukar</string>
     <string name="color_custom_pick">Pilih warna lain</string>
     <string name="step_n_desc">Langkah %1$d</string>
-    <string name="overlay_state_finished">skrip tamat</string>
-    <string name="overlay_state_countdown">bersedia</string>
-    <string name="overlay_state_playing">sedang dimainkan</string>
-    <string name="overlay_state_paused">dijeda</string>
     <string name="overlay_header_cards">Kad %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d perkataan</string>
     <string name="overlay_count_cards">%1$d/%2$d kad</string>
-    <string name="overlay_drag_move">Seret untuk mengalih</string>
     <string name="overlay_slower">Lebih perlahan</string>
     <string name="overlay_faster">Lebih laju</string>
     <string name="overlay_quick_settings">Tetapan pantas</string>

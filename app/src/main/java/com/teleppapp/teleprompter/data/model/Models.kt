@@ -48,21 +48,27 @@ enum class OverlayAlign { START, CENTER, END }
 @Serializable
 enum class OverlayFontWeight { NORMAL, MEDIUM, BOLD }
 
-/** Thiết lập cửa sổ nổi (S14). Lưu JSON trong DataStore hoặc cột overlayConfigJson. */
+/**
+ * Thiết lập cửa sổ nổi (S14). Lưu JSON trong DataStore hoặc cột overlayConfigJson.
+ * Giá trị mặc định chọn để dùng được ngay (cũng là mức "Đặt lại"):
+ * 150 từ/phút ≈ tốc độ nói tự nhiên; chữ 28 đọc rõ khi cầm máy ngang tầm tay trong khung 3 dòng;
+ * nền 75% để chữ không lẫn vào hình nền/ứng dụng bên dưới; căn giữa để mắt nhìn gần camera;
+ * đếm ngược 3 giây để kịp vào tư thế; tắt tự lặp để không tự chạy lại khi đã quay xong.
+ */
 @Serializable
 data class OverlayConfig(
     val layout: OverlayLayout = OverlayLayout.STANDARD,
-    val wpm: Int = 140,
+    val wpm: Int = 150,
     val autoPlay: Boolean = true,
     val countdownSec: Int = 3,
-    val fontSizeSp: Int = 26,
-    val bgAlpha: Float = 0.65f,
+    val fontSizeSp: Int = 28,
+    val bgAlpha: Float = 0.75f,
     val align: OverlayAlign = OverlayAlign.CENTER,
     val fontWeight: OverlayFontWeight = OverlayFontWeight.MEDIUM,
     val textColor: Long = 0xFFFFFFFF,
     val autoRotate: Boolean = true,
     /** Thời gian chờ trước khi tự chạy lại khi hết kịch bản (S16); 0 = không tự lặp. */
-    val loopDelaySec: Int = 8,
+    val loopDelaySec: Int = 0,
     /** Chế độ gương (lật ngang) cho kính teleprompter. */
     val mirror: Boolean = false,
     /** Vị trí và kích thước cửa sổ lần cuối (px); -1 = mặc định. */
@@ -78,7 +84,15 @@ data class OverlayConfig(
         countdownSec = if (countdownSec in COUNTDOWNS) countdownSec else 3,
     )
 
+    /** JSON để gửi kèm Intent (màn Tùy chỉnh hiển thị → cửa sổ nổi). */
+    fun toJson(): String = IntentJson.encodeToString(serializer(), this)
+
     companion object {
+        private val IntentJson = kotlinx.serialization.json.Json { ignoreUnknownKeys = true; encodeDefaults = true }
+
+        fun fromJson(s: String): OverlayConfig? =
+            runCatching { IntentJson.decodeFromString(serializer(), s) }.getOrNull()
+
         const val MIN_WPM = 60
         const val MAX_WPM = 600
         val COUNTDOWNS = listOf(0, 3, 5, 10)

@@ -155,15 +155,10 @@
     <string name="color_custom_current">Вибрано власний колір, торкніться, щоб змінити</string>
     <string name="color_custom_pick">Вибрати інший колір</string>
     <string name="step_n_desc">Крок %1$d</string>
-    <string name="overlay_state_finished">кінець сценарію</string>
-    <string name="overlay_state_countdown">приготуйтеся</string>
-    <string name="overlay_state_playing">триває показ</string>
-    <string name="overlay_state_paused">пауза</string>
     <string name="overlay_header_cards">Картка %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d слів</string>
     <string name="overlay_count_cards">%1$d/%2$d карток</string>
-    <string name="overlay_drag_move">Перетягніть, щоб перемістити</string>
     <string name="overlay_slower">Повільніше</string>
     <string name="overlay_faster">Швидше</string>
     <string name="overlay_quick_settings">Швидкі налаштування</string>

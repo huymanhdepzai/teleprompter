@@ -10,6 +10,7 @@ import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.os.Build
 import android.provider.Settings
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.WindowManager
 import android.widget.Toast
@@ -41,6 +42,7 @@ import com.teleppapp.teleprompter.data.model.ScriptMode
 import com.teleppapp.teleprompter.data.prefs.SettingsRepository
 import com.teleppapp.teleprompter.util.TextUtils
 import javax.inject.Inject
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
@@ -48,7 +50,7 @@ import kotlin.math.roundToInt
  * ComposeView cần Lifecycle/SavedState/ViewModelStore owner gắn vào cây view, nếu thiếu Compose sẽ crash.
  */
 @AndroidEntryPoint
-class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelStoreOwner, OverlayWindowHost, PinchListener {
+class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelStoreOwner, OverlayWindowHost, WindowGestureListener {
 
     @Inject lateinit var scripts: ScriptRepository
     @Inject lateinit var settings: SettingsRepository
@@ -79,6 +81,8 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
     private var startW = 0
     private var startH = 0
     private var pinchStartSpan = 0f
+    override var isResizing = false
+        private set
 
     override fun onCreate() {
         savedStateController.performAttach()
@@ -95,7 +99,12 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
         super.onStartCommand(intent, flags, startId)
         when (intent?.action) {
             ACTION_START -> intent.getStringExtra(EXTRA_SCRIPT_ID)
-                ?.let { open(it, intent.getBooleanExtra(EXTRA_FROM_START, false)) } ?: stopSelf()
+                ?.let {
+                    open(
+                        it, intent.getBooleanExtra(EXTRA_FROM_START, false),
+                        intent.getStringExtra(EXTRA_CONFIG)?.let(OverlayConfig::fromJson),
+                    )
+                } ?: stopSelf()
             ACTION_TOGGLE -> session?.togglePlay()
             ACTION_SHOW -> session?.touch()
             ACTION_CLOSE -> close()
@@ -104,7 +113,7 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
         return START_NOT_STICKY
     }
 
-    private fun open(scriptId: String, fromStart: Boolean) {
+    private fun open(scriptId: String, fromStart: Boolean, requested: OverlayConfig? = null) {
         if (!Settings.canDrawOverlays(this)) {
             Toast.makeText(this, getString(R.string.overlay_no_permission), Toast.LENGTH_LONG).show()
             stopSelf()
@@ -121,7 +130,9 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
             }
             val app = settings.current()
             rememberLast = app.rememberLastOverlay
-            val config = settings.effectiveOverlay(script)
+            // Phát từ màn Tùy chỉnh hiển thị: dùng đúng thiết lập vừa chỉnh, kể cả khi không bật
+            // "Nhớ thiết lập này" / "Nhớ thiết lập gần nhất" (trước đây rơi về thiết lập mặc định).
+            val config = requested?.clamped() ?: settings.effectiveOverlay(script)
             showWindow(script, config, app.haptics, fromStart)
         }
     }
@@ -224,8 +235,14 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
     /** Dải nút tua/chạy nằm dưới khung chữ (xem ControlsHeight trong OverlayContent). */
     private fun controlsH() = dp(ControlsHeight.value.roundToInt())
 
-    /** Chiều cao tối thiểu của cửa sổ: khung chữ 160dp + dải nút. */
-    private fun minH() = dp(160) + controlsH()
+    /** Chiều cao tối thiểu của cửa sổ: khung chữ 120dp + dải nút. */
+    private fun minH() = dp(120) + controlsH()
+
+    /** Khung chữ vừa đủ 3 dòng (1 dòng đọc + 1 dòng trên + 1 dòng dưới) dưới thanh trên. */
+    private fun threeLinesH(config: OverlayConfig): Int {
+        val lineH = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, config.fontSizeSp * 1.35f, resources.displayMetrics)
+        return dp(HeaderHeight.value.roundToInt()) + (lineH * 3).roundToInt() + dp(16)
+    }
 
     private fun screenSize(): Pair<Int, Int> {
         val m = resources.displayMetrics
@@ -239,9 +256,11 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
         val (sw, sh) = screenSize()
         val landscape = config.layout == OverlayLayout.LANDSCAPE || (config.autoRotate && isLandscape())
         return if (landscape) {
-            minOf(sw - dp(24), dp(720)) to minOf(dp(210) + controlsH(), sh - dp(24))
+            val textH = if (session?.mode == ScriptMode.CARDS) dp(210) else threeLinesH(config)
+            minOf(sw - dp(24), dp(720)) to minOf(textH + controlsH(), sh - dp(24))
         } else {
-            minOf(sw - dp(24), dp(480)) to minOf(dp(if (session?.mode == ScriptMode.CARDS) 290 else 330) + controlsH(), sh * 2 / 3)
+            val textH = if (session?.mode == ScriptMode.CARDS) dp(290) else threeLinesH(config)
+            minOf(sw - dp(24), dp(480)) to minOf(textH + controlsH(), sh * 2 / 3)
         }
     }
 
@@ -294,6 +313,10 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
         p.y = p.y.coerceIn(0, (sh - p.height).coerceAtLeast(0))
     }
 
+    // Thẻ dài hơn khung thì vuốt dọc là cuộn thẻ, còn lại kéo đâu cũng di chuyển cửa sổ.
+    override fun canDragWindow(dx: Float, dy: Float): Boolean =
+        !(session?.cardOverflows == true && abs(dy) > abs(dx))
+
     override fun beginMove(rawX: Float, rawY: Float) {
         val p = params ?: return
         gestureStartRawX = rawX; gestureStartRawY = rawY
@@ -313,6 +336,7 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
         val p = params ?: return
         gestureStartRawX = rawX; gestureStartRawY = rawY
         startW = p.width; startH = p.height
+        isResizing = true
         session?.touch()
     }
 
@@ -351,6 +375,7 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
     }
 
     override fun endGesture() {
+        isResizing = false
         val p = params ?: return
         session?.let {
             // Đổi chiều rộng làm chữ dàn lại dòng: quay về đúng câu đang đọc.
@@ -458,6 +483,7 @@ class OverlayService : LifecycleService(), SavedStateRegistryOwner, ViewModelSto
         const val ACTION_CLOSE = "com.teleppapp.teleprompter.overlay.CLOSE"
         const val EXTRA_SCRIPT_ID = "scriptId"
         const val EXTRA_FROM_START = "fromStart"
+        const val EXTRA_CONFIG = "config"
         private const val CHANNEL_ID = "overlay"
         private const val NOTIFICATION_ID = 42
     }

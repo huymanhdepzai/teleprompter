@@ -1,6 +1,8 @@
 package com.teleppapp.teleprompter.ui.nav
 
 import android.Manifest
+import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,6 +18,7 @@ import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
+import com.teleppapp.teleprompter.data.model.OverlayConfig
 import com.teleppapp.teleprompter.overlay.OverlayController
 
 @EntryPoint
@@ -40,14 +43,17 @@ fun rememberPlayAction(
     onStarted: (scriptId: String) -> Unit = {},
     /** true: luôn đếm ngược rồi chạy từ từ/thẻ đầu tiên, bỏ qua vị trí đọc dở. */
     fromStart: Boolean = false,
+    /** Thiết lập dùng cho lần phát này (màn Tùy chỉnh hiển thị); null = cửa sổ tự chọn. */
+    config: () -> OverlayConfig? = { null },
 ): (String) -> Unit {
     val context = LocalContext.current
     val controller = rememberOverlayController()
     val needPermission by rememberUpdatedState(onNeedPermission)
     val started by rememberUpdatedState(onStarted)
+    val playConfig by rememberUpdatedState(config)
     val pending = remember { mutableStateOf<String?>(null) }
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        pending.value?.let { id -> controller.start(context, id, fromStart); started(id) }
+        pending.value?.let { id -> controller.start(context, id, fromStart, playConfig()); started(id); goHome(context) }
         pending.value = null
     }
     return remember(controller, notifLauncher) {
@@ -60,10 +66,19 @@ fun rememberPlayAction(
                     notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                 }
                 else -> {
-                    controller.start(context, id, fromStart)
+                    controller.start(context, id, fromStart, playConfig())
                     started(id)
+                    goHome(context)
                 }
             }
         }
     }
+}
+
+/** Đưa người dùng ra launcher để cửa sổ nổi hiện ngay trên màn hình chính; app vẫn chạy nền. */
+private fun goHome(context: Context) {
+    val home = Intent(Intent.ACTION_MAIN)
+        .addCategory(Intent.CATEGORY_HOME)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(home) }
 }

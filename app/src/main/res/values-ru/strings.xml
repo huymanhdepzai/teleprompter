@@ -155,15 +155,10 @@
     <string name="color_custom_current">Выбран свой цвет, нажмите, чтобы изменить</string>
     <string name="color_custom_pick">Выбрать другой цвет</string>
     <string name="step_n_desc">Шаг %1$d</string>
-    <string name="overlay_state_finished">конец сценария</string>
-    <string name="overlay_state_countdown">приготовьтесь</string>
-    <string name="overlay_state_playing">идёт показ</string>
-    <string name="overlay_state_paused">пауза</string>
     <string name="overlay_header_cards">Карточка %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d слов</string>
     <string name="overlay_count_cards">%1$d/%2$d карточек</string>
-    <string name="overlay_drag_move">Перетащите, чтобы переместить</string>
     <string name="overlay_slower">Медленнее</string>
     <string name="overlay_faster">Быстрее</string>
     <string name="overlay_quick_settings">Быстрые настройки</string>

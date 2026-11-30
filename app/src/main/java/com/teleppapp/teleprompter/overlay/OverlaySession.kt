@@ -56,6 +56,9 @@ class OverlaySession(
 
     var dimmed by mutableStateOf(false)
 
+    /** Thẻ đang hiện dài hơn khung: vuốt dọc dành để cuộn thẻ thay vì kéo cửa sổ. */
+    var cardOverflows = false
+
     /** Đang hỏi "Tắt cửa sổ nổi?" sau khi bấm X. */
     var confirmClose by mutableStateOf(false)
         private set
@@ -77,6 +80,19 @@ class OverlaySession(
         resumeAfterConfirm = false
     }
     var showQuickSettings by mutableStateOf(false)
+        private set
+
+    /** Nút chỉnh nhanh (cỡ chữ / nền): mở ra thì tạm dừng để chỉnh mà chữ không chạy mất. */
+    fun toggleQuickSettings() {
+        touch()
+        showQuickSettings = !showQuickSettings
+        if (showQuickSettings) {
+            pause()
+            // Đã chạy xong: huỷ đếm ngược tự chạy lại để người dùng chỉnh thoải mái.
+            loopJob?.cancel()
+            loopRemaining = 0
+        }
+    }
 
     /** Tiến độ 0..1 (cập nhật từ vòng cuộn hoặc đồng hồ thẻ). */
     var progress by mutableFloatStateOf(0f)

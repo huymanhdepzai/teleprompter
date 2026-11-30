@@ -1,5 +1,6 @@
 package com.teleppapp.teleprompter.ui.editor
 
+import com.teleppapp.teleprompter.ui.components.NoticeTone
 import com.teleppapp.teleprompter.util.toUiText
 import com.teleppapp.teleprompter.util.UiText
 import com.teleppapp.teleprompter.R
@@ -63,6 +64,8 @@ data class EditorUiState(
     val canUndo: Boolean = false,
     val canRedo: Boolean = false,
     val optimize: OptimizeState = OptimizeState(),
+    /** > 0: đang báo "trình duyệt vừa sửa"; tăng theo mỗi bản mới trong cùng một đợt. */
+    val webNotice: Int = 0,
 ) {
     val words get() = if (mode == ScriptMode.CARDS) TextUtils.wordCount(cards.map { it.text }) else TextUtils.wordCount(body)
     val seconds get() = if (mode == ScriptMode.CARDS) TextUtils.cardsSeconds(cards.map { it.text }, wpm)
@@ -70,7 +73,7 @@ data class EditorUiState(
 }
 
 sealed interface EditorEvent {
-    data class Message(val text: UiText, val undoable: Boolean = false) : EditorEvent
+    data class Message(val text: UiText, val undoable: Boolean = false, val tone: NoticeTone? = null) : EditorEvent
     data object Deleted : EditorEvent
 }
 
@@ -111,6 +114,7 @@ class EditorViewModel @Inject constructor(
             committed = snapshot()
         }
         // Trình duyệt vừa sửa kịch bản này (link riêng): hiện bản mới, có Hoàn tác.
+        // Máy tính gửi sau mỗi giây ngừng gõ, nên cả đợt chỉ báo một lần và chỉ lưu một mốc hoàn tác.
         viewModelScope.launch {
             webSync.applied.collect { id -> if (id == scriptId) onWebEdit() }
         }
@@ -121,21 +125,25 @@ class EditorViewModel @Inject constructor(
         if (!_state.value.loaded || !_state.value.saved || saveJob?.isActive == true) return
         val s = repo.get(scriptId) ?: return
         original = s
-        committed?.let { undo.addLast(it); if (undo.size > 50) undo.removeFirst(); redo.clear() }
+        // Mốc hoàn tác là bản trước cả đợt: đang trong đợt thì không thêm mốc giữa chừng.
+        if (_state.value.webNotice == 0) committed?.let { undo.addLast(it); if (undo.size > 50) undo.removeFirst() }
+        redo.clear()
         _state.update {
             it.copy(
+                webNotice = it.webNotice + 1,
                 title = s.title, body = s.body, cards = s.cards.map { c -> CardItem(nextKey++, c) }, mode = s.mode,
                 saved = true, canUndo = undo.isNotEmpty(), canRedo = false,
             )
         }
         committed = snapshot()
-        _events.send(EditorEvent.Message(UiText.Res(R.string.editor_web_updated), undoable = true))
     }
+
+    fun dismissWebNotice() = _state.update { it.copy(webNotice = 0) }
 
     private fun snapshot() = _state.value.let { EditorSnapshot(it.title, it.body, it.cards, it.mode) }
 
     private fun edit(transform: (EditorUiState) -> EditorUiState) {
-        _state.update { transform(it).copy(saved = false) }
+        _state.update { transform(it).copy(saved = false, webNotice = 0) }
         scheduleSave()
     }
 
@@ -209,6 +217,7 @@ class EditorViewModel @Inject constructor(
     }
 
     fun undo() = viewModelScope.launch {
+        dismissWebNotice()
         saveJob?.cancel()
         if (!_state.value.saved) persist()
         val prev = undo.removeLastOrNull() ?: return@launch
@@ -217,6 +226,7 @@ class EditorViewModel @Inject constructor(
     }
 
     fun redo() = viewModelScope.launch {
+        dismissWebNotice()
         val next = redo.removeLastOrNull() ?: return@launch
         committed?.let { undo.addLast(it) }
         apply(next)
@@ -241,7 +251,7 @@ class EditorViewModel @Inject constructor(
     fun duplicate() = viewModelScope.launch {
         flush()
         repo.duplicate(scriptId)
-        _events.send(EditorEvent.Message(UiText.Res(R.string.main_duplicated)))
+        _events.send(EditorEvent.Message(UiText.Res(R.string.main_duplicated), tone = NoticeTone.SUCCESS))
     }
 
     // ---------------- S13: Tối ưu để dễ nói ----------------

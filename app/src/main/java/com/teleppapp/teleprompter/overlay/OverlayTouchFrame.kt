@@ -3,18 +3,28 @@ package com.teleppapp.teleprompter.overlay
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.MotionEvent
+import android.view.ViewConfiguration
 import android.widget.FrameLayout
 import kotlin.math.hypot
 
-/** Nhận cử chỉ hai ngón trên cửa sổ nổi, tọa độ là tọa độ màn hình. */
-interface PinchListener {
+/** Nhận cử chỉ kéo một ngón và hai ngón trên cửa sổ nổi, tọa độ là tọa độ màn hình. */
+interface WindowGestureListener {
+    /** Một ngón vừa kéo đi [dx], [dy]: cửa sổ có được nhận cú kéo này không. */
+    fun canDragWindow(dx: Float, dy: Float): Boolean
+    fun beginMove(rawX: Float, rawY: Float)
+    fun moveTo(rawX: Float, rawY: Float)
+    /** Ngón đang đặt vào góc đổi kích thước (Compose báo ngay lúc chạm xuống). */
+    val isResizing: Boolean
+    fun beginResize(rawX: Float, rawY: Float)
+    fun resizeTo(rawX: Float, rawY: Float)
     fun beginPinch(centerX: Float, centerY: Float, span: Float)
     fun pinchTo(centerX: Float, centerY: Float, span: Float)
     fun endGesture()
 }
 
 /**
- * Khung bọc ComposeView. Một ngón: chuyển nguyên cho Compose (cuộn chữ, bấm nút).
+ * Khung bọc ComposeView. Một ngón: chạm thì chuyển cho Compose (bấm nút, chạm đúp);
+ * kéo quá ngưỡng thì khung giữ cử chỉ và di chuyển cả cửa sổ, bắt đầu từ bất kỳ đâu.
  * Hai ngón trở lên: khung giữ cử chỉ, hủy thao tác đang dở bên Compose, rồi
  * kéo (theo trung điểm hai ngón) và phóng to/thu nhỏ (theo khoảng cách hai ngón) cả cửa sổ.
  *
@@ -22,24 +32,41 @@ interface PinchListener {
  * getRawX(i) cần API 29, nên tự cộng độ lệch cửa sổ (rawX − x của ngón đầu) cho từng ngón.
  */
 @SuppressLint("ViewConstructor")
-class OverlayTouchFrame(context: Context, private val listener: PinchListener) : FrameLayout(context) {
+class OverlayTouchFrame(context: Context, private val listener: WindowGestureListener) : FrameLayout(context) {
 
     private var pinching = false
+    private var dragging = false
+    private var resizingWindow = false
+    /** Cú chạm này không còn xét kéo cửa sổ nữa (đang đổi kích thước, hoặc nội dung tự cuộn). */
+    private var dragDecided = false
+    private var downRawX = 0f
+    private var downRawY = 0f
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+
+    /** Hủy thao tác đang dở bên Compose (nhấn nút, chạm đúp) để không bấm nhầm. */
+    private fun cancelChildren(ev: MotionEvent) {
+        val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
+        super.dispatchTouchEvent(cancel)
+        cancel.recycle()
+    }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         when (ev.actionMasked) {
             MotionEvent.ACTION_POINTER_DOWN -> if (!pinching && ev.pointerCount >= 2) {
                 pinching = true
-                // Compose đang xử lý ngón đầu (cuộn, nhấn nút): hủy để không bấm nhầm.
-                val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
-                super.dispatchTouchEvent(cancel)
-                cancel.recycle()
+                if (dragging || resizingWindow) {
+                    dragging = false
+                    resizingWindow = false
+                    listener.endGesture()
+                } else {
+                    cancelChildren(ev)
+                }
                 val (cx, cy, span) = measure(ev, skipIndex = -1)
                 listener.beginPinch(cx, cy, span)
                 return true
             }
         }
-        if (!pinching) return super.dispatchTouchEvent(ev)
+        if (!pinching) return oneFinger(ev)
 
         when (ev.actionMasked) {
             MotionEvent.ACTION_MOVE -> if (ev.pointerCount >= 2) {
@@ -62,6 +89,58 @@ class OverlayTouchFrame(context: Context, private val listener: PinchListener) :
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> pinching = false
         }
         return true
+    }
+
+    private fun oneFinger(ev: MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                dragging = false
+                resizingWindow = false
+                dragDecided = false
+                downRawX = ev.rawX
+                downRawY = ev.rawY
+                super.dispatchTouchEvent(ev)
+                return true   // giữ chuỗi cử chỉ kể cả khi chạm vào chỗ không có gì
+            }
+            MotionEvent.ACTION_MOVE -> {
+                if (dragging) {
+                    listener.moveTo(ev.rawX, ev.rawY)
+                    return true
+                }
+                if (resizingWindow) {
+                    listener.resizeTo(ev.rawX, ev.rawY)
+                    return true
+                }
+                // Đổi kích thước: khung tự theo ngón tay. Để Compose theo thì nó hủy cú kéo ngay khi cửa sổ đổi cỡ.
+                if (!dragDecided && listener.isResizing) {
+                    dragDecided = true
+                    resizingWindow = true
+                    cancelChildren(ev)
+                    listener.beginResize(downRawX, downRawY)
+                    listener.resizeTo(ev.rawX, ev.rawY)
+                    return true
+                }
+                val dx = ev.rawX - downRawX
+                val dy = ev.rawY - downRawY
+                if (!dragDecided && hypot(dx, dy) > touchSlop) {
+                    dragDecided = true
+                    if (listener.canDragWindow(dx, dy)) {
+                        dragging = true
+                        cancelChildren(ev)
+                        // Lấy mốc tại chỗ hiện tại để cửa sổ không giật một đoạn bằng ngưỡng kéo.
+                        listener.beginMove(ev.rawX, ev.rawY)
+                        return true
+                    }
+                }
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (dragging || resizingWindow) {
+                dragging = false
+                resizingWindow = false
+                listener.endGesture()
+                return true
+            }
+        }
+        return super.dispatchTouchEvent(ev)
     }
 
     /** Trung điểm (tọa độ màn hình) và khoảng cách trung bình tới trung điểm của các ngón. */

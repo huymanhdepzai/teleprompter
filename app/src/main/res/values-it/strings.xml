@@ -151,15 +151,10 @@
     <string name="color_custom_current">Colore personalizzato in uso, tocca per cambiarlo</string>
     <string name="color_custom_pick">Scegli un altro colore</string>
     <string name="step_n_desc">Passaggio %1$d</string>
-    <string name="overlay_state_finished">fine copione</string>
-    <string name="overlay_state_countdown">preparati</string>
-    <string name="overlay_state_playing">in riproduzione</string>
-    <string name="overlay_state_paused">in pausa</string>
     <string name="overlay_header_cards">Scheda %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d parole</string>
     <string name="overlay_count_cards">%1$d/%2$d schede</string>
-    <string name="overlay_drag_move">Trascina per spostare</string>
     <string name="overlay_slower">Più lento</string>
     <string name="overlay_faster">Più veloce</string>
     <string name="overlay_quick_settings">Impostazioni rapide</string>

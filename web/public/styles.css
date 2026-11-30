@@ -84,14 +84,16 @@ body:not([data-view="view-pair"]) .skip-link { display: none; }
 .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 700; }
 .brand:hover { color: var(--ink); }
 .brand-mark {
-  width: 36px; height: 36px; border-radius: 11px; flex: none;
-  background: var(--ember-grad); box-shadow: 0 3px 10px rgba(214, 58, 18, 0.25);
+  width: 36px; height: 36px; flex: none;
+  /* Ảnh logo đã bo góc sẵn (nền trong suốt) nên dùng drop-shadow theo đúng hình, không đổ bóng ô vuông. */
+  filter: drop-shadow(0 3px 8px rgba(241, 75, 61, 0.28));
   display: flex; align-items: center; justify-content: center;
 }
+.brand-mark img { display: block; width: 100%; height: 100%; }
 .brand-text { display: flex; flex-direction: column; font-size: 16px; line-height: 20px; letter-spacing: -0.2px; }
 .brand-sub { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
 .brand-small { font-size: 15px; gap: 9px; }
-.brand-small .brand-mark { width: 28px; height: 28px; border-radius: 8px; box-shadow: none; }
+.brand-small .brand-mark { width: 28px; height: 28px; filter: none; }
 
 .nav { display: flex; gap: 4px; }
 .nav a { padding: 8px 12px; border-radius: var(--r-pill); color: var(--ink-2); font-size: 15px; font-weight: 500; transition: background-color var(--d-short), color var(--d-short); }

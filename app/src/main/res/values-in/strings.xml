@@ -143,15 +143,10 @@
     <string name="color_custom_current">Warna kustom dipakai, ketuk untuk mengubah</string>
     <string name="color_custom_pick">Pilih warna lain</string>
     <string name="step_n_desc">Langkah %1$d</string>
-    <string name="overlay_state_finished">naskah selesai</string>
-    <string name="overlay_state_countdown">bersiap</string>
-    <string name="overlay_state_playing">diputar</string>
-    <string name="overlay_state_paused">dijeda</string>
     <string name="overlay_header_cards">Kartu %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d kata</string>
     <string name="overlay_count_cards">%1$d/%2$d kartu</string>
-    <string name="overlay_drag_move">Seret untuk memindahkan</string>
     <string name="overlay_slower">Lebih lambat</string>
     <string name="overlay_faster">Lebih cepat</string>
     <string name="overlay_quick_settings">Setelan cepat</string>

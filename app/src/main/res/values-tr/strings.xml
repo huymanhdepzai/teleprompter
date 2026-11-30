@@ -147,15 +147,10 @@
     <string name="color_custom_current">Özel renk kullanılıyor, değiştirmek için dokun</string>
     <string name="color_custom_pick">Başka bir renk seç</string>
     <string name="step_n_desc">Adım %1$d</string>
-    <string name="overlay_state_finished">metin bitti</string>
-    <string name="overlay_state_countdown">hazırlan</string>
-    <string name="overlay_state_playing">oynatılıyor</string>
-    <string name="overlay_state_paused">duraklatıldı</string>
     <string name="overlay_header_cards">Kart %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%%%1$d · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d kelime</string>
     <string name="overlay_count_cards">%1$d/%2$d kart</string>
-    <string name="overlay_drag_move">Taşımak için sürükle</string>
     <string name="overlay_slower">Daha yavaş</string>
     <string name="overlay_faster">Daha hızlı</string>
     <string name="overlay_quick_settings">Hızlı ayarlar</string>

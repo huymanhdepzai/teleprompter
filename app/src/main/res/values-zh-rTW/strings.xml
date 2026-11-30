@@ -143,15 +143,10 @@
     <string name="color_custom_current">正在使用自訂顏色，輕觸即可變更</string>
     <string name="color_custom_pick">選擇其他顏色</string>
     <string name="step_n_desc">步驟 %1$d</string>
-    <string name="overlay_state_finished">講稿結束</string>
-    <string name="overlay_state_countdown">準備</string>
-    <string name="overlay_state_playing">播放中</string>
-    <string name="overlay_state_paused">已暫停</string>
     <string name="overlay_header_cards">卡片 %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d 字</string>
     <string name="overlay_count_cards">%1$d/%2$d 張卡片</string>
-    <string name="overlay_drag_move">拖曳即可移動</string>
     <string name="overlay_slower">變慢</string>
     <string name="overlay_faster">變快</string>
     <string name="overlay_quick_settings">快速設定</string>

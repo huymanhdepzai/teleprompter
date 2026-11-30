@@ -211,20 +211,15 @@
 
     <!-- Floating window (overlay) -->
     <!-- Lowercase status after the percentage in the floating window header, e.g. '40% · paused' -->
-    <string name="overlay_state_finished">end of script</string>
     <!-- Lowercase status: countdown before scrolling starts -->
-    <string name="overlay_state_countdown">get ready</string>
     <!-- Lowercase status -->
-    <string name="overlay_state_playing">playing</string>
     <!-- Lowercase status -->
-    <string name="overlay_state_paused">paused</string>
     <!-- Floating window header in card mode: current card / total · status -->
     <string name="overlay_header_cards">Card %1$d/%2$d · %3$s</string>
     <!-- Floating window header in text mode: percent read · status -->
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d words</string>
     <string name="overlay_count_cards">%1$d/%2$d cards</string>
-    <string name="overlay_drag_move">Drag to move</string>
     <string name="overlay_slower">Slower</string>
     <string name="overlay_faster">Faster</string>
     <string name="overlay_quick_settings">Quick settings</string>
@@ -625,6 +620,8 @@
     <string name="splash_skip_desc">Tap to continue</string>
     <!-- Website shown at the bottom of the launch screen; never translate -->
     <string name="splash_domain" translatable="false">Teleppapp.com</string>
+    <!-- App name shown large on the launch screen (design V2Splash); brand name, never translate -->
+    <string name="splash_title" translatable="false">Floating Teleprompter</string>
     <!-- S02 Khảo sát và S03 Đang chuẩn bị (thiết kế v2) -->
     <!-- Survey: line above each question. %1$d = question number, %2$d = total, %3$s = short hint (survey_hint_q1..3) -->
     <string name="survey_eyebrow">Question %1$d of %2$d · %3$s</string>

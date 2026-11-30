@@ -61,10 +61,10 @@ class OverlaySetupViewModel @Inject constructor(
 
     fun setRememberForScript(on: Boolean) = _state.update { it.copy(rememberForScript = on) }
 
-    /** "Đặt lại": về giá trị mặc định, giữ vị trí cửa sổ. */
+    /** "Đặt lại": về giá trị mặc định, kể cả kích thước cửa sổ (vừa 3 dòng); chỉ giữ vị trí cửa sổ. */
     fun reset() = _state.update {
         val c = it.config
-        it.copy(config = OverlayConfig(x = c.x, y = c.y, width = c.width, height = c.height))
+        it.copy(config = OverlayConfig(x = c.x, y = c.y))
     }
 
     /** Lưu thiết lập: theo kịch bản (nếu bật "Nhớ thiết lập này") và làm thiết lập gần nhất. */

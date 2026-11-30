@@ -143,15 +143,10 @@
     <string name="color_custom_current">กำลังใช้สีที่กำหนดเอง แตะเพื่อเปลี่ยน</string>
     <string name="color_custom_pick">เลือกสีอื่น</string>
     <string name="step_n_desc">ขั้นตอนที่ %1$d</string>
-    <string name="overlay_state_finished">จบสคริปต์</string>
-    <string name="overlay_state_countdown">เตรียมตัว</string>
-    <string name="overlay_state_playing">กำลังเล่น</string>
-    <string name="overlay_state_paused">หยุดชั่วคราว</string>
     <string name="overlay_header_cards">การ์ด %1$d/%2$d · %3$s</string>
     <string name="overlay_header_text">%1$d%% · %2$s</string>
     <string name="overlay_count_words">%1$d/%2$d คำ</string>
     <string name="overlay_count_cards">%1$d/%2$d การ์ด</string>
-    <string name="overlay_drag_move">ลากเพื่อย้าย</string>
     <string name="overlay_slower">ช้าลง</string>
     <string name="overlay_faster">เร็วขึ้น</string>
     <string name="overlay_quick_settings">ตั้งค่าด่วน</string>

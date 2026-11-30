@@ -1,5 +1,8 @@
 package com.teleppapp.teleprompter.ui.ai
 
+import com.teleppapp.teleprompter.ui.components.NoticeTone
+import com.teleppapp.teleprompter.ui.components.TeleSnackbarHost
+import com.teleppapp.teleprompter.ui.components.notify
 import androidx.compose.ui.text.style.TextOverflow
 import android.app.Activity
 import android.content.ClipboardManager
@@ -44,8 +47,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -117,7 +118,7 @@ fun AiCreateScreen(vm: AiViewModel, onBack: () -> Unit, onResult: (String) -> Un
 
     LaunchedEffect(state.error) {
         val err = state.error ?: return@LaunchedEffect
-        val r = snackbar.showSnackbar(err.resolve(res), actionLabel = res.getString(R.string.action_retry), duration = SnackbarDuration.Long)
+        val r = snackbar.notify(err.resolve(res), NoticeTone.ERROR, res.getString(R.string.action_retry))
         vm.clearError()
         if (r == SnackbarResult.ActionPerformed) vm.generate(onResult)
     }
@@ -125,7 +126,7 @@ fun AiCreateScreen(vm: AiViewModel, onBack: () -> Unit, onResult: (String) -> Un
     GlassBackground {
         Scaffold(
             containerColor = Color.Transparent,
-            snackbarHost = { SnackbarHost(snackbar) },
+            snackbarHost = { TeleSnackbarHost(snackbar) },
             topBar = { AiTopBar(remaining, vm.dailyLimit, onBack) },
             bottomBar = {
                 Column(Modifier.navigationBarsPadding().imePadding().padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 24.dp)) {
@@ -177,7 +178,7 @@ fun AiCreateScreen(vm: AiViewModel, onBack: () -> Unit, onResult: (String) -> Un
                         onPaste = {
                             val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                             val text = cm.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()
-                            if (text.isNullOrBlank()) scope.launch { snackbar.showSnackbar(res.getString(R.string.main_clipboard_empty)) }
+                            if (text.isNullOrBlank()) scope.launch { snackbar.notify(res.getString(R.string.main_clipboard_empty)) }
                             else vm.appendIdea(text)
                         },
                         onSpeak = {
@@ -186,7 +187,7 @@ fun AiCreateScreen(vm: AiViewModel, onBack: () -> Unit, onResult: (String) -> Un
                                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE, speechLocale)
                                 .putExtra(RecognizerIntent.EXTRA_PROMPT, res.getString(R.string.ai_speak_prompt))
                             runCatching { speech.launch(intent) }.onFailure {
-                                scope.launch { snackbar.showSnackbar(res.getString(R.string.ai_no_speech)) }
+                                scope.launch { snackbar.notify(res.getString(R.string.ai_no_speech)) }
                             }
                         },
                     )
